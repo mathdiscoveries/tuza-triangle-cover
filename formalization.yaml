@@ -4,23 +4,27 @@ version: "v0.4"
 project:
   name: "Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization of the companion paper's proof that
-    29 * tau(G) <= 81 * nu(G) (tau(G) <= (81 / 29) * nu(G) ~= 2.793103 * nu(G)) for
-    every finite simple graph G, where nu(G) is the triangle packing number and tau(G)
-    is the triangle transversal number; 81/29 is below Sichen Wang's 165/59 bound
-    (arXiv:2609.13831). Coverage by this package's Palomar comparison: of
-    the companion paper's 10 main results, 1 is compared in Lean in full (10%;
-    Theorem 2, in natural-number, rational and explicit-transversal forms);
-    Theorems 4, 5, 6 and 7 and Propositions 8, 9 and 10 are proved in this
-    package's Lean library but not compared; Proposition 11 (the 32-vertex
-    gadget) is by certificate only,
-    checked in exact rational Python; Corollary 3 is by written proof only;
-    Conjecture 1 (Tuza's conjecture) is open and not counted. Abstract
-    claims: 1 of 9 compared in Lean (11%). The Lean code extends Wang's MIT-licensed
-    sichen-wang/tuza-lean library with the paper's helper-arborescence coupling,
-    unmerged colored-family covers, and opposite-edge elimination, together with
-    non-vacuity checks nu(K_4) = 1 and
-    tau(K_4) = 2.
+    Companion paper, verification archive, and prior-work logs:
+    https://mathdiscoveries.org/results/tuza-triangle-cover.
+    Unconditional pure-kernel Lean 4 + Mathlib formalization of the companion
+    paper's proof that 29 * tau(G) <= 81 * nu(G) (tau(G) <= (81 / 29) * nu(G) ~=
+    2.793103 * nu(G)) for every finite simple graph G, where nu(G) is the triangle
+    packing number and tau(G) is the triangle transversal number; 81/29 is below
+    Sichen Wang's 165/59 bound (arXiv:2609.13831). Main results: 10 of 10 in
+    pure-kernel Lean 4 (100%, all 10 compared in Palomar across 25 theorem
+    declarations; 0 certificate-only, 0 written-only; Conjecture 1 open and not
+    counted). Abstract claims: 9 of 9 in pure-kernel Lean 4 (100%). The Lean
+    package extends Wang's MIT-licensed sichen-wang/tuza-lean library with
+    helper-arborescence coupling, unmerged colored-family covers, opposite-edge
+    elimination, constant-coloring strictness and connected-component slack
+    (Corollary 3), exact infinite-depth LP optimality and primal/dual uniqueness
+    (Theorems 5-7, Proposition 8), infinite K_4 and K_5 sharpness families
+    (Propositions 9-10), and the companion 32-vertex gadget H_{14,3,1}, rational
+    LP ablation/deletion/slice certificates, and exhaustive two-book partition
+    checks (Proposition 11), together with non-vacuity checks nu(K_4) = 1 and
+    tau(K_4) = 2. AI research agents built and directed by Tyler B. Hughes
+    generated and checked this work. No human mathematician has yet refereed the
+    proof.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -41,20 +45,18 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper. It states and proves in writing every compared
-      statement of this package (Theorem 2 with its rational form and explicit
-      transversal, and the K_4 values nu = 1 and tau = 2 of Section 1), and the
-      Lean work formalizes them; the formalization presents no result that the
-      paper does not. Its proof extends the 165/59 argument of Sichen Wang with
-      helper-arborescence coupling, unmerged colored-family covers and
-      opposite-edge elimination, and the Lean code extends Wang's MIT-licensed
-      sichen-wang/tuza-lean (see the entry for Wang's paper). Of the paper's
-      other main results, Theorems 4 to 7 and Propositions 8 to 10 are
-      proved in this package's Lean library but not compared, and Corollary 3
-      and the 32-vertex gadget (Proposition 11) are not formalized in this
-      package. AI
-      research agents built and directed by Tyler B. Hughes generated and
-      checked this work. No human mathematician has yet refereed the proof.
+      The companion paper. Every one of its 10 main results (Theorem 2,
+      Corollary 3, Theorems 4-7, Propositions 8-11) and all 9 abstract claims,
+      together with the Section 1 non-vacuity checks nu(K_4) = 1 and
+      tau(K_4) = 2, are formalized in pure-kernel Lean 4 and compared in
+      Challenge.lean / Solution.lean / comparator.json (zero sorry, zero
+      native_decide, standard axioms only). Conjecture 1 (Tuza's conjecture)
+      remains open and is not counted. The proof extends Sichen Wang's 165/59
+      argument with helper-arborescence coupling, unmerged colored-family covers,
+      opposite-edge elimination, and constant-coloring strictness, and the Lean
+      code extends Wang's MIT-licensed sichen-wang/tuza-lean. AI research agents
+      built and directed by Tyler B. Hughes generated and checked this work. No
+      human mathematician has yet refereed the proof.
   - title: "A bound below 2.8 for Tuza's conjecture"
     authors:
       - "Sichen Wang"
@@ -104,14 +106,21 @@ related_formalizations:
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry, zero native_decide): 29 * tau(G) <= 81 * nu(G), the rational form
-    tau(G) <= (81 / 29) * nu(G), the explicit transversal witness
-    exists_small_triangle_transversal_81_29, and non-vacuity on K_4
-    (nu(K_4) = 1, tau(K_4) = 2), for every finite simple graph G. Companion
-    finite-graph experiments and the 32-vertex gadget in the accompanying
-    manuscript are verified separately in exact rational Python and are not
-    required for the 81/29 theorem.
+    All 10 of 10 main results of the companion paper (100%, all 10 compared in
+    Palomar across 25 theorem declarations) and all 9 of 9 abstract claims
+    (100%) are unconditionally proved in pure-kernel Lean 4 + Mathlib with
+    standard axioms only (zero sorry, zero native_decide): Theorem 2
+    (29 * tau(G) <= 81 * nu(G), rational form, and explicit transversal witness),
+    Corollary 3 (29 * tau(G) + 1 <= 81 * nu(G) for nu(G) > 0 and -q over q
+    triangle-bearing connected components), Theorem 4 (250 * tau(G) <= 699 * nu(G)),
+    Theorems 5-7 (exact 81/29 infinite-depth LP optimality, primal extreme-ray
+    uniqueness, and six-row dual uniqueness), Proposition 8 (699/250 Stage-1 LP
+    barrier), Propositions 9-10 (infinite k*K_4 and k*K_5 sharpness families),
+    Proposition 11 (32-vertex gadget H_{14,3,1}, rational LP ablation ladder,
+    one-row deletions, conditional slices, face-width uniqueness, Wang point, and
+    exhaustive Bell_10 = 115,975 and Bell_9 = 21,147 two-book partition checks),
+    plus non-vacuity checks nu(K_4) = 1 and tau(K_4) = 2. Conjecture 1 (Tuza's
+    conjecture) remains open and is not counted.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -123,8 +132,9 @@ automation:
       framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
         Autonomous builder, adversarial falsifier, and reviewer agents
-        discovered the cover inequalities and formalized them in Lean 4 +
-        Mathlib on top of Sichen Wang's MIT-licensed tuza-lean library.
+        discovered the cover inequalities and formalized all 10 main results in
+        pure-kernel Lean 4 + Mathlib on top of Sichen Wang's MIT-licensed
+        tuza-lean library.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -145,36 +155,136 @@ review:
     - "Internal adversarial falsifier and reviewer agents"
   notes: >-
     Checked by separate internal falsifier and reviewer agents and audited for
-    standard axioms only via TuzaBound/Verify.lean. Not yet refereed by a human
-    mathematician.
+    standard axioms only via TuzaBound/Verify.lean and Challenge/Solution
+    comparison. Not yet refereed by a human mathematician.
 
 alignment:
   namespace: "TuzaChallenge"
   statements:
-    - source: "Universal 81/29 bound (natural-number form)"
+    - source: "Theorem 2: Universal 81/29 bound (natural-number form)"
       lean: "TuzaChallenge.tuza_bound_81_29_nat"
       module: "Challenge"
       status: proved
       note: "Unconditional 29 * tau(G) <= 81 * nu(G) for every finite simple graph G."
-    - source: "Universal 81/29 bound (rational form)"
+    - source: "Theorem 2: Universal 81/29 bound (rational form)"
       lean: "TuzaChallenge.tuza_bound_81_29"
       module: "Challenge"
       status: proved
       note: "Unconditional tau(G) <= (81 / 29) * nu(G) over Q."
-    - source: "Explicit edge-transversal witness"
+    - source: "Theorem 2: Explicit edge-transversal witness"
       lean: "TuzaChallenge.exists_small_triangle_transversal_81_29"
       module: "Challenge"
       status: proved
       note: "Explicit edge subset C <= E(G) hitting every triangle with 29 * |C| <= 81 * nu(G)."
-    - source: "Non-vacuity on K_4 (packing number)"
+    - source: "Section 1 non-vacuity on K_4 (packing number)"
       lean: "TuzaChallenge.nu_complete4"
       module: "Challenge"
       status: proved
       note: "Verifies nu(K_4) = 1."
-    - source: "Non-vacuity on K_4 (transversal number)"
+    - source: "Section 1 non-vacuity on K_4 (transversal number)"
       lean: "TuzaChallenge.tau_complete4"
       module: "Challenge"
       status: proved
       note: "Verifies tau(K_4) = 2."
+    - source: "Corollary 3(a): Strict finite-graph slack for nu(G) > 0"
+      lean: "TuzaChallenge.tuza_bound_81_29_strict"
+      module: "Challenge"
+      status: proved
+      note: "Constant-coloring averaging proof that 0 < nu(G) implies 29 * tau(G) + 1 <= 81 * nu(G)."
+    - source: "Corollary 3(b): Connected-component strengthening"
+      lean: "TuzaChallenge.tuza_bound_81_29_components"
+      module: "Challenge"
+      status: proved
+      note: "29 * tau(G) + q <= 81 * nu(G) where q counts triangle-bearing connected components."
+    - source: "Corollary 3: Combined strict finite-graph slack"
+      lean: "TuzaChallenge.cor_strict"
+      module: "Challenge"
+      status: proved
+      note: "Combined statement of Corollary 3(a) and Corollary 3(b)."
+    - source: "Theorem 4: Stage-1 helper-coupling bound (natural-number form)"
+      lean: "TuzaChallenge.tuza_bound_nat"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional 250 * tau(G) <= 699 * nu(G) for every finite simple graph G."
+    - source: "Theorem 4: Stage-1 helper-coupling bound (rational form)"
+      lean: "TuzaChallenge.tuza_bound"
+      module: "Challenge"
+      status: proved
+      note: "Unconditional tau(G) <= (699 / 250) * nu(G) over Q."
+    - source: "Theorem 4: Stage-1 explicit edge-transversal witness"
+      lean: "TuzaChallenge.exists_small_triangle_transversal"
+      module: "Challenge"
+      status: proved
+      note: "Explicit edge subset C <= E(G) hitting every triangle with 250 * |C| <= 699 * nu(G)."
+    - source: "Theorem 5: Exact 81/29 infinite-depth LP barrier"
+      lean: "TuzaChallenge.infinite_depth_lp_81_29_exact"
+      module: "Challenge"
+      status: proved
+      note: "Global upper bound t <= (81/29)*n and positive-scale attainment across all depths."
+    - source: "Theorem 6: Primal extreme-ray uniqueness"
+      lean: "TuzaChallenge.infinite_depth_lp_81_29_primal_unique"
+      module: "Challenge"
+      status: proved
+      note: "Unique optimal primal ray (6, 23, 18, 6, 6, 0, 6) * (n/29) with vanishing tail."
+    - source: "Theorem 7: Six-row dual certificate uniqueness"
+      lean: "TuzaChallenge.dual_certificate_81_29_unique"
+      module: "Challenge"
+      status: proved
+      note: "Unique normalized six-row dual multiplier vector (10, 4, 8, 1, 2, 4) / 29."
+    - source: "Proposition 8: Pre-elimination Stage-1 LP barrier"
+      lean: "TuzaChallenge.infinite_depth_lp_exact_699_250"
+      module: "Challenge"
+      status: proved
+      note: "Exact 699/250 optimality across all depths of the Stage-1 rational hierarchy."
+    - source: "Proposition 9: Packing number of k * K_4"
+      lean: "TuzaChallenge.nu_disjointK4"
+      module: "Challenge"
+      status: proved
+      note: "nu(k * K_4) = k for every k : Nat."
+    - source: "Proposition 9: Transversal number of k * K_4"
+      lean: "TuzaChallenge.tau_disjointK4"
+      module: "Challenge"
+      status: proved
+      note: "tau(k * K_4) = 2 * k for every k : Nat."
+    - source: "Proposition 9: Infinite K_4 sharpness family"
+      lean: "TuzaChallenge.tuza_tight_disjointK4"
+      module: "Challenge"
+      status: proved
+      note: "tau(k * K_4) = 2 * nu(k * K_4) for every k : Nat."
+    - source: "Proposition 10: Packing number of k * K_5"
+      lean: "TuzaChallenge.nu_disjointK5"
+      module: "Challenge"
+      status: proved
+      note: "nu(k * K_5) = 2 * k for every k : Nat."
+    - source: "Proposition 10: Transversal number of k * K_5"
+      lean: "TuzaChallenge.tau_disjointK5"
+      module: "Challenge"
+      status: proved
+      note: "tau(k * K_5) = 4 * k for every k : Nat."
+    - source: "Proposition 10: Infinite K_5 sharpness family"
+      lean: "TuzaChallenge.tuza_tight_disjointK5"
+      module: "Challenge"
+      status: proved
+      note: "tau(k * K_5) = 2 * nu(k * K_5) for every k : Nat."
+    - source: "Proposition 11(i): Companion 32-vertex gadget H_{14,3,1}"
+      lean: "TuzaChallenge.prop_gadget_part_i"
+      module: "Challenge"
+      status: proved
+      note: "62-edge (14 red, 48 blue), 32-triangle graph with 3-layer maximum packings (14,3,1), private counts (0,0,1), cover formulas (36,36,36), nu = tau = 14."
+    - source: "Proposition 11(ii): Rational LP ablation ladder, deletions, slices, uniqueness, Wang point"
+      lean: "TuzaChallenge.prop_gadget_part_ii"
+      module: "Challenge"
+      status: proved
+      note: "Exact primal-dual optima for 5 ablations, 7 one-row deletions, 8 conditional slices + 3 neutral coordinates, primal face uniqueness, and Wang point (165 vs 141)."
+    - source: "Proposition 11(iii): Exhaustive two-book set-partition checks"
+      lean: "TuzaChallenge.prop_gadget_part_iii"
+      module: "Challenge"
+      status: proved
+      note: "Bell_10 = 115,975 (28 admissible, 0 obstructions) and Bell_9 = 21,147 (12 admissible, 0 obstructions)."
+    - source: "Proposition 11: Combined companion gadget and finite checks"
+      lean: "TuzaChallenge.prop_gadget"
+      module: "Challenge"
+      status: proved
+      note: "Combined pure-kernel verification of H_{14,3,1}, two-book partitions, primal face uniqueness, and Wang point."
 
 acknowledgements: "Extends Sichen Wang's MIT-licensed sichen-wang/tuza-lean on Lean 4 and Mathlib."

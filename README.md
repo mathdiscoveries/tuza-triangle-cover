@@ -2,33 +2,71 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24490771.svg)](https://doi.org/10.5281/zenodo.24490771)
 
-Unconditional Lean 4 (`v4.35.0`) + Mathlib formalization proving
+Companion paper, verification archive, and prior-work logs:
+[https://mathdiscoveries.org/results/tuza-triangle-cover](https://mathdiscoveries.org/results/tuza-triangle-cover).
+
+Unconditional pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization proving
 
 $$29\,\tau(G) \le 81\,\nu(G) \qquad \left(\tau(G) \le \frac{81}{29}\,\nu(G) \approx 2.793103\,\nu(G)\right)$$
 
 for every finite simple graph $G$, where $\nu(G)$ is the maximum number of
 pairwise edge-disjoint triangles in $G$ and $\tau(G)$ is the minimum number of
-edges meeting every triangle in $G$.
+edges meeting every triangle in $G$, together with strict finite-graph slack
+$29\,\tau(G) + q \le 81\,\nu(G)$ across $q$ triangle-bearing connected
+components and every companion LP, sharpness-family, gadget, and exhaustive
+partition result of the manuscript.
 
 The Lean code extends Sichen Wang's MIT-licensed
 [`sichen-wang/tuza-lean`](https://github.com/sichen-wang/tuza-lean)
 ($\frac{165}{59}\nu(G)$, `arXiv:2609.13831`) and formalizes the
-helper-arborescence coupling, unmerged colored-family covers, and opposite-edge
-elimination of the companion paper,
+helper-arborescence coupling, unmerged colored-family covers, opposite-edge
+elimination, constant-coloring strictness, infinite-depth LP duality,
+disjoint-copy tightness families, the $32$-vertex gadget $H_{14,3,1}$,
+rational LP ablation/deletion/slice certificates, and exhaustive two-book
+set-partition checks of the companion paper,
 [An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination](https://mathdiscoveries.org/results/tuza-triangle-cover).
 
-## Compared Theorems (`Challenge.lean` / `comparator.json`)
+## Coverage
 
-- `TuzaChallenge.tuza_bound_81_29_nat`: `29 * tau G ≤ 81 * nu G`
-- `TuzaChallenge.tuza_bound_81_29`: `(tau G : ℚ) ≤ (81 / 29 : ℚ) * nu G`
-- `TuzaChallenge.exists_small_triangle_transversal_81_29`: explicit edge subset `C ⊆ E(G)` hitting every triangle with `29 * |C| ≤ 81 * nu G`
-- `TuzaChallenge.nu_complete4`: `nu (⊤ : SimpleGraph (Fin 4)) = 1`
-- `TuzaChallenge.tau_complete4`: `tau (⊤ : SimpleGraph (Fin 4)) = 2`
+Main results: **10 of 10 in pure-kernel Lean 4 (100%, all 10 compared in Palomar across 25 theorem declarations; 0 certificate-only, 0 written-only; Conjecture 1 open and not counted)**. Abstract claims: **9 of 9 in pure-kernel Lean 4 (100%)**. The $K_4$ values are non-vacuity checks, not main results.
 
 All proofs use only Lean's three standard axioms (`propext`, `Quot.sound`,
 `Classical.choice`), with zero `sorry` and zero `native_decide`.
 
-Coverage by this package's Palomar comparison: of the companion paper's 10 main results, 1 is compared in Lean in full (10%; Theorem 2, in the three forms above). Theorems 4, 5, 6 and 7 and Propositions 8, 9 and 10 are proved in this package's Lean library but not compared; Proposition 11 (the 32-vertex gadget) is by certificate only, checked in exact rational Python; Corollary 3 is by written proof only; Conjecture 1 (Tuza's conjecture) is open and not counted. Abstract claims: 1 of 9 compared in Lean (11%). The $K_4$ values are non-vacuity checks, not main results.
+## Compared Theorems (`Challenge.lean` / `comparator.json`)
+
+- **Theorem 2 (Universal `81 / 29` bound):**
+  - `TuzaChallenge.tuza_bound_81_29_nat`: `29 * tau G ≤ 81 * nu G`
+  - `TuzaChallenge.tuza_bound_81_29`: `(tau G : ℚ) ≤ (81 / 29 : ℚ) * nu G`
+  - `TuzaChallenge.exists_small_triangle_transversal_81_29`: explicit edge subset `C ⊆ E(G)` hitting every triangle with `29 * |C| ≤ 81 * nu G`
+- **Corollary 3 (Strict finite-graph slack and component strengthening):**
+  - `TuzaChallenge.tuza_bound_81_29_strict`: `0 < nu G → 29 * tau G + 1 ≤ 81 * nu G`
+  - `TuzaChallenge.tuza_bound_81_29_components`: `29 * tau G + (triangleBearingComponents G).card ≤ 81 * nu G`
+  - `TuzaChallenge.cor_strict`: combined statement of Corollary 3(a) and 3(b)
+- **Theorem 4 (Stage-1 helper-coupling bound `699 / 250`):**
+  - `TuzaChallenge.tuza_bound_nat`: `250 * tau G ≤ 699 * nu G`
+  - `TuzaChallenge.tuza_bound`: `(tau G : ℚ) ≤ (699 / 250 : ℚ) * nu G`
+  - `TuzaChallenge.exists_small_triangle_transversal`: explicit edge subset `C ⊆ E(G)` hitting every triangle with `250 * |C| ≤ 699 * nu G`
+- **Theorem 5 (Exact `81 / 29` infinite-depth LP barrier):**
+  - `TuzaChallenge.infinite_depth_lp_81_29_exact`
+- **Theorem 6 (Primal extreme-ray uniqueness across all depths):**
+  - `TuzaChallenge.infinite_depth_lp_81_29_primal_unique`
+- **Theorem 7 (Six-row dual certificate uniqueness `(10, 4, 8, 1, 2, 4) / 29`):**
+  - `TuzaChallenge.dual_certificate_81_29_unique`
+- **Proposition 8 (Pre-elimination Stage-1 `699 / 250` LP barrier):**
+  - `TuzaChallenge.infinite_depth_lp_exact_699_250`
+- **Proposition 9 (Infinite `k · K_4` sharpness family):**
+  - `TuzaChallenge.nu_disjointK4`, `TuzaChallenge.tau_disjointK4`, `TuzaChallenge.tuza_tight_disjointK4`
+- **Proposition 10 (Infinite `k · K_5` sharpness family):**
+  - `TuzaChallenge.nu_disjointK5`, `TuzaChallenge.tau_disjointK5`, `TuzaChallenge.tuza_tight_disjointK5`
+- **Proposition 11 (Companion `32`-vertex gadget `H_{14,3,1}`, rational LP certificates, and exhaustive two-book partition checks):**
+  - `TuzaChallenge.prop_gadget_part_i`: `32`-vertex, `62`-edge (`14` red, `48` blue), `32`-triangle graph with 3-layer maximum packings `(14, 3, 1)`, private counts `(0, 0, 1)`, cover formulas `(36, 36, 36)`, and `ν = τ = 14`
+  - `TuzaChallenge.prop_gadget_part_ii`: 5-step ablation ladder (`699/250`, `3687/1319`, `109/39`, `4071/1457`, `81/29`), all 7 one-row deletions, all 8 conditional slices + 3 neutral coordinates, primal face-width uniqueness, and Wang's point (`165` vs `141`)
+  - `TuzaChallenge.prop_gadget_part_iii`: `Bell_10 = 115,975` (`28` admissible, `0` obstructions) and `Bell_9 = 21,147` (`12` admissible, `0` obstructions)
+  - `TuzaChallenge.prop_gadget`: combined statement of Proposition 11
+- **Non-vacuity checks (`K_4`):**
+  - `TuzaChallenge.nu_complete4`: `nu (⊤ : SimpleGraph (Fin 4)) = 1`
+  - `TuzaChallenge.tau_complete4`: `tau (⊤ : SimpleGraph (Fin 4)) = 2`
 
 AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.
 
@@ -41,7 +79,7 @@ reproduced in `LICENSE` and his copyright lines are kept in each file.
 ## Build & Verify
 
 ```bash
-lake build Challenge Solution TuzaBound
+lake build Challenge Solution TuzaBound TuzaBound.Verify
 lake env lean TuzaBound/Verify.lean
 lake comparator --paranoid --inadvisably-no-sandbox
 ```
