@@ -541,11 +541,15 @@ theorem prop_gadget_part_i :
   sorry
 
 /-- **Proposition 11(ii) (Exact Rational LP Ablation Ladder, One-Row Deletions,
-Conditional Slices, Face-Width Uniqueness, and Wang's Point):**
-Exact primal-dual optima for the 5-step ablation ladder (`699/250`, `3687/1319`, `109/39`,
-`4071/1457`, `81/29`), all 7 one-row deletions (`3, 3, 37/13, 699/250, 45/16, 81/29, 81/29`),
-all 8 conditional slices plus the 3 neutral coordinates, primal/dual face-width uniqueness,
-and Wang's point `(12, 39, 39, 12, 0, 0) / 59` (`165` vs `141`). -/
+Conditional Slices, Primal Face-Width Uniqueness, and Wang-Point Row Values):**
+Exact primal-dual optima for the 5-step ablation ladder starting at `699/250` (`699/250`,
+`3687/1319`, `109/39`, `4071/1457`, `81/29`), all 7 one-row deletions (`3, 3, 37/13, 699/250,
+45/16, 81/29, 81/29`), all 8 conditional slices plus the 3 neutral coordinates, primal
+face-width uniqueness of the seven-row `81/29` optimum (uniqueness of the six-row dual
+certificate is Theorem 7, `dual_certificate_81_29_unique`), and the numeric values of rows (3)
+and (5) at Wang's point `(12, 39, 39, 12, 0, 0) / 59` (`3 · 59 - 12 = 165` vs
+`3 · 12 + 3 · 39 - 12 - 0 = 141`) together with the gaps `165/59 - 699/250`,
+`699/250 - 81/29`, and `165/59 - 81/29`. -/
 theorem prop_gadget_part_ii :
     ((∀ a m b c d hh h0 h1 t,
         FiniteLPBase true a m b c d hh h0 h1 t →
@@ -695,9 +699,11 @@ theorem prop_gadget_part_iii :
     (∀ f : Fin 9 → Fin 9, IsRGS f → IsAdmissibleRoot9 f → HasRootExchange9 f) := by
   sorry
 
-/-- **Proposition 11 (Complete Combined Statement):**
-Companion 32-vertex gadget `H_{14,3,1}`, all exact rational LP certificates, and
-exhaustive two-book set-partition verification. -/
+/-- **Proposition 11 (Combined Summary Statement):**
+Companion 32-vertex gadget `H_{14,3,1}`, exhaustive two-book set-partition verification,
+the six-row `81/29` LP bound, seven-row primal-face uniqueness, and the Wang-point row
+values (the full ablation ladder, one-row deletions, and conditional slices are in
+`prop_gadget_part_ii`). -/
 theorem prop_gadget :
     (∃ (H : SimpleGraph (Fin 32)) (R B : Finset (Sym2 (Fin 32)))
       (P₀ P₁ P₂ : Finset (Finset (Sym2 (Fin 32)))),

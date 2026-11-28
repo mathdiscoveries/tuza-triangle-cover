@@ -142,7 +142,18 @@ automation:
     by Tyler B. Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
-  divergences: ""
+  divergences: >-
+    Proposition 11(ii): the ablation ladder is formalized from 699/250 to
+    81/29; its first rung (the 165/59 optimum of Wang's own LP) is Wang's
+    result and is not re-proved here. Wang's point is checked as the numeric
+    values of rows (3) and (5) (165 vs 141) and the rational bound gaps, not
+    as a feasibility statement on Wang's four rows. Dual face-width uniqueness
+    is formalized for the six-row certificate only (Theorem 7,
+    dual_certificate_81_29_unique). Proposition 11(i) is stated existentially
+    (some 32-vertex colored graph has the listed invariants, witnessed by
+    H_{14,3,1} in TuzaBound/Gadget.lean). All other nine main results
+    (Theorem 2, Corollary 3, Theorems 4-7, Propositions 8-10) and Proposition
+    11(iii) are compared at exact fidelity.
 
 review:
   status: agent-reviewed
