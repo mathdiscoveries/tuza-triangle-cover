@@ -547,7 +547,6 @@ Exact primal-dual optima for the 5-step ablation ladder (`699/250`, `3687/1319`,
 all 8 conditional slices plus the 3 neutral coordinates, primal/dual face-width uniqueness,
 and Wang's point `(12, 39, 39, 12, 0, 0) / 59` (`165` vs `141`). -/
 theorem prop_gadget_part_ii :
-    -- 5-step ablation ladder
     ((∀ a m b c d hh h0 h1 t,
         FiniteLPBase true a m b c d hh h0 h1 t →
         Row3 a m b c d hh h0 h1 t → Row4p a m b c d hh h0 h1 t →
@@ -592,7 +591,6 @@ theorem prop_gadget_part_ii :
         Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 4071 / 1457)) ∧
     ((∀ a m b c d hh h0 h1 t, SixRowLP true a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
       (∃ a m b c d hh h0 h1 t, SixRowLP true a m b c d hh h0 h1 t ∧ t = 81 / 29)) ∧
-    -- 7 one-row deletions
     ((∀ a m b c d hh h0 h1 t,
         FiniteLPBase false a m b c d hh h0 h1 t →
         Row4dd a m b c d hh h0 h1 t → Row5 a m b c d hh h0 h1 t →
@@ -655,7 +653,6 @@ theorem prop_gadget_part_ii :
         Row6a a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 81 / 29)) ∧
     ((∀ a m b c d hh h0 h1 t, SixRowLP false a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
       (∃ a m b c d hh h0 h1 t, SixRowLP false a m b c d hh h0 h1 t ∧ t = 81 / 29)) ∧
-    -- 8 conditional slices + 3 neutral coordinates
     ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → hh = 0 → t ≤ 282 / 101) ∧
       (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ hh = 0 ∧ t = 282 / 101)) ∧
     ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → d = 0 → hh = 0 → t ≤ 39 / 14) ∧
@@ -674,7 +671,6 @@ theorem prop_gadget_part_ii :
       (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ b = 0 ∧ t = 18 / 7)) ∧
     ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
       (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29)) ∧
-    -- Primal face-width uniqueness + Wang's point and historical gaps
     (∀ a m b c d hh h0 h1 t, SevenRowLP true a m b c d hh h0 h1 t → 81 / 29 ≤ t →
       a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
       d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29 ∧

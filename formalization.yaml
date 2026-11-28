@@ -4,27 +4,22 @@ version: "v0.4"
 project:
   name: "Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture"
   description: >-
-    Companion paper, verification archive, and prior-work logs:
-    https://mathdiscoveries.org/results/tuza-triangle-cover.
-    Unconditional pure-kernel Lean 4 + Mathlib formalization of the companion
-    paper's proof that 29 * tau(G) <= 81 * nu(G) (tau(G) <= (81 / 29) * nu(G) ~=
-    2.793103 * nu(G)) for every finite simple graph G, where nu(G) is the triangle
-    packing number and tau(G) is the triangle transversal number; 81/29 is below
-    Sichen Wang's 165/59 bound (arXiv:2609.13831). Main results: 10 of 10 in
-    pure-kernel Lean 4 (100%, all 10 compared in Palomar across 25 theorem
-    declarations; 0 certificate-only, 0 written-only; Conjecture 1 open and not
-    counted). Abstract claims: 9 of 9 in pure-kernel Lean 4 (100%). The Lean
-    package extends Wang's MIT-licensed sichen-wang/tuza-lean library with
-    helper-arborescence coupling, unmerged colored-family covers, opposite-edge
-    elimination, constant-coloring strictness and connected-component slack
-    (Corollary 3), exact infinite-depth LP optimality and primal/dual uniqueness
-    (Theorems 5-7, Proposition 8), infinite K_4 and K_5 sharpness families
-    (Propositions 9-10), and the companion 32-vertex gadget H_{14,3,1}, rational
-    LP ablation/deletion/slice certificates, and exhaustive two-book partition
-    checks (Proposition 11), together with non-vacuity checks nu(K_4) = 1 and
-    tau(K_4) = 2. AI research agents built and directed by Tyler B. Hughes
-    generated and checked this work. No human mathematician has yet refereed the
-    proof.
+    Unconditional pure-kernel Lean 4 + Mathlib formalization proving
+    29 * tau(G) <= 81 * nu(G) (tau(G) <= (81/29) nu(G) ~= 2.793103 nu(G)) for
+    every finite simple graph G, where nu(G) is the triangle packing number
+    and tau(G) is the triangle transversal number, below Sichen Wang's 165/59
+    bound (arXiv:2609.13831). Extending Wang's MIT-licensed tuza-lean library,
+    the package proves the 699/250 and 81/29 bounds, strictness and
+    connected-component slack (Corollary 3), exact infinite-depth LP
+    optimality and primal/dual uniqueness (Theorems 5-7, Proposition 8),
+    infinite K_4 and K_5 sharpness families (Propositions 9-10), and the
+    32-vertex gadget H_{14,3,1}, rational LP ablation/slice certificates, and
+    two-book Bell-partition checks (Proposition 11). Main results: 10 of 10 in
+    pure-kernel Lean 4 (100%, all 10 compared in Palomar; Conjecture 1 open).
+    Abstract claims: 9 of 9 (100%). Generated and checked by AI research
+    agents built and directed by Tyler B. Hughes. No human mathematician has
+    yet refereed the proof. The companion paper and verification archive are
+    available at https://mathdiscoveries.org/results/tuza-triangle-cover.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
