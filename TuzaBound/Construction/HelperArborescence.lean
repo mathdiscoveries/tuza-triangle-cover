@@ -922,12 +922,13 @@ theorem spine_prob_le_in_basin {r₀ v : {T // T ∈ c.typeTwo}}
   linarith
 
 include hQ in
-/-- Unrelaxed helper-arborescence random-cover estimate (`+1/4 h_hat`) in the remaining graph `G'`,
-prior to relaxing `|B_out| ≤ h`. -/
-theorem remaining_helper_random_cover_unrelaxed :
-    4 * transversalNumber (trianglesOn c.remainingEdges) + 4 * Q.card ≤
-      2 * c.oldRemaining.card + 6 * c.typeTwo.card +
-        (helperRoots c hQ).card := by
+/-- Average-cost upper bound for the helper-arborescence random cut in `G'`, exposed so both
+the standard bound and the strict constant-coloring corollary share the exact same computation. -/
+theorem remaining_helper_random_cover_avg_le :
+    4 * bitAverage (fun χ : V → Bool =>
+      ((cutCover c.remainingEdges (TwoLayer.fixedOld c Q) c.oldRemaining χ).card : ℚ)) ≤
+      2 * (c.oldRemaining.card : ℚ) + 2 * ((TwoLayer.fixedOld c Q).card : ℚ) +
+        2 * (c.typeTwo.card : ℚ) + ((helperRoots c hQ).card : ℚ) := by
   classical
   let A' := c.remainingEdges
   let O' := c.oldRemaining
@@ -1022,21 +1023,34 @@ theorem remaining_helper_random_cover_unrelaxed :
     exact finiteAverage_sum _
 
   have hevent := book_events_average_le books roots
+  change 4 * bitAverage (fun χ : V → Bool => ((cutCover A' W O' χ).card : ℚ)) ≤
+    2 * (O'.card : ℚ) + 2 * (W.card : ℚ) + 2 * (c.typeTwo.card : ℚ) + (roots.card : ℚ)
+  linarith
+
+include hQ in
+/-- Unrelaxed helper-arborescence random-cover estimate (`+1/4 h_hat`) in the remaining graph `G'`,
+prior to relaxing `|B_out| ≤ h`. -/
+theorem remaining_helper_random_cover_unrelaxed :
+    4 * transversalNumber (trianglesOn c.remainingEdges) + 4 * Q.card ≤
+      2 * c.oldRemaining.card + 6 * c.typeTwo.card +
+        (helperRoots c hQ).card := by
+  have havg := remaining_helper_random_cover_avg_le c hQ
   obtain ⟨χ, hχ⟩ := exists_le_finiteAverage
-    (fun χ : V → Bool => ((cutCover A' W O' χ).card : ℚ))
-  have hcover : (transversalNumber (trianglesOn A') : ℚ) ≤ (cutCover A' W O' χ).card := by
-    exact_mod_cast (cutCover_covers A' W O' χ).number_le
-  have hfour : (4 : ℚ) * transversalNumber (trianglesOn A') ≤
-      2 * O'.card + 2 * W.card + 2 * c.typeTwo.card + roots.card := by
+    (fun χ : V → Bool =>
+      ((cutCover c.remainingEdges (TwoLayer.fixedOld c Q) c.oldRemaining χ).card : ℚ))
+  have hcover : (transversalNumber (trianglesOn c.remainingEdges) : ℚ) ≤
+      (cutCover c.remainingEdges (TwoLayer.fixedOld c Q) c.oldRemaining χ).card := by
+    exact_mod_cast (cutCover_covers c.remainingEdges (TwoLayer.fixedOld c Q) c.oldRemaining χ).number_le
+  have hfour : (4 : ℚ) * transversalNumber (trianglesOn c.remainingEdges) ≤
+      2 * (c.oldRemaining.card : ℚ) + 2 * ((TwoLayer.fixedOld c Q).card : ℚ) +
+        2 * (c.typeTwo.card : ℚ) + ((helperRoots c hQ).card : ℚ) := by
     change _ ≤ bitAverage _ at hχ
     linarith
   have hfour_nat : 4 * transversalNumber (trianglesOn c.remainingEdges) ≤
       2 * c.oldRemaining.card + 2 * (TwoLayer.fixedOld c Q).card +
-        2 * c.typeTwo.card + roots.card := by
+        2 * c.typeTwo.card + (helperRoots c hQ).card := by
     exact_mod_cast hfour
   have hWcard := TwoLayer.fixedOld_card c hQ
-  change 4 * transversalNumber (trianglesOn c.remainingEdges) + 4 * Q.card ≤
-    2 * c.oldRemaining.card + 6 * c.typeTwo.card + roots.card
   omega
 
 include hQ in

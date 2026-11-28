@@ -386,3 +386,135 @@ on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) 
 #print axioms TuzaBound.nu_disjointK5
 #print axioms TuzaBound.tau_disjointK5
 #print axioms TuzaBound.tuza_tight_disjointK5
+
+-- 9. Corollary 3: Strict Finite-Graph Slack & Connected-Component Strengthening (Strictness.lean)
+#check @TuzaBound.lt_finiteAverage_of_le_of_exists_lt
+#check @TuzaBound.cutCover_const_false
+#check @TuzaBound.erase_old_covers
+#check @TuzaBound.HelperArborescence.remaining_helper_random_cover_avg_le
+#check @TuzaBound.HelperArborescence.remaining_helper_random_cover_unrelaxed_strict
+#check @TuzaBound.HelperArborescence.helper_arborescence_random_cover_unrelaxed_strict
+#check @TuzaBound.Construction.bound_81_29_full_slack_strict
+#check @TuzaBound.triangles_bound_81_29_strict
+#check @TuzaBound.tuza_bound_81_29_strict
+#check @TuzaBound.tuza_bound_81_29_strict_sub
+#check @TuzaBound.triangleBearingComponents
+#check @TuzaBound.tuza_bound_81_29_components
+#check @TuzaBound.tuza_bound_81_29_components_sub
+#check @TuzaBound.cor_strict
+
+#print axioms TuzaBound.lt_finiteAverage_of_le_of_exists_lt
+#print axioms TuzaBound.cutCover_const_false
+#print axioms TuzaBound.erase_old_covers
+#print axioms TuzaBound.HelperArborescence.remaining_helper_random_cover_avg_le
+#print axioms TuzaBound.HelperArborescence.remaining_helper_random_cover_unrelaxed_strict
+#print axioms TuzaBound.HelperArborescence.helper_arborescence_random_cover_unrelaxed_strict
+#print axioms TuzaBound.Construction.bound_81_29_full_slack_strict
+#print axioms TuzaBound.triangles_bound_81_29_strict
+#print axioms TuzaBound.tuza_bound_81_29_strict
+#print axioms TuzaBound.tuza_bound_81_29_strict_sub
+#print axioms TuzaBound.tuza_bound_81_29_components
+#print axioms TuzaBound.tuza_bound_81_29_components_sub
+#print axioms TuzaBound.cor_strict
+
+-- 10. Proposition 11(i): Companion 32-Vertex Gadget H_{14,3,1} (Gadget.lean)
+#check @TuzaBound.Gadget.gadgetGraph
+#check @TuzaBound.Gadget.gadgetRed_card
+#check @TuzaBound.Gadget.gadgetBlue_card
+#check @TuzaBound.Gadget.gadgetRed_disjoint_blue
+#check @TuzaBound.Gadget.gadgetGraph_edge_card
+#check @TuzaBound.Gadget.gadgetGraph_triangle_card
+#check @TuzaBound.Gadget.gadgetGraph_colored
+#check @TuzaBound.Gadget.nu_gadgetGraph
+#check @TuzaBound.Gadget.tau_gadgetGraph
+#check @TuzaBound.Gadget.gadgetP0_maximum
+#check @TuzaBound.Gadget.gadgetP0_private_card
+#check @TuzaBound.Gadget.gadgetP1_maximum
+#check @TuzaBound.Gadget.gadgetP1_private_card
+#check @TuzaBound.Gadget.gadgetP2_maximum
+#check @TuzaBound.Gadget.gadgetP2_private_card
+#check @TuzaBound.Gadget.prop_gadget_part_i
+
+#print axioms TuzaBound.Gadget.gadgetRed_card
+#print axioms TuzaBound.Gadget.gadgetBlue_card
+#print axioms TuzaBound.Gadget.gadgetRed_disjoint_blue
+#print axioms TuzaBound.Gadget.gadgetGraph_edge_card
+#print axioms TuzaBound.Gadget.gadgetGraph_triangle_card
+#print axioms TuzaBound.Gadget.gadgetGraph_colored
+#print axioms TuzaBound.Gadget.nu_gadgetGraph
+#print axioms TuzaBound.Gadget.tau_gadgetGraph
+#print axioms TuzaBound.Gadget.gadgetP0_maximum
+#print axioms TuzaBound.Gadget.gadgetP0_private_card
+#print axioms TuzaBound.Gadget.gadgetP1_maximum
+#print axioms TuzaBound.Gadget.gadgetP1_private_card
+#print axioms TuzaBound.Gadget.gadgetP2_maximum
+#print axioms TuzaBound.Gadget.gadgetP2_private_card
+#print axioms TuzaBound.Gadget.prop_gadget_part_i
+
+-- 11. Proposition 11(ii): Exact Rational LP Ablations, Deletions, Slices, Uniqueness & Wang Point (LPCertificates.lean)
+#check @TuzaBound.LPCertificates.ablation_699_250
+#check @TuzaBound.LPCertificates.ablation_3687_1319
+#check @TuzaBound.LPCertificates.ablation_109_39
+#check @TuzaBound.LPCertificates.ablation_4071_1457
+#check @TuzaBound.LPCertificates.ablation_81_29
+#check @TuzaBound.LPCertificates.del_row3_opt
+#check @TuzaBound.LPCertificates.del_row4dd_opt
+#check @TuzaBound.LPCertificates.del_row5_opt
+#check @TuzaBound.LPCertificates.del_row5dd_opt
+#check @TuzaBound.LPCertificates.del_row6a_opt
+#check @TuzaBound.LPCertificates.del_row6b_opt
+#check @TuzaBound.LPCertificates.del_row6c_opt
+#check @TuzaBound.LPCertificates.slice_hh_zero
+#check @TuzaBound.LPCertificates.slice_d_hh_zero
+#check @TuzaBound.LPCertificates.slice_h_zero
+#check @TuzaBound.LPCertificates.slice_d_h_zero
+#check @TuzaBound.LPCertificates.slice_c_zero
+#check @TuzaBound.LPCertificates.slice_a_zero
+#check @TuzaBound.LPCertificates.slice_a_h_zero
+#check @TuzaBound.LPCertificates.slice_b_zero
+#check @TuzaBound.LPCertificates.neutral_slices_81_29
+#check @TuzaBound.LPCertificates.finite_primal_face_unique
+#check @TuzaBound.LPCertificates.dual_uniqueness_slack_identity
+#check @TuzaBound.LPCertificates.wang_point_and_gaps
+
+#print axioms TuzaBound.LPCertificates.ablation_699_250
+#print axioms TuzaBound.LPCertificates.ablation_3687_1319
+#print axioms TuzaBound.LPCertificates.ablation_109_39
+#print axioms TuzaBound.LPCertificates.ablation_4071_1457
+#print axioms TuzaBound.LPCertificates.ablation_81_29
+#print axioms TuzaBound.LPCertificates.del_row3_opt
+#print axioms TuzaBound.LPCertificates.del_row4dd_opt
+#print axioms TuzaBound.LPCertificates.del_row5_opt
+#print axioms TuzaBound.LPCertificates.del_row5dd_opt
+#print axioms TuzaBound.LPCertificates.del_row6a_opt
+#print axioms TuzaBound.LPCertificates.del_row6b_opt
+#print axioms TuzaBound.LPCertificates.del_row6c_opt
+#print axioms TuzaBound.LPCertificates.slice_hh_zero
+#print axioms TuzaBound.LPCertificates.slice_d_hh_zero
+#print axioms TuzaBound.LPCertificates.slice_h_zero
+#print axioms TuzaBound.LPCertificates.slice_d_h_zero
+#print axioms TuzaBound.LPCertificates.slice_c_zero
+#print axioms TuzaBound.LPCertificates.slice_a_zero
+#print axioms TuzaBound.LPCertificates.slice_a_h_zero
+#print axioms TuzaBound.LPCertificates.slice_b_zero
+#print axioms TuzaBound.LPCertificates.neutral_slices_81_29
+#print axioms TuzaBound.LPCertificates.finite_primal_face_unique
+#print axioms TuzaBound.LPCertificates.dual_uniqueness_slack_identity
+#print axioms TuzaBound.LPCertificates.wang_point_and_gaps
+
+-- 12. Proposition 11(iii): Exhaustive Two-Book Set-Partition Checks (TwoBookPartitions.lean)
+#check @TuzaBound.TwoBookPartitions.bell_10_card
+#check @TuzaBound.TwoBookPartitions.nonPrivate10_admissible_card
+#check @TuzaBound.TwoBookPartitions.nonPrivate10_no_obstruction
+#check @TuzaBound.TwoBookPartitions.bell_9_card
+#check @TuzaBound.TwoBookPartitions.root9_admissible_card
+#check @TuzaBound.TwoBookPartitions.root9_no_obstruction
+#check @TuzaBound.TwoBookPartitions.prop_gadget_part_iii
+
+#print axioms TuzaBound.TwoBookPartitions.bell_10_card
+#print axioms TuzaBound.TwoBookPartitions.nonPrivate10_admissible_card
+#print axioms TuzaBound.TwoBookPartitions.nonPrivate10_no_obstruction
+#print axioms TuzaBound.TwoBookPartitions.bell_9_card
+#print axioms TuzaBound.TwoBookPartitions.root9_admissible_card
+#print axioms TuzaBound.TwoBookPartitions.root9_no_obstruction
+#print axioms TuzaBound.TwoBookPartitions.prop_gadget_part_iii

@@ -9,3 +9,7 @@ module
 public import TuzaBound.Main
 public import TuzaBound.FixedPoint
 public import TuzaBound.ExtremalAndDuality
+public import TuzaBound.Strictness
+public import TuzaBound.Gadget
+public import TuzaBound.LPCertificates
+public import TuzaBound.TwoBookPartitions
