@@ -84,8 +84,20 @@ sources:
     id: "https://doi.org/10.1016/S0012-365X(98)00183-6"
     type: paper
     location: "Discrete Mathematics 195 (1999), 251-254"
-    relationship: background
-    note: "Establishes the classical universal bound tau(G) <= (66 / 23) * nu(G). Publisher abstract and record checked; the full text is unread [to check]."
+    relationship: adapts
+    note: >-
+      Read in full (published Discrete Mathematics 195 (1999), pp. 251-254,
+      cached as UP-0002, 2026-11-29). Section 1 introduces the old-edge packing
+      construction (maximum independent family B of size nu(G), maximum
+      independent family B_1 of type-(B, 1) triangles with |B_1| = gamma * nu,
+      deleted graph G' with all triangles of type (B, 2) or (B, 3), and
+      residual packings B_2 and B') and proves Lemma 1 (first transversal
+      tau(G) <= (3 - gamma) * nu(G), i.e. t <= 3n - a), Lemmas 2-4, and
+      Theorem 5 (tau(G) <= (66 / 23) * nu(G), plus the induction remark
+      improving epsilon to (23 - sqrt(481)) / 8). The companion paper's
+      Haxell-Wang packing setup and row (3), used by Theorem 2 and formalized
+      in TuzaBound/Construction/Setup.lean (ported from Wang), adapt this
+      construction.
   - title: "A conjecture on triangles of graphs"
     authors:
       - "Zsolt Tuza"
