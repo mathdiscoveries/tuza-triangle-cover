@@ -374,7 +374,9 @@ theorem del_row6c_opt :
 
 /-! ### 3. All Eight Conditional Slices + Three Neutral Coordinates -/
 
-private theorem ray_sevenRow (db : Bool) :
+/-- The point `(6, 23, 18, 6, 0, 6, 0, 0)/29` with `t = 81/29` is feasible for the seven rows, on
+both domains. -/
+theorem ray_sevenRow (db : Bool) :
     SevenRowLP db (6/29) (23/29) (18/29) (6/29) 0 (6/29) 0 0 (81/29) := by
   refine ⟨⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
@@ -559,6 +561,686 @@ theorem wang_point_and_gaps :
     ((699 / 250 : ℚ) - 81 / 29 = 21 / 7250) ∧
     ((165 / 59 : ℚ) - 81 / 29 = 6 / 1711) := by
   norm_num
+
+/-- **Rows (3) and (5) at Wang's normalized point** `(a, m, b, c) = (12, 39, 39, 12)/59` with
+`d = hh = h0 = h1 = 0`: the point lies in both domains, the right side of row (3) there is
+`165/59` and the right side of row (5) is `141/59`. -/
+theorem wang_point_rows :
+    (∀ db, FiniteLPBase db (12/59) (39/59) (39/59) (12/59) 0 0 0 0 (141/59)) ∧
+    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) := by
+  refine ⟨fun db => ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by cases db <;> norm_num⟩, fun t => ?_, fun t => ?_⟩
+  · unfold Row3
+    constructor <;> intro h <;> linarith
+  · unfold Row5
+    constructor <;> intro h <;> linarith
+
+/-- At the scale `n = 59` the two row bounds of `wang_point_rows` are `165` and `141`. -/
+theorem wang_point_rows_scaled :
+    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ 59 * t ≤ 165) ∧
+    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ 59 * t ≤ 141) := by
+  refine ⟨fun t => ?_, fun t => ?_⟩
+  · rw [wang_point_rows.2.1 t]
+    constructor <;> intro h <;> linarith
+  · rw [wang_point_rows.2.2 t]
+    constructor <;> intro h <;> linarith
+
+/-! ### 6. Proposition 11(ii), assembled -/
+
+/-- A row, as a condition on a point `(a, m, b, c, d, hh, h0, h1)` and a value `t`. -/
+abbrev LPRow := ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop
+
+/-- The point with value `t` lies in the domain (`P` for `db = false`, its part with the deeper
+blue budget for `db = true`) and satisfies every listed row. -/
+def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+  FiniteLPBase db a m b c d hh h0 h1 t ∧ ∀ R ∈ rows, R a m b c d hh h0 h1 t
+
+/-- The largest value of `t` on the set `S` is `v`, and it is attained. -/
+def IsLPMax (S : LPRow) (v : ℚ) : Prop :=
+  (∀ a m b c d hh h0 h1 t, S a m b c d hh h0 h1 t → t ≤ v) ∧
+  ∃ a m b c d hh h0 h1, S a m b c d hh h0 h1 v
+
+/-- The six rows `(3, 4'', 5, 5'', 6a, 6b)`. -/
+def sixRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b]
+
+/-- The seven rows `(3, 4'', 5, 5'', 6a, 6b, 6c)`. -/
+def sevenRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]
+
+/-- `Feasible` for the six rows is `SixRowLP`. -/
+theorem feasible_sixRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℚ} :
+    Feasible db sixRows a m b c d hh h0 h1 t ↔ SixRowLP db a m b c d hh h0 h1 t := by
+  constructor
+  · rintro ⟨hB, hR⟩
+    exact ⟨hB, hR Row3 (List.Mem.head _),
+      hR Row4dd (List.Mem.tail _ (List.Mem.head _)),
+      hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))),
+      hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))),
+      hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))),
+      hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))⟩
+  · rintro ⟨hB, r0, r1, r2, r3, r4, r5⟩
+    exact ⟨hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- `Feasible` for the seven rows is `SevenRowLP`. -/
+theorem feasible_sevenRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℚ} :
+    Feasible db sevenRows a m b c d hh h0 h1 t ↔ SevenRowLP db a m b c d hh h0 h1 t := by
+  constructor
+  · rintro ⟨hB, hR⟩
+    exact ⟨hB, hR Row3 (List.Mem.head _),
+      hR Row4dd (List.Mem.tail _ (List.Mem.head _)),
+      hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))),
+      hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))),
+      hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))),
+      hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))),
+      hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))⟩
+  · rintro ⟨hB, r0, r1, r2, r3, r4, r5, r6⟩
+    exact ⟨hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_cons.2
+      ⟨r6, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum under these rows with the deeper budget is `699 / 250`. -/
+theorem lp_max_ladder_one :
+    IsLPMax (Feasible true [Row3, Row4p, Row5, Row6a, Row6c]) (699 / 250) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact ablation_699_250.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4p (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, rfl⟩ := ablation_699_250.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩
+
+/-- The maximum under these rows with the deeper budget is `3687 / 1319`. -/
+theorem lp_max_ladder_two :
+    IsLPMax (Feasible true [Row3, Row4p, Row5, Row3h, Row6a, Row6c]) (3687 / 1319) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact ablation_3687_1319.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4p (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row3h (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := ablation_3687_1319.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum under these rows with the deeper budget is `109 / 39`. -/
+theorem lp_max_ladder_three :
+    IsLPMax (Feasible true [Row3, Row4p, Row5, Row2h, Row6a, Row6c]) (109 / 39) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact ablation_109_39.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4p (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row2h (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := ablation_109_39.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum under these rows with the deeper budget is `4071 / 1457`. -/
+theorem lp_max_ladder_four :
+    IsLPMax (Feasible true [Row3, Row4wang, Row4depth, Row5, Row5dd, Row6a, Row6b, Row6c]) (4071 / 1457) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact ablation_4071_1457.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4wang (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row4depth (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+      (hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, r6, r7, rfl⟩ := ablation_4071_1457.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_cons.2
+      ⟨r6, List.forall_mem_cons.2
+      ⟨r7, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum under the six rows with the deeper budget is `81/29`. -/
+theorem lp_max_ladder_five : IsLPMax (Feasible true sixRows) (81 / 29) :=
+  ⟨fun a m b c d hh h0 h1 t h =>
+      ablation_81_29.1 a m b c d hh h0 h1 t (feasible_sixRows_iff.1 h),
+    6/29, 23/29, 18/29, 6/29, 0, 6/29, 0, 0,
+    feasible_sixRows_iff.2 (by
+      obtain ⟨hB, r3, r4, r5, r5dd, r6a, r6b, _⟩ := ray_sevenRow true
+      exact ⟨hB, r3, r4, r5, r5dd, r6a, r6b⟩)⟩
+
+/-- The maximum under the seven rows with the deeper budget is `81/29`, and the point
+`(6, 23, 18, 6, 0, 6, 0, 0)/29` is the only point that attains it. -/
+theorem lp_max_seven_unique :
+    IsLPMax (Feasible true sevenRows) (81 / 29) ∧
+    ∀ a m b c d hh h0 h1, Feasible true sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+      a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
+      d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0 := by
+  refine ⟨⟨fun a m b c d hh h0 h1 t h => ?_, 6/29, 23/29, 18/29, 6/29, 0, 6/29, 0, 0,
+    feasible_sevenRows_iff.2 (ray_sevenRow true)⟩, fun a m b c d hh h0 h1 => ⟨fun h => ?_, ?_⟩⟩
+  · obtain ⟨hB, r3, r4, r5, r5dd, r6a, r6b, _⟩ := feasible_sevenRows_iff.1 h
+    exact ablation_81_29.1 a m b c d hh h0 h1 t ⟨hB, r3, r4, r5, r5dd, r6a, r6b⟩
+  · obtain ⟨ha, hm, hb, hc, hd, hhh, hh0, hh1, _, _⟩ :=
+      finite_primal_face_unique (feasible_sevenRows_iff.1 h) le_rfl
+    exact ⟨ha, hm, hb, hc, hd, hhh, hh0, hh1⟩
+  · rintro ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    exact feasible_sevenRows_iff.2 (ray_sevenRow true)
+
+/-- The maximum without row `Row3` is `3`. -/
+theorem lp_max_drop_row3 :
+    IsLPMax (Feasible false [Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact del_row3_opt.1 a m b c d hh h0 h1 t hB
+      (hR Row4dd (List.Mem.head _))
+      (hR Row5 (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := del_row3_opt.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum without row `Row4dd` is `3`. -/
+theorem lp_max_drop_row4dd :
+    IsLPMax (Feasible false [Row3, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact del_row4dd_opt.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row5 (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := del_row4dd_opt.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum without row `Row5` is `37 / 13`. -/
+theorem lp_max_drop_row5 :
+    IsLPMax (Feasible false [Row3, Row4dd, Row5dd, Row6a, Row6b, Row6c]) (37 / 13) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact del_row5_opt.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4dd (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := del_row5_opt.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum without row `Row5dd` is `699 / 250`. -/
+theorem lp_max_drop_row5dd :
+    IsLPMax (Feasible false [Row3, Row4dd, Row5, Row6a, Row6b, Row6c]) (699 / 250) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact del_row5dd_opt.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4dd (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := del_row5dd_opt.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum without row `Row6a` is `45 / 16`. -/
+theorem lp_max_drop_row6a :
+    IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6b, Row6c]) (45 / 16) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact del_row6a_opt.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4dd (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6b (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := del_row6a_opt.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum without row `Row6b` is `81 / 29`. -/
+theorem lp_max_drop_row6b :
+    IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6a, Row6c]) (81 / 29) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hB, hR⟩ := h
+    exact del_row6b_opt.1 a m b c d hh h0 h1 t hB
+      (hR Row3 (List.Mem.head _))
+      (hR Row4dd (List.Mem.tail _ (List.Mem.head _)))
+      (hR Row5 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+      (hR Row5dd (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+      (hR Row6a (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))))
+      (hR Row6c (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))))
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hB, r0, r1, r2, r3, r4, r5, rfl⟩ := del_row6b_opt.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, hB, List.forall_mem_cons.2
+      ⟨r0, List.forall_mem_cons.2
+      ⟨r1, List.forall_mem_cons.2
+      ⟨r2, List.forall_mem_cons.2
+      ⟨r3, List.forall_mem_cons.2
+      ⟨r4, List.forall_mem_cons.2
+      ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
+
+/-- The maximum without row `Row6c` is `81/29`. -/
+theorem lp_max_drop_row6c : IsLPMax (Feasible false sixRows) (81 / 29) :=
+  ⟨fun a m b c d hh h0 h1 t h => del_row6c_opt.1 a m b c d hh h0 h1 t (feasible_sixRows_iff.1 h),
+    6/29, 23/29, 18/29, 6/29, 0, 6/29, 0, 0,
+    feasible_sixRows_iff.2 (by
+      obtain ⟨hB, r3, r4, r5, r5dd, r6a, r6b, _⟩ := ray_sevenRow false
+      exact ⟨hB, r3, r4, r5, r5dd, r6a, r6b⟩)⟩
+
+/-- The points of `P` that satisfy the seven rows and the condition `Z`. -/
+def SevenOn (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) : LPRow :=
+  fun a m b c d hh h0 h1 t => Feasible false sevenRows a m b c d hh h0 h1 t ∧ Z a m b c d hh h0 h1
+
+/-- The maximum on `P` under the seven rows with `hh = 0` is `282 / 101`. -/
+theorem lp_max_slice_hh_zero :
+    IsLPMax (SevenOn (fun _a _m _b _c _d hh _h0 _h1 => hh = 0)) (282 / 101) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    have hz : hh = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    exact slice_hh_zero.1 a m b c d hh h0 h1 t hS hz
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, hz, rfl⟩ := slice_hh_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, hz⟩
+
+/-- The maximum on `P` under the seven rows with `d = 0 ∧ hh = 0` is `39 / 14`. -/
+theorem lp_max_slice_d_hh_zero :
+    IsLPMax (SevenOn (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0)) (39 / 14) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    obtain ⟨hd, hz⟩ : d = 0 ∧ hh = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    exact slice_d_hh_zero.1 a m b c d hh h0 h1 t hS hd hz
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, hd, hz, rfl⟩ := slice_d_hh_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, ⟨hd, hz⟩⟩
+
+/-- The maximum on `P` under the seven rows with `hh + h0 = 0` is `36 / 13`. -/
+theorem lp_max_slice_h_zero :
+    IsLPMax (SevenOn (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0)) (36 / 13) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    have hs : hh + h0 = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    have hz : hh = 0 := by linarith [hB.nonneg_hh, hB.nonneg_h0]
+    have hz0 : h0 = 0 := by linarith [hB.nonneg_hh, hB.nonneg_h0]
+    exact slice_h_zero.1 a m b c d hh h0 h1 t hS hz hz0
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, hz, hz0, rfl⟩ := slice_h_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, (show hh + h0 = 0 by rw [hz, hz0, add_zero])⟩
+
+/-- The maximum on `P` under the seven rows with `d = 0 ∧ hh + h0 = 0` is `11 / 4`. -/
+theorem lp_max_slice_d_h_zero :
+    IsLPMax (SevenOn (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0)) (11 / 4) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    obtain ⟨hd, hs⟩ : d = 0 ∧ hh + h0 = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    have hz : hh = 0 := by linarith [hB.nonneg_hh, hB.nonneg_h0]
+    have hz0 : h0 = 0 := by linarith [hB.nonneg_hh, hB.nonneg_h0]
+    exact slice_d_h_zero.1 a m b c d hh h0 h1 t hS hd hz hz0
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, hd, hz, hz0, rfl⟩ := slice_d_h_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, ⟨hd, (show hh + h0 = 0 by rw [hz, hz0, add_zero])⟩⟩
+
+/-- The maximum on `P` under the seven rows with `c = 0` is `27 / 10`. -/
+theorem lp_max_slice_c_zero :
+    IsLPMax (SevenOn (fun _a _m _b c _d _hh _h0 _h1 => c = 0)) (27 / 10) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    have hc : c = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    exact slice_c_zero.1 a m b c d hh h0 h1 t hS hc
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, hc, rfl⟩ := slice_c_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, hc⟩
+
+/-- The maximum on `P` under the seven rows with `a = 0` is `51 / 19`. -/
+theorem lp_max_slice_a_zero :
+    IsLPMax (SevenOn (fun a _m _b _c _d _hh _h0 _h1 => a = 0)) (51 / 19) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    have ha : a = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    exact slice_a_zero.1 a m b c d hh h0 h1 t hS ha
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, ha, rfl⟩ := slice_a_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, ha⟩
+
+/-- The maximum on `P` under the seven rows with `a = 0 ∧ hh + h0 = 0` is `21 / 8`. -/
+theorem lp_max_slice_a_h_zero :
+    IsLPMax (SevenOn (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)) (21 / 8) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    obtain ⟨ha, hs⟩ : a = 0 ∧ hh + h0 = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    have hz : hh = 0 := by linarith [hB.nonneg_hh, hB.nonneg_h0]
+    have hz0 : h0 = 0 := by linarith [hB.nonneg_hh, hB.nonneg_h0]
+    exact slice_a_h_zero.1 a m b c d hh h0 h1 t hS ha hz hz0
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, ha, hz, hz0, rfl⟩ := slice_a_h_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, ⟨ha, (show hh + h0 = 0 by rw [hz, hz0, add_zero])⟩⟩
+
+/-- The maximum on `P` under the seven rows with `b = 0` is `18 / 7`. -/
+theorem lp_max_slice_b_zero :
+    IsLPMax (SevenOn (fun _a _m b _c _d _hh _h0 _h1 => b = 0)) (18 / 7) := by
+  refine ⟨fun a m b c d hh h0 h1 t h => ?_, ?_⟩
+  · obtain ⟨hF, hZ⟩ := h
+    have hb : b = 0 := hZ
+    have hS := feasible_sevenRows_iff.1 hF
+    have hB := hS.1
+    exact slice_b_zero.1 a m b c d hh h0 h1 t hS hb
+  · obtain ⟨a, m, b, c, d, hh, h0, h1, t, hS, hb, rfl⟩ := slice_b_zero.2
+    exact ⟨a, m, b, c, d, hh, h0, h1, feasible_sevenRows_iff.2 hS, hb⟩
+
+/-- The maximum on `P` under the seven rows with `d = 0` is `81/29`. -/
+theorem lp_max_neutral_d :
+    IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) :=
+  ⟨fun a m b c d hh h0 h1 t h =>
+      neutral_slices_81_29.1 a m b c d hh h0 h1 t (feasible_sevenRows_iff.1 h.1),
+    6/29, 23/29, 18/29, 6/29, 0, 6/29, 0, 0,
+    feasible_sevenRows_iff.2 (ray_sevenRow false), rfl⟩
+
+/-- The maximum on `P` under the seven rows with `h0 = 0` is `81/29`. -/
+theorem lp_max_neutral_h0 :
+    IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) :=
+  ⟨fun a m b c d hh h0 h1 t h =>
+      neutral_slices_81_29.1 a m b c d hh h0 h1 t (feasible_sevenRows_iff.1 h.1),
+    6/29, 23/29, 18/29, 6/29, 0, 6/29, 0, 0,
+    feasible_sevenRows_iff.2 (ray_sevenRow false), rfl⟩
+
+/-- The maximum on `P` under the seven rows with `h1 = 0` is `81/29`. -/
+theorem lp_max_neutral_h1 :
+    IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29) :=
+  ⟨fun a m b c d hh h0 h1 t h =>
+      neutral_slices_81_29.1 a m b c d hh h0 h1 t (feasible_sevenRows_iff.1 h.1),
+    6/29, 23/29, 18/29, 6/29, 0, 6/29, 0, 0,
+    feasible_sevenRows_iff.2 (ray_sevenRow false), rfl⟩
+
+/-- The multipliers certify the bound `v` on the points of `P` with `Z`: they are nonnegative and
+not all zero, and the combination of the right sides of the seven rows with these multipliers is
+at most `v` times their sum. Each `t`-variable is any value allowed by its row, so it may be the
+right side itself. -/
+def Certifies (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) (v : ℚ)
+    (w3 w4 w5 w5dd w6a w6b w6c : ℚ) : Prop :=
+  (0 ≤ w3 ∧ 0 ≤ w4 ∧ 0 ≤ w5 ∧ 0 ≤ w5dd ∧ 0 ≤ w6a ∧ 0 ≤ w6b ∧ 0 ≤ w6c) ∧
+  0 < w3 + w4 + w5 + w5dd + w6a + w6b + w6c ∧
+  ∀ a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c,
+    FiniteLPBase false a m b c d hh h0 h1 t → Z a m b c d hh h0 h1 →
+    Row3 a m b c d hh h0 h1 t3 → Row4dd a m b c d hh h0 h1 t4 → Row5 a m b c d hh h0 h1 t5 →
+    Row5dd a m b c d hh h0 h1 t5dd → Row6a a m b c d hh h0 h1 t6a →
+    Row6b a m b c d hh h0 h1 t6b → Row6c a m b c d hh h0 h1 t6c →
+    w3 * t3 + w4 * t4 + w5 * t5 + w5dd * t5dd + w6a * t6a + w6b * t6b + w6c * t6c ≤
+      v * (w3 + w4 + w5 + w5dd + w6a + w6b + w6c)
+
+/-- A certificate gives the bound: every point of `P` with `Z` that satisfies the seven rows has
+`t ≤ v`. -/
+theorem Certifies.bound {Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop}
+    {v w3 w4 w5 w5dd w6a w6b w6c : ℚ} (hC : Certifies Z v w3 w4 w5 w5dd w6a w6b w6c)
+    {a m b c d hh h0 h1 t : ℚ} (h : SevenOn Z a m b c d hh h0 h1 t) : t ≤ v := by
+  obtain ⟨_, hpos, hcomb⟩ := hC
+  obtain ⟨hF, hZ⟩ := h
+  obtain ⟨hB, r3, r4, r5, r5dd, r6a, r6b, r6c⟩ := feasible_sevenRows_iff.1 hF
+  have hle := hcomb a m b c d hh h0 h1 t t t t t t t t hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  refine le_of_mul_le_mul_right ?_ hpos
+  linarith
+
+/-- The multipliers `(35, 14, 28, 3, 6, 0, 15)` certify `282 / 101` when `hh = 0`. -/
+theorem certifies_slice_hh_zero :
+    Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0 15 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  have hz : hh = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(5, 2, 4, 0, 0, 3, 0)` certify `39 / 14` when `d = 0 ∧ hh = 0`. -/
+theorem certifies_slice_d_hh_zero :
+    Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0 0 3 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  obtain ⟨hd, hz⟩ : d = 0 ∧ hh = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(5, 2, 0, 3, 2, 1, 0)` certify `36 / 13` when `hh + h0 = 0`. -/
+theorem certifies_slice_h_zero :
+    Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2 1 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  have hs : hh + h0 = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(5, 2, 0, 2, 0, 3, 0)` certify `11 / 4` when `d = 0 ∧ hh + h0 = 0`. -/
+theorem certifies_slice_d_h_zero :
+    Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5 2 0 2 0 3 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  obtain ⟨hd, hs⟩ : d = 0 ∧ hh + h0 = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(5, 2, 0, 0, 3, 0, 0)` certify `27 / 10` when `c = 0`. -/
+theorem certifies_slice_c_zero :
+    Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3 0 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  have hc : c = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(0, 4, 8, 1, 2, 4, 0)` certify `51 / 19` when `a = 0`. -/
+theorem certifies_slice_a_zero :
+    Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1 2 4 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  have ha : a = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(0, 2, 0, 3, 2, 1, 0)` certify `21 / 8` when `a = 0 ∧ hh + h0 = 0`. -/
+theorem certifies_slice_a_h_zero :
+    Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0) (21 / 8) 0 2 0 3 2 1 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  obtain ⟨ha, hs⟩ : a = 0 ∧ hh + h0 = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- The multipliers `(5, 2, 0, 0, 0, 0, 0)` certify `18 / 7` when `b = 0`. -/
+theorem certifies_slice_b_zero :
+    Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0 0 0 0 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  intro a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB hZ r3 r4 r5 r5dd r6a r6b r6c
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩ := hB
+  have hb : b = 0 := hZ
+  unfold Row3 at r3
+  unfold Row4dd at r4
+  unfold Row5 at r5
+  unfold Row5dd at r5dd
+  unfold Row6a at r6a
+  unfold Row6b at r6b
+  unfold Row6c at r6c
+  linarith
+
+/-- **Proposition 11(ii).** With the deeper budget: the five maxima of the ladder, and the maximum
+`81/29` under the seven rows, attained only at `(6, 23, 18, 6, 0, 6, 0, 0)/29`. On `P`: the seven
+maxima when one of the rows `(3, 4'', 5, 5'', 6a, 6b, 6c)` is dropped, in this order; the eight
+conditional maxima of Table 1 and the multipliers that certify them; the maximum `81/29` with
+`d = 0`, with `h0 = 0` and with `h1 = 0`. At `(a, m, b, c) = (12, 39, 39, 12)/59` with the other
+coordinates zero, rows (3) and (5) have right sides `165/59` and `141/59`. -/
+theorem prop11_ii :
+    (IsLPMax (Feasible true [Row3, Row4p, Row5, Row6a, Row6c]) (699 / 250) ∧
+      IsLPMax (Feasible true [Row3, Row4p, Row5, Row3h, Row6a, Row6c]) (3687 / 1319) ∧
+      IsLPMax (Feasible true [Row3, Row4p, Row5, Row2h, Row6a, Row6c]) (109 / 39) ∧
+      IsLPMax (Feasible true [Row3, Row4wang, Row4depth, Row5, Row5dd, Row6a, Row6b, Row6c]) (4071 / 1457) ∧
+      IsLPMax (Feasible true sixRows) (81 / 29)) ∧
+    (IsLPMax (Feasible true sevenRows) (81 / 29) ∧
+      ∀ a m b c d hh h0 h1, Feasible true sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+        a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
+        d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0) ∧
+    (IsLPMax (Feasible false [Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) ∧
+      IsLPMax (Feasible false [Row3, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5dd, Row6a, Row6b, Row6c]) (37 / 13) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5, Row6a, Row6b, Row6c]) (699 / 250) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6b, Row6c]) (45 / 16) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6a, Row6c]) (81 / 29) ∧
+      IsLPMax (Feasible false sixRows) (81 / 29)) ∧
+    ((IsLPMax (SevenOn (fun _a _m _b _c _d hh _h0 _h1 => hh = 0)) (282 / 101) ∧
+        Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0 15) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0)) (39 / 14) ∧
+        Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0 0 3 0) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0)) (36 / 13) ∧
+        Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2 1 0) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0)) (11 / 4) ∧
+        Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5 2 0 2 0 3 0) ∧
+      (IsLPMax (SevenOn (fun _a _m _b c _d _hh _h0 _h1 => c = 0)) (27 / 10) ∧
+        Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3 0 0) ∧
+      (IsLPMax (SevenOn (fun a _m _b _c _d _hh _h0 _h1 => a = 0)) (51 / 19) ∧
+        Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1 2 4 0) ∧
+      (IsLPMax (SevenOn (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)) (21 / 8) ∧
+        Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0) (21 / 8) 0 2 0 3 2 1 0) ∧
+      (IsLPMax (SevenOn (fun _a _m b _c _d _hh _h0 _h1 => b = 0)) (18 / 7) ∧
+        Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0 0 0 0)) ∧
+    (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
+      IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
+      IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
+    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) :=
+  ⟨⟨lp_max_ladder_one, lp_max_ladder_two, lp_max_ladder_three, lp_max_ladder_four,
+      lp_max_ladder_five⟩,
+    lp_max_seven_unique,
+    ⟨lp_max_drop_row3, lp_max_drop_row4dd, lp_max_drop_row5,
+      lp_max_drop_row5dd, lp_max_drop_row6a, lp_max_drop_row6b, lp_max_drop_row6c⟩,
+    ⟨⟨lp_max_slice_hh_zero, certifies_slice_hh_zero⟩,
+      ⟨lp_max_slice_d_hh_zero, certifies_slice_d_hh_zero⟩,
+      ⟨lp_max_slice_h_zero, certifies_slice_h_zero⟩,
+      ⟨lp_max_slice_d_h_zero, certifies_slice_d_h_zero⟩,
+      ⟨lp_max_slice_c_zero, certifies_slice_c_zero⟩,
+      ⟨lp_max_slice_a_zero, certifies_slice_a_zero⟩,
+      ⟨lp_max_slice_a_h_zero, certifies_slice_a_h_zero⟩,
+      ⟨lp_max_slice_b_zero, certifies_slice_b_zero⟩⟩,
+    ⟨lp_max_neutral_d, lp_max_neutral_h0, lp_max_neutral_h1⟩,
+    wang_point_rows.2.1, wang_point_rows.2.2⟩
 
 end LPCertificates
 

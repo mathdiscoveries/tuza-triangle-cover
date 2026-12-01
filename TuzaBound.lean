@@ -13,3 +13,5 @@ public import TuzaBound.Strictness
 public import TuzaBound.Gadget
 public import TuzaBound.LPCertificates
 public import TuzaBound.TwoBookPartitions
+public import TuzaBound.TwoBookModel
+public import TuzaBound.PropGadget

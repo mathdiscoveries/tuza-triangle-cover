@@ -677,7 +677,7 @@ private theorem mk10_inj :
   rfl
 
 /-- Every admissible 10-role RGS equals `mk10 q` for some `q ∈ admissible10Tuples`. -/
-private theorem mem_admissible10_of_rgs {f : Fin 10 → Fin 10}
+theorem mem_admissible10_of_rgs {f : Fin 10 → Fin 10}
     (hrgs : IsRGS f) (hadm : IsAdmissibleNonPrivate10 f) :
     ∃ q ∈ admissible10Tuples, f = mk10 q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2 := by
   have ⟨hdist1, hdist2, _, hbase8, _, _, _, _, hfi⟩ := hadm
@@ -890,7 +890,7 @@ private theorem mk9_inj :
   rfl
 
 /-- Every admissible 9-role RGS equals `mk9 q` for some `q ∈ admissible9Tuples`. -/
-private theorem mem_admissible9_of_rgs {f : Fin 9 → Fin 9}
+theorem mem_admissible9_of_rgs {f : Fin 9 → Fin 9}
     (hrgs : IsRGS f) (hadm : IsAdmissibleRoot9 f) :
     ∃ q ∈ admissible9Tuples, f = mk9 q.1 q.2.1 q.2.2.1 q.2.2.2 := by
   have ⟨hdist1, hdist2, _, hbase8, _, _, hfi⟩ := hadm

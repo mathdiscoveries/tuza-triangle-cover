@@ -977,6 +977,81 @@ theorem prop_gadget_part_i :
   · rw [gadgetP0_card, gadgetP1_card, gadgetP2_card, gadgetP1_private_card, gadgetP2_private_card]
   · rw [gadgetP0_card, gadgetP1_card, gadgetP2_card, gadgetP2_private_card]
 
+private theorem vertex_listed : ∀ v : Fin 32,
+    (redPairs ++ bluePairs).any (fun p => p.1 == v || p.2 == v) = true := by decide
+
+private theorem hasEdge_of_mem {pairs : List (Fin 32 × Fin 32)} {p : Fin 32 × Fin 32}
+    (hp : p ∈ pairs) : hasEdge pairs p.1 p.2 = true :=
+  List.any_eq_true.mpr ⟨p, hp, by simp⟩
+
+/-- Every one of the 32 vertices of `gadgetGraph` is an endpoint of an edge. -/
+theorem gadgetGraph_no_isolated (v : Fin 32) : ∃ w, gadgetGraph.Adj v w := by
+  obtain ⟨p, hp, hv⟩ := List.any_eq_true.mp (vertex_listed v)
+  have hadj : gadgetGraph.Adj p.1 p.2 := by
+    change hasEdge redPairs p.1 p.2 = true ∨ hasEdge bluePairs p.1 p.2 = true
+    rcases List.mem_append.mp hp with h | h
+    · exact Or.inl (hasEdge_of_mem h)
+    · exact Or.inr (hasEdge_of_mem h)
+  simp only [Bool.or_eq_true, beq_iff_eq] at hv
+  rcases hv with h | h
+  · exact ⟨p.2, by rw [← h]; exact hadj⟩
+  · exact ⟨p.1, by rw [← h]; exact hadj.symm⟩
+
+/-- **Proposition 11(i) for the named graph.** On `gadgetGraph`, whose edges are the 14 red
+edges `gadgetRed` and the 48 blue edges `gadgetBlue`: no vertex is isolated, there are 32
+triangles, each with exactly one red edge, the families `gadgetP0`, `gadgetP1`, `gadgetP2` are
+maximum packings of the successive residual families, with sizes `(14, 3, 1)` and private
+counts `(0, 0, 1)`, and `ν = τ = 14`. -/
+theorem gadgetGraph_prop11i :
+    (∀ v : Fin 32, ∃ w, gadgetGraph.Adj v w) ∧
+    Disjoint gadgetRed gadgetBlue ∧
+    graphEdges gadgetGraph = gadgetRed ∪ gadgetBlue ∧
+    gadgetRed.card = 14 ∧ gadgetBlue.card = 48 ∧ (graphEdges gadgetGraph).card = 62 ∧
+    (graphTriangles gadgetGraph).card = 32 ∧
+    (∀ T ∈ graphTriangles gadgetGraph, (T ∩ gadgetRed).card = 1) ∧
+    IsMaximumPacking (graphTriangles gadgetGraph) gadgetP0 ∧
+    IsMaximumPacking (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed gadgetP0))
+      gadgetP1 ∧
+    IsMaximumPacking
+      (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed gadgetP0))
+        (blueEdges gadgetRed gadgetP1)) gadgetP2 ∧
+    gadgetP0.card = 14 ∧ gadgetP1.card = 3 ∧ gadgetP2.card = 1 ∧
+    (privateRedPages (graphTriangles gadgetGraph) gadgetRed gadgetP0).card = 0 ∧
+    (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed gadgetP0))
+      gadgetRed gadgetP1).card = 0 ∧
+    (privateRedPages
+      (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed gadgetP0))
+        (blueEdges gadgetRed gadgetP1)) gadgetRed gadgetP2).card = 1 ∧
+    nu gadgetGraph = 14 ∧ tau gadgetGraph = 14 :=
+  ⟨gadgetGraph_no_isolated, gadgetRed_disjoint_blue, graphEdges_gadgetGraph, gadgetRed_card,
+    gadgetBlue_card, gadgetGraph_edge_card, gadgetGraph_triangle_card,
+    fun T hT => (gadgetGraph_colored T hT).2,
+    gadgetP0_maximum, gadgetP1_maximum, gadgetP2_maximum,
+    gadgetP0_card, gadgetP1_card, gadgetP2_card,
+    gadgetP0_private_card, gadgetP1_private_card, gadgetP2_private_card,
+    nu_gadgetGraph, tau_gadgetGraph⟩
+
+/-- **The three cover formulas of Proposition 11(i), over the integers.** With layer sizes
+`(p, q, r)` and private counts `(u, v, w)` of `gadgetGraph`, the values `3p - 2q + v - u`,
+`2p + 3q - 2r + w - v` and `2p + 2q + 3r - w` are all `36`. -/
+theorem gadgetGraph_cover_formulas :
+    (3 * (gadgetP0.card : ℤ) - 2 * gadgetP1.card
+      + (privateRedPages (residual (graphTriangles gadgetGraph)
+          (blueEdges gadgetRed gadgetP0)) gadgetRed gadgetP1).card
+      - (privateRedPages (graphTriangles gadgetGraph) gadgetRed gadgetP0).card = 36) ∧
+    (2 * (gadgetP0.card : ℤ) + 3 * gadgetP1.card - 2 * gadgetP2.card
+      + (privateRedPages (residual (residual (graphTriangles gadgetGraph)
+          (blueEdges gadgetRed gadgetP0)) (blueEdges gadgetRed gadgetP1)) gadgetRed gadgetP2).card
+      - (privateRedPages (residual (graphTriangles gadgetGraph)
+          (blueEdges gadgetRed gadgetP0)) gadgetRed gadgetP1).card = 36) ∧
+    (2 * (gadgetP0.card : ℤ) + 2 * gadgetP1.card + 3 * gadgetP2.card
+      - (privateRedPages (residual (residual (graphTriangles gadgetGraph)
+          (blueEdges gadgetRed gadgetP0)) (blueEdges gadgetRed gadgetP1)) gadgetRed gadgetP2).card
+      = 36) := by
+  rw [gadgetP0_card, gadgetP1_card, gadgetP2_card, gadgetP0_private_card,
+    gadgetP1_private_card, gadgetP2_private_card]
+  norm_num
+
 end Gadget
 
 end TuzaBound

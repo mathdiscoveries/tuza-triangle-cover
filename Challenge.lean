@@ -11,11 +11,13 @@ public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Setoid.Partition
+public import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 # Palomar Challenge: Universal `81 / 29` Bound and Complete Companion Results for Tuza's Conjecture
 
-Exposes all 10 main results of the companion paper
+States the 10 main results of the companion paper
 ("An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination",
 https://mathdiscoveries.org/results/tuza-triangle-cover) together with the `K_4` non-vacuity checks:
 
@@ -39,10 +41,12 @@ https://mathdiscoveries.org/results/tuza-triangle-cover) together with the `K_4`
 - **Proposition 10 (`nu_disjointK5`, `tau_disjointK5`, `tuza_tight_disjointK5`)**:
   Infinite sharpness family `k · K_5` with `ν = 2k`, `τ = 4k`, `τ = 2ν`.
 - **Proposition 11 (`prop_gadget_part_i`, `prop_gadget_part_ii`, `prop_gadget_part_iii`, `prop_gadget`)**:
-  32-vertex gadget `H_{14,3,1}`, exact rational LP ablation ladder / one-row deletions /
-  conditional slices / face-width uniqueness / Wang's point, and exhaustive two-book
-  set-partition checks (`Bell_10 = 115,975` -> 28 admissible, 0 obstructions;
-  `Bell_9 = 21,147` -> 12 admissible, 0 obstructions).
+  the graph `H_{14,3,1}` by its edge list; the maxima of the ladder, of the one-row deletions and of
+  the Table 1 slices with their multipliers, uniqueness of the seven-row maximiser, the neutral
+  coordinates, and rows (3) and (5) at Wang's point; the set partitions of ten and nine roles
+  (115,975 with 28 admissible, 21,147 with 12 admissible) and their exchanges. Its linear programs
+  are over the rationals, so the paper counts Proposition 11 by its exact-Python certificate and
+  9 of the 10 main results as proved in Lean.
 - **Non-vacuity (`nu_complete4`, `tau_complete4`)**: `ν(K_4) = 1`, `τ(K_4) = 2`.
 
 All definitions here use only Mathlib primitives in term mode (no `by` blocks or destructuring lambdas).
@@ -256,107 +260,183 @@ def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
   Row6a a m b c d hh h0 h1 t ∧
   Row6b a m b c d hh h0 h1 t
 
-/-- A canonical set partition (restricted-growth string) of `Fin n`:
-every color `k < (f i).val` has already appeared at some earlier index `j < i`. -/
-def IsRGS {n : ℕ} (f : Fin n → Fin n) : Prop :=
-  ∀ i : Fin n, ∀ k : ℕ, k < (f i).val → ∃ j : Fin n, j < i ∧ (f j).val = k
+/-- The 14 red edges of `H_{14,3,1}` as pairs of vertices. Index table: `0 = a`, `1 = b`, `2 = p`,
+`3 = q`, `4 = r`, `5 = s`, `6 = v_1`, `7 = x_1`, `8 = y_1`, `9 = v_2`, `10 = x_2`, `11 = y_2`, and
+`12 + 2 k = v_{k+4}`, `13 + 2 k = x_{k+4}` for `k = 0, ..., 9`. -/
+def redPairs : List (Fin 32 × Fin 32) :=
+  [ (0, 1), (3, 6), (3, 9), (3, 4),
+    (2, 12), (2, 14), (2, 16), (2, 18), (2, 20),
+    (2, 22), (2, 24), (2, 26), (2, 28), (2, 30) ]
 
-/-- Admissibility predicate for 10-role non-private two-book configurations (Case 1). -/
-def IsAdmissibleNonPrivate10 (f : Fin 10 → Fin 10) : Prop :=
-  let ui := f 0; let vi := f 1; let wi := f 2; let xi := f 3; let zi := f 4
-  let uk := f 5; let vk := f 6; let wk := f 7; let xk := f 8; let zk := f 9
-  let ei : Sym2 (Fin 10) := s(ui, vi)
-  let ek : Sym2 (Fin 10) := s(uk, vk)
-  let bti : Finset (Sym2 (Fin 10)) := {s(ui, wi), s(vi, wi)}
-  let btk : Finset (Sym2 (Fin 10)) := {s(uk, wk), s(vk, wk)}
-  let bqi : Finset (Sym2 (Fin 10)) := {s(ui, xi), s(vi, xi)}
-  let bqk : Finset (Sym2 (Fin 10)) := {s(uk, xk), s(vk, xk)}
-  let bzi : Finset (Sym2 (Fin 10)) := {s(ui, zi), s(vi, zi)}
-  let bzk : Finset (Sym2 (Fin 10)) := {s(uk, zk), s(vk, zk)}
-  let base8 : Finset (Sym2 (Fin 10)) := bti ∪ btk ∪ bqi ∪ bqk
-  ({ui, vi, wi, xi, zi} : Finset (Fin 10)).card = 5 ∧
-  ({uk, vk, wk, xk, zk} : Finset (Fin 10)).card = 5 ∧
-  ei ≠ ek ∧
+/-- The 48 blue edges of `H_{14,3,1}` as strictly ordered pairs (`u < v`). -/
+def bluePairs : List (Fin 32 × Fin 32) :=
+  [ -- book(a, b, [p, q, r])
+    (0, 2), (1, 2), (0, 3), (1, 3), (0, 4), (1, 4),
+    -- book(q, v1, [x1, y1]) + (a, v1)
+    (3, 7), (6, 7), (3, 8), (6, 8), (0, 6),
+    -- book(q, v2, [x2, y2]) + (a, v2)
+    (3, 10), (9, 10), (3, 11), (9, 11), (0, 9),
+    -- book(q, r, [s])
+    (3, 5), (4, 5),
+    -- books(p, v_i, [x_i]) + (a, v_i) for i = 4..13
+    (2, 13), (12, 13), (0, 12),
+    (2, 15), (14, 15), (0, 14),
+    (2, 17), (16, 17), (0, 16),
+    (2, 19), (18, 19), (0, 18),
+    (2, 21), (20, 21), (0, 20),
+    (2, 23), (22, 23), (0, 22),
+    (2, 25), (24, 25), (0, 24),
+    (2, 27), (26, 27), (0, 26),
+    (2, 29), (28, 29), (0, 28),
+    (2, 31), (30, 31), (0, 30) ]
+
+/-- Red edges of `H_{14,3,1}`. -/
+def gadgetRed : Finset (Sym2 (Fin 32)) := (redPairs.map (fun p => s(p.1, p.2))).toFinset
+
+/-- Blue edges of `H_{14,3,1}`. -/
+def gadgetBlue : Finset (Sym2 (Fin 32)) := (bluePairs.map (fun p => s(p.1, p.2))).toFinset
+
+/-- The graph `H_{14,3,1}`. -/
+def gadgetGraph : SimpleGraph (Fin 32) :=
+  SimpleGraph.fromEdgeSet ((gadgetRed ∪ gadgetBlue : Finset (Sym2 (Fin 32))) : Set (Sym2 (Fin 32)))
+
+/-- A row, as a condition on a point `(a, m, b, c, d, hh, h0, h1)` and a value `t`. -/
+abbrev LPRow := ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop
+
+/-- The point with value `t` lies in the domain (`P` for `db = false`, its part with the deeper
+blue budget for `db = true`) and satisfies every listed row. -/
+def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+  FiniteLPBase db a m b c d hh h0 h1 t ∧ ∀ R ∈ rows, R a m b c d hh h0 h1 t
+
+/-- The largest value of `t` on the set `S` is `v`, and it is attained. -/
+def IsLPMax (S : LPRow) (v : ℚ) : Prop :=
+  (∀ a m b c d hh h0 h1 t, S a m b c d hh h0 h1 t → t ≤ v) ∧
+  ∃ a m b c d hh h0 h1, S a m b c d hh h0 h1 v
+
+/-- The six rows `(3, 4'', 5, 5'', 6a, 6b)`. -/
+def sixRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b]
+
+/-- The seven rows `(3, 4'', 5, 5'', 6a, 6b, 6c)`. -/
+def sevenRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]
+
+/-- The points of `P` that satisfy the seven rows and the condition `Z`. -/
+def SevenOn (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) : LPRow :=
+  fun a m b c d hh h0 h1 t => Feasible false sevenRows a m b c d hh h0 h1 t ∧ Z a m b c d hh h0 h1
+
+/-- The multipliers certify the bound `v` on the points of `P` with `Z`: they are nonnegative and
+not all zero, and the combination of the right sides of the seven rows with these multipliers is
+at most `v` times their sum. Each `t`-variable is any value allowed by its row, so it may be the
+right side itself. -/
+def Certifies (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) (v : ℚ)
+    (w3 w4 w5 w5dd w6a w6b w6c : ℚ) : Prop :=
+  (0 ≤ w3 ∧ 0 ≤ w4 ∧ 0 ≤ w5 ∧ 0 ≤ w5dd ∧ 0 ≤ w6a ∧ 0 ≤ w6b ∧ 0 ≤ w6c) ∧
+  0 < w3 + w4 + w5 + w5dd + w6a + w6b + w6c ∧
+  ∀ a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c,
+    FiniteLPBase false a m b c d hh h0 h1 t → Z a m b c d hh h0 h1 →
+    Row3 a m b c d hh h0 h1 t3 → Row4dd a m b c d hh h0 h1 t4 → Row5 a m b c d hh h0 h1 t5 →
+    Row5dd a m b c d hh h0 h1 t5dd → Row6a a m b c d hh h0 h1 t6a →
+    Row6b a m b c d hh h0 h1 t6b → Row6c a m b c d hh h0 h1 t6c →
+    w3 * t3 + w4 * t4 + w5 * t5 + w5dd * t5dd + w6a * t6a + w6b * t6b + w6c * t6c ≤
+      v * (w3 + w4 + w5 + w5dd + w6a + w6b + w6c)
+
+/-- The two edges of the page `uvx` other than the spine `uv`. -/
+def pageEdges {V : Type*} [DecidableEq V] (u v x : V) : Finset (Sym2 V) :=
+  {s(u, x), s(v, x)}
+
+/-- Case 1 admissibility of ten role vertices, which may coincide, in any vertex type. -/
+def NonPrivateConfig {V : Type*} [DecidableEq V] (g : Fin 10 → V) : Prop :=
+  let ui := g 0; let vi := g 1; let wi := g 2; let xi := g 3; let zi := g 4
+  let uk := g 5; let vk := g 6; let wk := g 7; let xk := g 8; let zk := g 9
+  let base8 : Finset (Sym2 V) :=
+    pageEdges ui vi wi ∪ pageEdges uk vk wk ∪ pageEdges ui vi xi ∪ pageEdges uk vk xk
+  ({ui, vi, wi, xi, zi} : Finset V).card = 5 ∧
+  ({uk, vk, wk, xk, zk} : Finset V).card = 5 ∧
+  s(ui, vi) ≠ s(uk, vk) ∧
   base8.card = 8 ∧
-  Disjoint bzi (bti ∪ btk) ∧
-  Disjoint bzk (bti ∪ btk) ∧
-  ei ∉ base8 ∪ bzi ∪ bzk ∧
-  ek ∉ base8 ∪ bzi ∪ bzk ∧
-  s(wi, xi) ∈ btk
+  Disjoint (pageEdges ui vi zi) (pageEdges ui vi wi ∪ pageEdges uk vk wk) ∧
+  Disjoint (pageEdges uk vk zk) (pageEdges ui vi wi ∪ pageEdges uk vk wk) ∧
+  s(ui, vi) ∉ base8 ∪ pageEdges ui vi zi ∪ pageEdges uk vk zk ∧
+  s(uk, vk) ∉ base8 ∪ pageEdges ui vi zi ∪ pageEdges uk vk zk ∧
+  s(wi, xi) ∈ pageEdges uk vk wk
 
-/-- Valid 2-for-3 exchange witness for 10-role non-private configurations (Case 1). -/
-def HasNonPrivateExchange10 (f : Fin 10 → Fin 10) : Prop :=
-  let ui := f 0; let vi := f 1; let wi := f 2; let xi := f 3; let zi := f 4
-  let uk := f 5; let vk := f 6; let xk := f 8; let zk := f 9
-  let ei : Sym2 (Fin 10) := s(ui, vi)
-  let ek : Sym2 (Fin 10) := s(uk, vk)
-  let fi : Sym2 (Fin 10) := s(wi, xi)
-  let uu : Finset (Sym2 (Fin 10)) := {s(ui, wi), s(ui, xi), fi}
-  let uv : Finset (Sym2 (Fin 10)) := {s(vi, wi), s(vi, xi), fi}
-  let zi_t : Finset (Sym2 (Fin 10)) := {ei, s(ui, zi), s(vi, zi)}
-  let qk_t : Finset (Sym2 (Fin 10)) := {ek, s(uk, xk), s(vk, xk)}
-  let zk_t : Finset (Sym2 (Fin 10)) := {ek, s(uk, zk), s(vk, zk)}
-  (Disjoint uu zi_t ∧ Disjoint uu qk_t ∧ Disjoint zi_t qk_t) ∨
-  (Disjoint uu zi_t ∧ Disjoint uu zk_t ∧ Disjoint zi_t zk_t) ∨
-  (Disjoint uv zi_t ∧ Disjoint uv qk_t ∧ Disjoint zi_t qk_t) ∨
-  (Disjoint uv zi_t ∧ Disjoint uv zk_t ∧ Disjoint zi_t zk_t)
+/-- Case 1 exchange: for `t` one of `uᵢ, vᵢ`, the cross triangle of book `i` on `t`, the third page
+`Zᵢ`, and one of the second page `Qₖ` and the third page `Zₖ` are pairwise edge-disjoint. -/
+def NonPrivateExchange {V : Type*} [DecidableEq V] (g : Fin 10 → V) : Prop :=
+  let ui := g 0; let vi := g 1; let wi := g 2; let xi := g 3; let zi := g 4
+  let uk := g 5; let vk := g 6; let xk := g 8; let zk := g 9
+  (Disjoint (triangleEdges ui wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges ui wi xi) (triangleEdges uk vk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk vk xk)) ∨
+  (Disjoint (triangleEdges ui wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges ui wi xi) (triangleEdges uk vk zk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk vk zk)) ∨
+  (Disjoint (triangleEdges vi wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges vi wi xi) (triangleEdges uk vk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk vk xk)) ∨
+  (Disjoint (triangleEdges vi wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges vi wi xi) (triangleEdges uk vk zk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk vk zk))
 
-/-- Admissibility predicate for 9-role root two-book configurations (Case 2). -/
-def IsAdmissibleRoot9 (f : Fin 9 → Fin 9) : Prop :=
-  let ui := f 0; let vi := f 1; let wi := f 2; let xi := f 3; let zi := f 4
-  let uk := f 5; let vk := f 6; let wk := f 7; let xk := f 8
-  let ei : Sym2 (Fin 9) := s(ui, vi)
-  let ek : Sym2 (Fin 9) := s(uk, vk)
-  let fk : Sym2 (Fin 9) := s(wk, xk)
-  let bti : Finset (Sym2 (Fin 9)) := {s(ui, wi), s(vi, wi)}
-  let btk : Finset (Sym2 (Fin 9)) := {s(uk, wk), s(vk, wk)}
-  let bqi : Finset (Sym2 (Fin 9)) := {s(ui, xi), s(vi, xi)}
-  let bqk : Finset (Sym2 (Fin 9)) := {s(uk, xk), s(vk, xk)}
-  let bzi : Finset (Sym2 (Fin 9)) := {s(ui, zi), s(vi, zi)}
-  let base8 : Finset (Sym2 (Fin 9)) := bti ∪ btk ∪ bqi ∪ bqk
-  ({ui, vi, wi, xi, zi} : Finset (Fin 9)).card = 5 ∧
-  ({uk, vk, wk, xk} : Finset (Fin 9)).card = 4 ∧
-  ({ei, ek, fk} : Finset (Sym2 (Fin 9))).card = 3 ∧
+/-- Case 2 admissibility of nine role vertices, which may coincide, in any vertex type. -/
+def RootConfig {V : Type*} [DecidableEq V] (g : Fin 9 → V) : Prop :=
+  let ui := g 0; let vi := g 1; let wi := g 2; let xi := g 3; let zi := g 4
+  let uk := g 5; let vk := g 6; let wk := g 7; let xk := g 8
+  let base8 : Finset (Sym2 V) :=
+    pageEdges ui vi wi ∪ pageEdges uk vk wk ∪ pageEdges ui vi xi ∪ pageEdges uk vk xk
+  ({ui, vi, wi, xi, zi} : Finset V).card = 5 ∧
+  ({uk, vk, wk, xk} : Finset V).card = 4 ∧
+  ({s(ui, vi), s(uk, vk), s(wk, xk)} : Finset (Sym2 V)).card = 3 ∧
   base8.card = 8 ∧
-  Disjoint bzi (bti ∪ btk) ∧
-  Disjoint ({ei, ek, fk} : Finset (Sym2 (Fin 9))) (base8 ∪ bzi) ∧
-  s(wi, xi) ∈ btk
+  Disjoint (pageEdges ui vi zi) (pageEdges ui vi wi ∪ pageEdges uk vk wk) ∧
+  Disjoint ({s(ui, vi), s(uk, vk), s(wk, xk)} : Finset (Sym2 V))
+    (base8 ∪ pageEdges ui vi zi) ∧
+  s(wi, xi) ∈ pageEdges uk vk wk
 
-/-- Valid 2-for-3 exchange witness for 9-role root configurations (Case 2). -/
-def HasRootExchange9 (f : Fin 9 → Fin 9) : Prop :=
-  let ui := f 0; let vi := f 1; let wi := f 2; let xi := f 3; let zi := f 4
-  let uk := f 5; let vk := f 6; let wk := f 7; let xk := f 8
-  let ei : Sym2 (Fin 9) := s(ui, vi)
-  let ek : Sym2 (Fin 9) := s(uk, vk)
-  let fk : Sym2 (Fin 9) := s(wk, xk)
-  let fi : Sym2 (Fin 9) := s(wi, xi)
-  let uu : Finset (Sym2 (Fin 9)) := {s(ui, wi), s(ui, xi), fi}
-  let uv : Finset (Sym2 (Fin 9)) := {s(vi, wi), s(vi, xi), fi}
-  let zi_t : Finset (Sym2 (Fin 9)) := {ei, s(ui, zi), s(vi, zi)}
-  let qk_t : Finset (Sym2 (Fin 9)) := {ek, s(uk, xk), s(vk, xk)}
-  let cku : Finset (Sym2 (Fin 9)) := {fk, s(uk, wk), s(uk, xk)}
-  let ckv : Finset (Sym2 (Fin 9)) := {fk, s(vk, wk), s(vk, xk)}
-  (Disjoint uu zi_t ∧ Disjoint uu qk_t ∧ Disjoint zi_t qk_t) ∨
-  (Disjoint uu zi_t ∧ Disjoint uu cku ∧ Disjoint zi_t cku) ∨
-  (Disjoint uu zi_t ∧ Disjoint uu ckv ∧ Disjoint zi_t ckv) ∨
-  (Disjoint uv zi_t ∧ Disjoint uv qk_t ∧ Disjoint zi_t qk_t) ∨
-  (Disjoint uv zi_t ∧ Disjoint uv cku ∧ Disjoint zi_t cku) ∨
-  (Disjoint uv zi_t ∧ Disjoint uv ckv ∧ Disjoint zi_t ckv)
+/-- Case 2 exchange: for `t` one of `uᵢ, vᵢ`, the cross triangle of book `i` on `t`, the third page
+`Zᵢ`, and one of the second page `Qₖ` and the two cross triangles of book `k` are pairwise
+edge-disjoint. -/
+def RootExchange {V : Type*} [DecidableEq V] (g : Fin 9 → V) : Prop :=
+  let ui := g 0; let vi := g 1; let wi := g 2; let xi := g 3; let zi := g 4
+  let uk := g 5; let vk := g 6; let wk := g 7; let xk := g 8
+  (Disjoint (triangleEdges ui wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges ui wi xi) (triangleEdges uk vk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk vk xk)) ∨
+  (Disjoint (triangleEdges ui wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges ui wi xi) (triangleEdges uk wk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk wk xk)) ∨
+  (Disjoint (triangleEdges ui wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges ui wi xi) (triangleEdges vk wk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges vk wk xk)) ∨
+  (Disjoint (triangleEdges vi wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges vi wi xi) (triangleEdges uk vk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk vk xk)) ∨
+  (Disjoint (triangleEdges vi wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges vi wi xi) (triangleEdges uk wk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges uk wk xk)) ∨
+  (Disjoint (triangleEdges vi wi xi) (triangleEdges ui vi zi) ∧
+    Disjoint (triangleEdges vi wi xi) (triangleEdges vk wk xk) ∧
+    Disjoint (triangleEdges ui vi zi) (triangleEdges vk wk xk))
+
+/-- The roles as vertices of the quotient: two roles share a vertex when they share a block. -/
+def partitionMap {n : ℕ} (r : Setoid (Fin n)) : Fin n → Quotient r :=
+  fun i => Quotient.mk r i
 
 open Classical in
-/-- Finite set of all restricted-growth strings (canonical set partitions) of `Fin n`. -/
-noncomputable def rgsSet (n : ℕ) : Finset (Fin n → Fin n) :=
-  univ.filter (fun f : Fin n → Fin n => IsRGS f)
+/-- The set partition `r` of ten roles is admissible in Case 1. -/
+def PartitionNonPrivateConfig (r : Setoid (Fin 10)) : Prop := NonPrivateConfig (partitionMap r)
 
 open Classical in
-/-- Finite set of admissible 10-role non-private restricted-growth strings. -/
-noncomputable def admissibleNonPrivate10Set : Finset (Fin 10 → Fin 10) :=
-  univ.filter (fun f : Fin 10 → Fin 10 => IsRGS f ∧ IsAdmissibleNonPrivate10 f)
+/-- The set partition `r` of ten roles has a Case 1 exchange. -/
+def PartitionNonPrivateExchange (r : Setoid (Fin 10)) : Prop :=
+  NonPrivateExchange (partitionMap r)
 
 open Classical in
-/-- Finite set of admissible 9-role root restricted-growth strings. -/
-noncomputable def admissibleRoot9Set : Finset (Fin 9 → Fin 9) :=
-  univ.filter (fun f : Fin 9 → Fin 9 => IsRGS f ∧ IsAdmissibleRoot9 f)
+/-- The set partition `r` of nine roles is admissible in Case 2. -/
+def PartitionRootConfig (r : Setoid (Fin 9)) : Prop := RootConfig (partitionMap r)
+
+open Classical in
+/-- The set partition `r` of nine roles has a Case 2 exchange. -/
+def PartitionRootExchange (r : Setoid (Fin 9)) : Prop := RootExchange (partitionMap r)
 
 /-- **Theorem 2 (Natural-Number Form):** Every finite simple graph `G`
 satisfies `29 * τ(G) ≤ 81 * ν(G)`. -/
@@ -506,245 +586,191 @@ theorem tuza_tight_disjointK5 (k : ℕ) :
     tau (disjointK5 k) = 2 * nu (disjointK5 k) := by
   sorry
 
-/-- **Proposition 11(i) (Companion 32-Vertex Gadget `H_{14,3,1}`):**
-Existence on `Fin 32` of the 62-edge (14 red, 48 blue), 32-triangle one-red graph with
-three-layer maximum packings of sizes `(14, 3, 1)`, private counts `(0, 0, 1)`,
-three local cover formulas equal to `(36, 36, 36)`, and `ν = τ = 14`. -/
+/-- **Proposition 11(i):** the graph `H_{14,3,1}`. It has 32 vertices, none isolated, 62 edges (14 red,
+48 blue) and 32 triangles, each with exactly one red edge. It admits maximum packings of sizes
+`14, 3, 1` in its triangle family and in the two residual families left by successively deleting
+the blue edges of the previous packing, with private counts `0, 0, 1`. The three cover formulas,
+over the integers, equal `36`, and `ν = τ = 14`. -/
 theorem prop_gadget_part_i :
-    ∃ (H : SimpleGraph (Fin 32)) (R B : Finset (Sym2 (Fin 32)))
-      (P₀ P₁ P₂ : Finset (Finset (Sym2 (Fin 32)))),
-      Disjoint R B ∧
-      graphEdges H = R ∪ B ∧
-      R.card = 14 ∧ B.card = 48 ∧ (graphEdges H).card = 62 ∧
-      (graphTriangles H).card = 32 ∧
-      (∀ T ∈ graphTriangles H, (T ∩ R).card = 1) ∧
-      IsMaximumPacking (graphTriangles H) P₀ ∧
-      IsMaximumPacking (residual (graphTriangles H) (blueEdges R P₀)) P₁ ∧
+    Disjoint gadgetRed gadgetBlue ∧
+    graphEdges gadgetGraph = gadgetRed ∪ gadgetBlue ∧
+    (∀ v : Fin 32, ∃ w, gadgetGraph.Adj v w) ∧
+    gadgetRed.card = 14 ∧ gadgetBlue.card = 48 ∧ (graphEdges gadgetGraph).card = 62 ∧
+    (graphTriangles gadgetGraph).card = 32 ∧
+    (∀ T ∈ graphTriangles gadgetGraph, (T ∩ gadgetRed).card = 1) ∧
+    (∃ P₀ P₁ P₂ : Finset (Finset (Sym2 (Fin 32))),
+      IsMaximumPacking (graphTriangles gadgetGraph) P₀ ∧
+      IsMaximumPacking (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀)) P₁ ∧
       IsMaximumPacking
-        (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) P₂ ∧
+        (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+          (blueEdges gadgetRed P₁)) P₂ ∧
       P₀.card = 14 ∧ P₁.card = 3 ∧ P₂.card = 1 ∧
-      (privateRedPages (graphTriangles H) R P₀).card = 0 ∧
-      (privateRedPages (residual (graphTriangles H) (blueEdges R P₀)) R P₁).card = 0 ∧
+      (privateRedPages (graphTriangles gadgetGraph) gadgetRed P₀).card = 0 ∧
+      (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+        gadgetRed P₁).card = 0 ∧
       (privateRedPages
-        (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) R P₂).card = 1 ∧
-      (3 * P₀.card - 2 * P₁.card +
-        (privateRedPages (residual (graphTriangles H) (blueEdges R P₀)) R P₁).card -
-        (privateRedPages (graphTriangles H) R P₀).card = 36) ∧
-      (2 * P₀.card + 3 * P₁.card - 2 * P₂.card +
+        (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+          (blueEdges gadgetRed P₁)) gadgetRed P₂).card = 1 ∧
+      (3 * (P₀.card : ℤ) - 2 * P₁.card +
+        (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+          gadgetRed P₁).card -
+        (privateRedPages (graphTriangles gadgetGraph) gadgetRed P₀).card = 36) ∧
+      (2 * (P₀.card : ℤ) + 3 * P₁.card - 2 * P₂.card +
         (privateRedPages
-          (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) R P₂).card -
-        (privateRedPages (residual (graphTriangles H) (blueEdges R P₀)) R P₁).card = 36) ∧
-      (2 * P₀.card + 2 * P₁.card + 3 * P₂.card -
+          (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+            (blueEdges gadgetRed P₁)) gadgetRed P₂).card -
+        (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+          gadgetRed P₁).card = 36) ∧
+      (2 * (P₀.card : ℤ) + 2 * P₁.card + 3 * P₂.card -
         (privateRedPages
-          (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) R P₂).card = 36) ∧
-      nu H = 14 ∧ tau H = 14 := by
+          (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+            (blueEdges gadgetRed P₁)) gadgetRed P₂).card = 36)) ∧
+    nu gadgetGraph = 14 ∧ tau gadgetGraph = 14 := by
   sorry
 
-/-- **Proposition 11(ii) (Exact Rational LP Ablation Ladder, One-Row Deletions,
-Conditional Slices, Primal Face-Width Uniqueness, and Wang-Point Row Values):**
-Exact primal-dual optima for the 5-step ablation ladder starting at `699/250` (`699/250`,
-`3687/1319`, `109/39`, `4071/1457`, `81/29`), all 7 one-row deletions (`3, 3, 37/13, 699/250,
-45/16, 81/29, 81/29`), all 8 conditional slices plus the 3 neutral coordinates, primal
-face-width uniqueness of the seven-row `81/29` optimum (uniqueness of the six-row dual
-certificate is Theorem 7, `dual_certificate_81_29_unique`), and the numeric values of rows (3)
-and (5) at Wang's point `(12, 39, 39, 12, 0, 0) / 59` (`3 · 59 - 12 = 165` vs
-`3 · 12 + 3 · 39 - 12 - 0 = 141`) together with the gaps `165/59 - 699/250`,
-`699/250 - 81/29`, and `165/59 - 81/29`. -/
+/-- **Proposition 11(ii).** With the deeper budget: the five maxima of the ladder, and the maximum
+`81/29` under the seven rows, attained only at `(6, 23, 18, 6, 0, 6, 0, 0)/29`. On `P`: the seven
+maxima when one of the rows `(3, 4'', 5, 5'', 6a, 6b, 6c)` is dropped, in this order; the eight
+conditional maxima of Table 1 and the multipliers that certify them; the maximum `81/29` with
+`d = 0`, with `h0 = 0` and with `h1 = 0`. At `(a, m, b, c) = (12, 39, 39, 12)/59` with the other
+coordinates zero, rows (3) and (5) have right sides `165/59` and `141/59`. -/
 theorem prop_gadget_part_ii :
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4p a m b c d hh h0 h1 t →
-        Row5 a m b c d hh h0 h1 t → Row6a a m b c d hh h0 h1 t →
-        Row6c a m b c d hh h0 h1 t → t ≤ 699 / 250) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4p a m b c d hh h0 h1 t ∧
-        Row5 a m b c d hh h0 h1 t ∧ Row6a a m b c d hh h0 h1 t ∧
-        Row6c a m b c d hh h0 h1 t ∧ t = 699 / 250)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4p a m b c d hh h0 h1 t →
-        Row5 a m b c d hh h0 h1 t → Row3h a m b c d hh h0 h1 t →
-        Row6a a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 3687 / 1319) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4p a m b c d hh h0 h1 t ∧
-        Row5 a m b c d hh h0 h1 t ∧ Row3h a m b c d hh h0 h1 t ∧
-        Row6a a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 3687 / 1319)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4p a m b c d hh h0 h1 t →
-        Row5 a m b c d hh h0 h1 t → Row2h a m b c d hh h0 h1 t →
-        Row6a a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 109 / 39) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4p a m b c d hh h0 h1 t ∧
-        Row5 a m b c d hh h0 h1 t ∧ Row2h a m b c d hh h0 h1 t ∧
-        Row6a a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 109 / 39)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4wang a m b c d hh h0 h1 t →
-        Row4depth a m b c d hh h0 h1 t → Row5 a m b c d hh h0 h1 t →
-        Row5dd a m b c d hh h0 h1 t → Row6a a m b c d hh h0 h1 t →
-        Row6b a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 4071 / 1457) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase true a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4wang a m b c d hh h0 h1 t ∧
-        Row4depth a m b c d hh h0 h1 t ∧ Row5 a m b c d hh h0 h1 t ∧
-        Row5dd a m b c d hh h0 h1 t ∧ Row6a a m b c d hh h0 h1 t ∧
-        Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 4071 / 1457)) ∧
-    ((∀ a m b c d hh h0 h1 t, SixRowLP true a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
-      (∃ a m b c d hh h0 h1 t, SixRowLP true a m b c d hh h0 h1 t ∧ t = 81 / 29)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t →
-        Row4dd a m b c d hh h0 h1 t → Row5 a m b c d hh h0 h1 t →
-        Row5dd a m b c d hh h0 h1 t → Row6a a m b c d hh h0 h1 t →
-        Row6b a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 3) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t ∧
-        Row4dd a m b c d hh h0 h1 t ∧ Row5 a m b c d hh h0 h1 t ∧
-        Row5dd a m b c d hh h0 h1 t ∧ Row6a a m b c d hh h0 h1 t ∧
-        Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 3)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row5 a m b c d hh h0 h1 t →
-        Row5dd a m b c d hh h0 h1 t → Row6a a m b c d hh h0 h1 t →
-        Row6b a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 3) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row5 a m b c d hh h0 h1 t ∧
-        Row5dd a m b c d hh h0 h1 t ∧ Row6a a m b c d hh h0 h1 t ∧
-        Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 3)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4dd a m b c d hh h0 h1 t →
-        Row5dd a m b c d hh h0 h1 t → Row6a a m b c d hh h0 h1 t →
-        Row6b a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 37 / 13) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4dd a m b c d hh h0 h1 t ∧
-        Row5dd a m b c d hh h0 h1 t ∧ Row6a a m b c d hh h0 h1 t ∧
-        Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 37 / 13)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4dd a m b c d hh h0 h1 t →
-        Row5 a m b c d hh h0 h1 t → Row6a a m b c d hh h0 h1 t →
-        Row6b a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 699 / 250) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4dd a m b c d hh h0 h1 t ∧
-        Row5 a m b c d hh h0 h1 t ∧ Row6a a m b c d hh h0 h1 t ∧
-        Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 699 / 250)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4dd a m b c d hh h0 h1 t →
-        Row5 a m b c d hh h0 h1 t → Row5dd a m b c d hh h0 h1 t →
-        Row6b a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 45 / 16) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4dd a m b c d hh h0 h1 t ∧
-        Row5 a m b c d hh h0 h1 t ∧ Row5dd a m b c d hh h0 h1 t ∧
-        Row6b a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 45 / 16)) ∧
-    ((∀ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t →
-        Row3 a m b c d hh h0 h1 t → Row4dd a m b c d hh h0 h1 t →
-        Row5 a m b c d hh h0 h1 t → Row5dd a m b c d hh h0 h1 t →
-        Row6a a m b c d hh h0 h1 t → Row6c a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
-      (∃ a m b c d hh h0 h1 t,
-        FiniteLPBase false a m b c d hh h0 h1 t ∧
-        Row3 a m b c d hh h0 h1 t ∧ Row4dd a m b c d hh h0 h1 t ∧
-        Row5 a m b c d hh h0 h1 t ∧ Row5dd a m b c d hh h0 h1 t ∧
-        Row6a a m b c d hh h0 h1 t ∧ Row6c a m b c d hh h0 h1 t ∧ t = 81 / 29)) ∧
-    ((∀ a m b c d hh h0 h1 t, SixRowLP false a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
-      (∃ a m b c d hh h0 h1 t, SixRowLP false a m b c d hh h0 h1 t ∧ t = 81 / 29)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → hh = 0 → t ≤ 282 / 101) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ hh = 0 ∧ t = 282 / 101)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → d = 0 → hh = 0 → t ≤ 39 / 14) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ hh = 0 ∧ t = 39 / 14)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → hh = 0 → h0 = 0 → t ≤ 36 / 13) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ hh = 0 ∧ h0 = 0 ∧ t = 36 / 13)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → d = 0 → hh = 0 → h0 = 0 → t ≤ 11 / 4) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ hh = 0 ∧ h0 = 0 ∧ t = 11 / 4)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → c = 0 → t ≤ 27 / 10) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ c = 0 ∧ t = 27 / 10)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → a = 0 → t ≤ 51 / 19) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ a = 0 ∧ t = 51 / 19)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → a = 0 → hh = 0 → h0 = 0 → t ≤ 21 / 8) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ a = 0 ∧ hh = 0 ∧ h0 = 0 ∧ t = 21 / 8)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → b = 0 → t ≤ 18 / 7) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ b = 0 ∧ t = 18 / 7)) ∧
-    ((∀ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
-      (∃ a m b c d hh h0 h1 t, SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29)) ∧
-    (∀ a m b c d hh h0 h1 t, SevenRowLP true a m b c d hh h0 h1 t → 81 / 29 ≤ t →
-      a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
-      d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29 ∧
-      1 - a ≤ 3 * m - b - 2 * hh) ∧
-    ((3 * (59 : ℚ) - 12 = 165) ∧
-      (3 * (12 : ℚ) + 3 * 39 - 12 - 0 = 141) ∧
-      ((165 / 59 : ℚ) - 699 / 250 = 9 / 14750) ∧
-      ((699 / 250 : ℚ) - 81 / 29 = 21 / 7250) ∧
-      ((165 / 59 : ℚ) - 81 / 29 = 6 / 1711)) := by
-  sorry
-
-/-- **Proposition 11(iii) (Exhaustive Two-Book Set-Partition Checks):**
-All `Bell_10 = 115,975` set partitions of 10 roles yield `28` admissible non-private
-configurations and `0` obstructions; all `Bell_9 = 21,147` set partitions of 9 roles yield
-`12` admissible root configurations and `0` obstructions. -/
-theorem prop_gadget_part_iii :
-    (rgsSet 10).card = 115975 ∧
-    admissibleNonPrivate10Set.card = 28 ∧
-    (∀ f : Fin 10 → Fin 10, IsRGS f → IsAdmissibleNonPrivate10 f → HasNonPrivateExchange10 f) ∧
-    (rgsSet 9).card = 21147 ∧
-    admissibleRoot9Set.card = 12 ∧
-    (∀ f : Fin 9 → Fin 9, IsRGS f → IsAdmissibleRoot9 f → HasRootExchange9 f) := by
-  sorry
-
-/-- **Proposition 11 (Combined Summary Statement):**
-Companion 32-vertex gadget `H_{14,3,1}`, exhaustive two-book set-partition verification,
-the six-row `81/29` LP bound, seven-row primal-face uniqueness, and the Wang-point row
-values (the full ablation ladder, one-row deletions, and conditional slices are in
-`prop_gadget_part_ii`). -/
-theorem prop_gadget :
-    (∃ (H : SimpleGraph (Fin 32)) (R B : Finset (Sym2 (Fin 32)))
-      (P₀ P₁ P₂ : Finset (Finset (Sym2 (Fin 32)))),
-      Disjoint R B ∧
-      graphEdges H = R ∪ B ∧
-      R.card = 14 ∧ B.card = 48 ∧ (graphEdges H).card = 62 ∧
-      (graphTriangles H).card = 32 ∧
-      (∀ T ∈ graphTriangles H, (T ∩ R).card = 1) ∧
-      IsMaximumPacking (graphTriangles H) P₀ ∧
-      IsMaximumPacking (residual (graphTriangles H) (blueEdges R P₀)) P₁ ∧
-      IsMaximumPacking
-        (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) P₂ ∧
-      P₀.card = 14 ∧ P₁.card = 3 ∧ P₂.card = 1 ∧
-      (privateRedPages (graphTriangles H) R P₀).card = 0 ∧
-      (privateRedPages (residual (graphTriangles H) (blueEdges R P₀)) R P₁).card = 0 ∧
-      (privateRedPages
-        (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) R P₂).card = 1 ∧
-      (3 * P₀.card - 2 * P₁.card +
-        (privateRedPages (residual (graphTriangles H) (blueEdges R P₀)) R P₁).card -
-        (privateRedPages (graphTriangles H) R P₀).card = 36) ∧
-      (2 * P₀.card + 3 * P₁.card - 2 * P₂.card +
-        (privateRedPages
-          (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) R P₂).card -
-        (privateRedPages (residual (graphTriangles H) (blueEdges R P₀)) R P₁).card = 36) ∧
-      (2 * P₀.card + 2 * P₁.card + 3 * P₂.card -
-        (privateRedPages
-          (residual (residual (graphTriangles H) (blueEdges R P₀)) (blueEdges R P₁)) R P₂).card = 36) ∧
-      nu H = 14 ∧ tau H = 14) ∧
-    ((rgsSet 10).card = 115975 ∧
-      admissibleNonPrivate10Set.card = 28 ∧
-      (∀ f : Fin 10 → Fin 10, IsRGS f → IsAdmissibleNonPrivate10 f → HasNonPrivateExchange10 f) ∧
-      (rgsSet 9).card = 21147 ∧
-      admissibleRoot9Set.card = 12 ∧
-      (∀ f : Fin 9 → Fin 9, IsRGS f → IsAdmissibleRoot9 f → HasRootExchange9 f)) ∧
-    ((∀ a m b c d hh h0 h1 t, SixRowLP true a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
-      (∀ a m b c d hh h0 h1 t, SevenRowLP true a m b c d hh h0 h1 t → 81 / 29 ≤ t →
+    (IsLPMax (Feasible true [Row3, Row4p, Row5, Row6a, Row6c]) (699 / 250) ∧
+      IsLPMax (Feasible true [Row3, Row4p, Row5, Row3h, Row6a, Row6c]) (3687 / 1319) ∧
+      IsLPMax (Feasible true [Row3, Row4p, Row5, Row2h, Row6a, Row6c]) (109 / 39) ∧
+      IsLPMax (Feasible true [Row3, Row4wang, Row4depth, Row5, Row5dd, Row6a, Row6b, Row6c]) (4071 / 1457) ∧
+      IsLPMax (Feasible true sixRows) (81 / 29)) ∧
+    (IsLPMax (Feasible true sevenRows) (81 / 29) ∧
+      ∀ a m b c d hh h0 h1, Feasible true sevenRows a m b c d hh h0 h1 (81 / 29) ↔
         a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
-        d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29 ∧
-        1 - a ≤ 3 * m - b - 2 * hh) ∧
-      (3 * (59 : ℚ) - 12 = 165) ∧
-      (3 * (12 : ℚ) + 3 * 39 - 12 - 0 = 141)) := by
+        d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0) ∧
+    (IsLPMax (Feasible false [Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) ∧
+      IsLPMax (Feasible false [Row3, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5dd, Row6a, Row6b, Row6c]) (37 / 13) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5, Row6a, Row6b, Row6c]) (699 / 250) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6b, Row6c]) (45 / 16) ∧
+      IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6a, Row6c]) (81 / 29) ∧
+      IsLPMax (Feasible false sixRows) (81 / 29)) ∧
+    ((IsLPMax (SevenOn (fun _a _m _b _c _d hh _h0 _h1 => hh = 0)) (282 / 101) ∧
+        Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0 15) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0)) (39 / 14) ∧
+        Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0 0 3 0) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0)) (36 / 13) ∧
+        Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2 1 0) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0)) (11 / 4) ∧
+        Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5 2 0 2 0 3 0) ∧
+      (IsLPMax (SevenOn (fun _a _m _b c _d _hh _h0 _h1 => c = 0)) (27 / 10) ∧
+        Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3 0 0) ∧
+      (IsLPMax (SevenOn (fun a _m _b _c _d _hh _h0 _h1 => a = 0)) (51 / 19) ∧
+        Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1 2 4 0) ∧
+      (IsLPMax (SevenOn (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)) (21 / 8) ∧
+        Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0) (21 / 8) 0 2 0 3 2 1 0) ∧
+      (IsLPMax (SevenOn (fun _a _m b _c _d _hh _h0 _h1 => b = 0)) (18 / 7) ∧
+        Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0 0 0 0)) ∧
+    (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
+      IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
+      IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
+    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) := by
+  sorry
+
+/-- **Proposition 11(iii) for set partitions.** Of the `115975` set partitions of ten roles, `28` are
+admissible in Case 1 and each of these has a Case 1 exchange; of the `21147` set partitions of nine
+roles, `12` are admissible in Case 2 and each of these has a Case 2 exchange. Set partitions are
+equivalence relations, and also families of blocks in the two totals. -/
+theorem prop_gadget_part_iii :
+    (Nat.card (Setoid (Fin 10)) = 115975 ∧
+      Nat.card {C : Set (Set (Fin 10)) // Setoid.IsPartition C} = 115975 ∧
+      Nat.card {r : Setoid (Fin 10) // PartitionNonPrivateConfig r} = 28 ∧
+      ∀ r : Setoid (Fin 10), PartitionNonPrivateConfig r → PartitionNonPrivateExchange r) ∧
+    (Nat.card (Setoid (Fin 9)) = 21147 ∧
+      Nat.card {C : Set (Set (Fin 9)) // Setoid.IsPartition C} = 21147 ∧
+      Nat.card {r : Setoid (Fin 9) // PartitionRootConfig r} = 12 ∧
+      ∀ r : Setoid (Fin 9), PartitionRootConfig r → PartitionRootExchange r) := by
+  sorry
+
+/-- **Proposition 11:** the conjunction of `prop_gadget_part_i`, `prop_gadget_part_ii` and
+`prop_gadget_part_iii`. -/
+theorem prop_gadget :
+    (Disjoint gadgetRed gadgetBlue ∧
+      graphEdges gadgetGraph = gadgetRed ∪ gadgetBlue ∧
+      (∀ v : Fin 32, ∃ w, gadgetGraph.Adj v w) ∧
+      gadgetRed.card = 14 ∧ gadgetBlue.card = 48 ∧ (graphEdges gadgetGraph).card = 62 ∧
+      (graphTriangles gadgetGraph).card = 32 ∧
+      (∀ T ∈ graphTriangles gadgetGraph, (T ∩ gadgetRed).card = 1) ∧
+      (∃ P₀ P₁ P₂ : Finset (Finset (Sym2 (Fin 32))),
+        IsMaximumPacking (graphTriangles gadgetGraph) P₀ ∧
+        IsMaximumPacking (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀)) P₁ ∧
+        IsMaximumPacking
+          (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+            (blueEdges gadgetRed P₁)) P₂ ∧
+        P₀.card = 14 ∧ P₁.card = 3 ∧ P₂.card = 1 ∧
+        (privateRedPages (graphTriangles gadgetGraph) gadgetRed P₀).card = 0 ∧
+        (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+          gadgetRed P₁).card = 0 ∧
+        (privateRedPages
+          (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+            (blueEdges gadgetRed P₁)) gadgetRed P₂).card = 1 ∧
+        (3 * (P₀.card : ℤ) - 2 * P₁.card +
+          (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+            gadgetRed P₁).card -
+          (privateRedPages (graphTriangles gadgetGraph) gadgetRed P₀).card = 36) ∧
+        (2 * (P₀.card : ℤ) + 3 * P₁.card - 2 * P₂.card +
+          (privateRedPages
+            (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+              (blueEdges gadgetRed P₁)) gadgetRed P₂).card -
+          (privateRedPages (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+            gadgetRed P₁).card = 36) ∧
+        (2 * (P₀.card : ℤ) + 2 * P₁.card + 3 * P₂.card -
+          (privateRedPages
+            (residual (residual (graphTriangles gadgetGraph) (blueEdges gadgetRed P₀))
+              (blueEdges gadgetRed P₁)) gadgetRed P₂).card = 36)) ∧
+      nu gadgetGraph = 14 ∧ tau gadgetGraph = 14) ∧
+    ((IsLPMax (Feasible true [Row3, Row4p, Row5, Row6a, Row6c]) (699 / 250) ∧
+        IsLPMax (Feasible true [Row3, Row4p, Row5, Row3h, Row6a, Row6c]) (3687 / 1319) ∧
+        IsLPMax (Feasible true [Row3, Row4p, Row5, Row2h, Row6a, Row6c]) (109 / 39) ∧
+        IsLPMax (Feasible true [Row3, Row4wang, Row4depth, Row5, Row5dd, Row6a, Row6b, Row6c]) (4071 / 1457) ∧
+        IsLPMax (Feasible true sixRows) (81 / 29)) ∧
+      (IsLPMax (Feasible true sevenRows) (81 / 29) ∧
+        ∀ a m b c d hh h0 h1, Feasible true sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+          a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
+          d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0) ∧
+      (IsLPMax (Feasible false [Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) ∧
+        IsLPMax (Feasible false [Row3, Row5, Row5dd, Row6a, Row6b, Row6c]) (3) ∧
+        IsLPMax (Feasible false [Row3, Row4dd, Row5dd, Row6a, Row6b, Row6c]) (37 / 13) ∧
+        IsLPMax (Feasible false [Row3, Row4dd, Row5, Row6a, Row6b, Row6c]) (699 / 250) ∧
+        IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6b, Row6c]) (45 / 16) ∧
+        IsLPMax (Feasible false [Row3, Row4dd, Row5, Row5dd, Row6a, Row6c]) (81 / 29) ∧
+        IsLPMax (Feasible false sixRows) (81 / 29)) ∧
+      ((IsLPMax (SevenOn (fun _a _m _b _c _d hh _h0 _h1 => hh = 0)) (282 / 101) ∧
+          Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0 15) ∧
+        (IsLPMax (SevenOn (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0)) (39 / 14) ∧
+          Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0 0 3 0) ∧
+        (IsLPMax (SevenOn (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0)) (36 / 13) ∧
+          Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2 1 0) ∧
+        (IsLPMax (SevenOn (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0)) (11 / 4) ∧
+          Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5 2 0 2 0 3 0) ∧
+        (IsLPMax (SevenOn (fun _a _m _b c _d _hh _h0 _h1 => c = 0)) (27 / 10) ∧
+          Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3 0 0) ∧
+        (IsLPMax (SevenOn (fun a _m _b _c _d _hh _h0 _h1 => a = 0)) (51 / 19) ∧
+          Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1 2 4 0) ∧
+        (IsLPMax (SevenOn (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)) (21 / 8) ∧
+          Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0) (21 / 8) 0 2 0 3 2 1 0) ∧
+        (IsLPMax (SevenOn (fun _a _m b _c _d _hh _h0 _h1 => b = 0)) (18 / 7) ∧
+          Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0 0 0 0)) ∧
+      (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
+        IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
+        IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
+      (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+      (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
+    ((Nat.card (Setoid (Fin 10)) = 115975 ∧
+        Nat.card {C : Set (Set (Fin 10)) // Setoid.IsPartition C} = 115975 ∧
+        Nat.card {r : Setoid (Fin 10) // PartitionNonPrivateConfig r} = 28 ∧
+        ∀ r : Setoid (Fin 10), PartitionNonPrivateConfig r → PartitionNonPrivateExchange r) ∧
+      (Nat.card (Setoid (Fin 9)) = 21147 ∧
+        Nat.card {C : Set (Set (Fin 9)) // Setoid.IsPartition C} = 21147 ∧
+        Nat.card {r : Setoid (Fin 9) // PartitionRootConfig r} = 12 ∧
+        ∀ r : Setoid (Fin 9), PartitionRootConfig r → PartitionRootExchange r)) := by
   sorry
 
 end TuzaChallenge

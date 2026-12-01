@@ -518,3 +518,40 @@ on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) 
 #print axioms TuzaBound.TwoBookPartitions.root9_admissible_card
 #print axioms TuzaBound.TwoBookPartitions.root9_no_obstruction
 #print axioms TuzaBound.TwoBookPartitions.prop_gadget_part_iii
+
+-- 13. Proposition 11: named graph, assembled LP statement, set partitions
+#check @TuzaBound.Gadget.gadgetGraph_no_isolated
+#check @TuzaBound.Gadget.gadgetGraph_prop11i
+#check @TuzaBound.Gadget.gadgetGraph_cover_formulas
+#check @TuzaBound.LPCertificates.ray_sevenRow
+#check @TuzaBound.LPCertificates.wang_point_rows
+#check @TuzaBound.LPCertificates.lp_max_seven_unique
+#check @TuzaBound.LPCertificates.Certifies.bound
+#check @TuzaBound.LPCertificates.prop11_ii
+#check @TuzaBound.TwoBookPartitions.rgsEquivSetoid
+#check @TuzaBound.TwoBookPartitions.card_setPartitions_ten
+#check @TuzaBound.TwoBookPartitions.card_setPartitions_nine
+#check @TuzaBound.TwoBookPartitions.card_nonPrivate_admissible
+#check @TuzaBound.TwoBookPartitions.card_root_admissible
+#check @TuzaBound.TwoBookPartitions.nonPrivate_exchange
+#check @TuzaBound.TwoBookPartitions.root_exchange
+#check @TuzaBound.TwoBookPartitions.prop11_iii
+#check @TuzaBound.prop_gadget
+
+#print axioms TuzaBound.Gadget.gadgetGraph_no_isolated
+#print axioms TuzaBound.Gadget.gadgetGraph_prop11i
+#print axioms TuzaBound.Gadget.gadgetGraph_cover_formulas
+#print axioms TuzaBound.LPCertificates.ray_sevenRow
+#print axioms TuzaBound.LPCertificates.wang_point_rows
+#print axioms TuzaBound.LPCertificates.lp_max_seven_unique
+#print axioms TuzaBound.LPCertificates.Certifies.bound
+#print axioms TuzaBound.LPCertificates.prop11_ii
+#print axioms TuzaBound.TwoBookPartitions.rgsEquivSetoid
+#print axioms TuzaBound.TwoBookPartitions.card_setPartitions_ten
+#print axioms TuzaBound.TwoBookPartitions.card_setPartitions_nine
+#print axioms TuzaBound.TwoBookPartitions.card_nonPrivate_admissible
+#print axioms TuzaBound.TwoBookPartitions.card_root_admissible
+#print axioms TuzaBound.TwoBookPartitions.nonPrivate_exchange
+#print axioms TuzaBound.TwoBookPartitions.root_exchange
+#print axioms TuzaBound.TwoBookPartitions.prop11_iii
+#print axioms TuzaBound.prop_gadget
