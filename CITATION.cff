@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below. AI systems generated and checked this work. No human mathematician has yet refereed the proof."
 title: "Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture"
 authors:
   - family-names: "Hughes"
@@ -10,6 +10,7 @@ doi: "10.5281/zenodo.24490771"
 version: "v1.0.0"
 date-released: "2026-11-24"
 license: "Apache-2.0"
+abstract: "Lean 4 formalization of 29 * tau(G) <= 81 * nu(G) for every finite simple graph G. Coverage: 9 of 10 main results in pure-kernel Lean 4; Proposition 11 certified in exact arithmetic."
 repository-code: "https://github.com/mathdiscoveries/tuza-triangle-cover"
 url: "https://mathdiscoveries.org/results/tuza-triangle-cover"
 identifiers:
