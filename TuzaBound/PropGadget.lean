@@ -97,8 +97,8 @@ theorem prop_gadget :
       (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
         IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
         IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
-      (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-      (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
+      (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+      (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
     ((Nat.card (Setoid (Fin 10)) = 115975 ∧
         Nat.card {C : Set (Set (Fin 10)) // Setoid.IsPartition C} = 115975 ∧
         Nat.card {r : Setoid (Fin 10) // PartitionNonPrivateConfig r} = 28 ∧

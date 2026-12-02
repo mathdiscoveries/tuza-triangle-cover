@@ -11,11 +11,11 @@ project:
     tuza-lean library, the package proves the 699/250 and 81/29 bounds,
     strictness and connected-component slack (Corollary 3), exact
     infinite-depth LP optimality and primal/dual uniqueness (Theorems 5-7,
-    Proposition 8), and infinite K_4 and K_5 sharpness families
-    (Propositions 9-10). Coverage: 9 of 10 main results in pure-kernel
-    Lean 4; Proposition 11 certified in exact arithmetic. Its Lean
-    statements, compared here in part, take the linear programs over the
-    rationals. Abstract claims: 8 of 9 in Lean. Conjecture 1 (Tuza's
+    Proposition 8), infinite K_4 and K_5 sharpness families (Propositions
+    9-10), and the 32-vertex gadget, real-variable finite LP certificates,
+    and two-book partition checks (Proposition 11). Coverage: 10 of 10 main
+    results and 9 of 9 abstract claims in pure-kernel Lean 4 (zero sorry,
+    zero native_decide, standard axioms only). Conjecture 1 (Tuza's
     conjecture) is open and not counted. AI systems generated and checked
     this work. No human mathematician has yet refereed the proof. Companion
     paper and verification archive:
@@ -34,25 +34,25 @@ sources:
   - title: "An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/tuza-triangle-cover"
+    id: "https://doi.org/10.5281/zenodo.24759295"
     type: paper
-    location: "https://mathdiscoveries.org/results/tuza-triangle-cover"
+    location: "https://doi.org/10.5281/zenodo.24759295"
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper. 9 of its 10 main results (Theorem 2, Corollary 3,
-      Theorems 4-7, Propositions 8-10) and 8 of its 9 abstract claims, together
+      The companion paper. All 10 of its 10 main results (Theorem 2, Corollary 3,
+      Theorems 4-7, Propositions 8-11, including Proposition 11(ii)'s finite
+      linear programs over the reals) and all 9 of its 9 abstract claims, together
       with the Section 1 non-vacuity checks nu(K_4) = 1 and tau(K_4) = 2, are
       formalized in pure-kernel Lean 4 and compared in Challenge.lean /
       Solution.lean / comparator.json (zero sorry, zero native_decide, standard
-      axioms only). Proposition 11 is certified in exact arithmetic
-      (recompute.py) and formalized here, and compared in part, with its
-      linear programs over the rationals. Conjecture 1 (Tuza's conjecture)
-      remains open and is not counted. The proof extends Sichen Wang's 165/59
-      argument with helper-arborescence coupling, unmerged colored-family covers,
+      axioms only). Conjecture 1 (Tuza's conjecture) remains open and is not
+      counted. The proof extends Sichen Wang's 165/59 argument with
+      helper-arborescence coupling, unmerged colored-family covers,
       opposite-edge elimination, and constant-coloring strictness, and the Lean
       code extends Wang's MIT-licensed sichen-wang/tuza-lean. AI systems
       generated and checked this work. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/tuza-triangle-cover.
   - title: "A bound below 2.8 for Tuza's conjecture"
     authors:
       - "Sichen Wang"
@@ -115,21 +115,21 @@ related_formalizations:
 
 status:
   scope: >-
-    9 of 10 main results of the companion paper (90%, all 9 compared in full
-    in Challenge.lean / comparator.json) and 8 of 9 abstract claims (89%) are
-    unconditionally proved in pure-kernel Lean 4 + Mathlib with
-    standard axioms only (zero sorry, zero native_decide): Theorem 2
+    All 10 of 10 main results of the companion paper (all 10 compared in full
+    in Challenge.lean / comparator.json) and all 9 of 9 abstract claims are
+    unconditionally proved in pure-kernel Lean 4 + Mathlib with standard
+    axioms only (zero sorry, zero native_decide): Theorem 2
     (29 * tau(G) <= 81 * nu(G), rational form, and an edge transversal),
     Corollary 3 (29 * tau(G) + 1 <= 81 * nu(G) for nu(G) > 0 and -q over q
     triangle-bearing connected components), Theorem 4 (250 * tau(G) <= 699 * nu(G)),
     Theorems 5-7 (exact 81/29 infinite-depth LP optimality, primal extreme-ray
     uniqueness, and six-row dual uniqueness), Proposition 8 (699/250 Stage-1 LP
-    barrier), and Propositions 9-10 (infinite k*K_4 and k*K_5 sharpness
-    families), plus non-vacuity checks nu(K_4) = 1 and tau(K_4) = 2.
-    Proposition 11 is certified in exact arithmetic (recompute.py); its Lean
-    statements, compared here in part, have the linear programs over the
-    rationals, so it is not counted in Lean. Conjecture 1 (Tuza's
-    conjecture) remains open and is not counted.
+    barrier), Propositions 9-10 (infinite k*K_4 and k*K_5 sharpness families),
+    and Proposition 11 (32-vertex gadget H_{14,3,1}, real-variable finite LP
+    ablation/deletion/slice certificates and uniqueness, and exhaustive
+    two-book set-partition checks), plus non-vacuity checks nu(K_4) = 1 and
+    tau(K_4) = 2. Conjecture 1 (Tuza's conjecture) remains open and is not
+    counted.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -141,7 +141,7 @@ automation:
       framework: "AI research pipeline"
       tool_setup: >-
         Builder, adversarial falsifier, and reviewer AI systems discovered the
-        cover inequalities and formalized 9 of 10 main results in pure-kernel
+        cover inequalities and formalized all 10 of 10 main results in pure-kernel
         Lean 4 + Mathlib on top of Sichen Wang's MIT-licensed tuza-lean library.
       cost:
         wall_time: "not tracked"
@@ -155,17 +155,16 @@ automation:
 
 fidelity:
   divergences: >-
-    Proposition 11 is not counted as proved in Lean: in (ii) the variables of
-    the linear programs are rational, while the paper's polytopes are not
-    restricted to rational points. Proposition 11(ii): the ablation ladder is formalized from 699/250 to
-    81/29; the 165/59 historical baseline (the optimum of Wang's own LP) is
-    Wang's result and is not re-proved here. Multipliers certify a bound when
-    they are nonnegative with positive sum; the sums in Table 1 are positive.
-    In Proposition 11(iii) a set partition is an equivalence relation (Setoid);
-    the number of partitions is also stated for Setoid.IsPartition. Dual face-width uniqueness
-    is formalized for the six-row certificate only (Theorem 7,
-    dual_certificate_81_29_unique). The other nine main results (Theorem 2, Corollary
-    3, Theorems 4-7, Propositions 8-10) are compared at exact fidelity.
+    All 10 main results (Theorem 2, Corollary 3, Theorems 4-7, Propositions
+    8-11) are compared at exact fidelity, including Proposition 11(ii)'s
+    finite linear programs over R. Minor representational notes: in
+    Proposition 11(ii), the ablation ladder is formalized from 699/250 to
+    81/29 (the 165/59 historical baseline is Wang's result and is not
+    re-proved here), and multipliers certify a bound when they are nonnegative
+    with positive sum (all Table 1 sums are positive); in Proposition 11(iii),
+    a set partition is an equivalence relation (Setoid), with the partition
+    count also stated for Setoid.IsPartition; dual uniqueness is formalized
+    for the six-row certificate (Theorem 7, dual_certificate_81_29_unique).
 
 review:
   status: agent-reviewed
@@ -289,20 +288,20 @@ alignment:
       module: "Challenge"
       status: proved
       note: "The graph H_{14,3,1}, given by its edge lists (32 vertices, none isolated; 14 red, 48 blue), has 32 triangles, each with one red edge, 3-layer maximum packings (14,3,1), private counts (0,0,1), cover formulas (36,36,36), nu = tau = 14."
-    - source: "Proposition 11(ii): Rational LP ablation ladder, deletions, slices and their multipliers, uniqueness, Wang's point (over the rationals)"
+    - source: "Proposition 11(ii): Real-variable LP ablation ladder, deletions, slices and their multipliers, uniqueness, and Wang's point"
       lean: "TuzaChallenge.prop_gadget_part_ii"
       module: "Challenge"
       status: proved
-      note: "Over the rationals: maxima for 5 ablations, 7 one-row deletions, 8 conditional slices with the multipliers of Table 1 certifying them, 3 neutral coordinates, uniqueness of the seven-row maximizer, and the right sides 165/59 and 141/59 of rows (3) and (5) at Wang's point."
+      note: "Over R: maxima for 5 ablations, 7 one-row deletions, 8 conditional slices with the multipliers of Table 1 certifying them, 3 neutral coordinates, uniqueness of the seven-row maximizer, and the right sides 165/59 and 141/59 of rows (3) and (5) at Wang's point."
     - source: "Proposition 11(iii): Exhaustive two-book set-partition checks"
       lean: "TuzaChallenge.prop_gadget_part_iii"
       module: "Challenge"
       status: proved
       note: "The 115,975 set partitions of ten names (28 admissible, each with the exchange) and the 21,147 of nine names (12 admissible, each with the exchange)."
-    - source: "Proposition 11, linear programs over the rationals: Combined companion gadget and finite checks"
+    - source: "Proposition 11: Combined companion gadget, real-variable LP checks, and two-book partitions"
       lean: "TuzaChallenge.prop_gadget"
       module: "Challenge"
       status: proved
-      note: "The conjunction of the three parts above; the linear programs are over the rationals."
+      note: "The conjunction of the three parts above, with the finite linear programs over R."
 
 acknowledgements: "Extends Sichen Wang's MIT-licensed sichen-wang/tuza-lean on Lean 4 and Mathlib."

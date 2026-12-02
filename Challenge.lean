@@ -10,6 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Setoid.Partition
 public import Mathlib.SetTheory.Cardinal.Finite
@@ -17,7 +18,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 /-!
 # Palomar Challenge: Universal `81 / 29` Bound and Complete Companion Results for Tuza's Conjecture
 
-States the 10 main results of the companion paper
+Exposes all 10 main results of the companion paper
 ("An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination",
 https://mathdiscoveries.org/results/tuza-triangle-cover) together with the `K_4` non-vacuity checks:
 
@@ -44,9 +45,7 @@ https://mathdiscoveries.org/results/tuza-triangle-cover) together with the `K_4`
   the graph `H_{14,3,1}` by its edge list; the maxima of the ladder, of the one-row deletions and of
   the Table 1 slices with their multipliers, uniqueness of the seven-row maximiser, the neutral
   coordinates, and rows (3) and (5) at Wang's point; the set partitions of ten and nine roles
-  (115,975 with 28 admissible, 21,147 with 12 admissible) and their exchanges. Its linear programs
-  are over the rationals, so the paper counts Proposition 11 by its exact-Python certificate and
-  9 of the 10 main results as proved in Lean.
+  (115,975 with 28 admissible, 21,147 with 12 admissible) and their exchanges.
 - **Non-vacuity (`nu_complete4`, `tau_complete4`)**: `ν(K_4) = 1`, `τ(K_4) = 2`.
 
 All definitions here use only Mathlib primitives in term mode (no `by` blocks or destructuring lambdas).
@@ -197,8 +196,8 @@ def disjointK4 (k : ℕ) : SimpleGraph (Fin k × Fin 4) :=
 def disjointK5 (k : ℕ) : SimpleGraph (Fin k × Fin 5) :=
   disjointCopy k (⊤ : SimpleGraph (Fin 5))
 
-/-- Base normalized (`n = 1`) finite LP domain for ablation, deletion, and slice checks. -/
-structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop where
+/-- Base normalized (`n = 1`) real finite LP domain for ablation, deletion, and slice checks. -/
+structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop where
   nonneg_a : 0 ≤ a
   nonneg_m : 0 ≤ m
   nonneg_b : 0 ≤ b
@@ -215,33 +214,33 @@ structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop
   pack_h1d : h1 ≤ d
   blue_budget : a + 3 * m - b + 2 * c + (if deeperBudget then 2 * d else 0) ≤ 3
 
-def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℚ) : Prop :=
+def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 - a
-def Row4dd (a _m b c _d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (1 / 4 : ℚ) * hh
-def Row5 (a m _b c d _hh _h0 _h1 t : ℚ) : Prop :=
+def Row4dd (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh
+def Row5 (a m _b c d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - c - d
-def Row5dd (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row5dd (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + hh + 2 * h0
-def Row6a (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def Row6a (a m b c d hh h0 h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - b + 3 * c - 2 * d - hh - h0 + h1
-def Row6b (a m b c d _hh _h0 h1 t : ℚ) : Prop :=
+def Row6b (a m b c d _hh _h0 h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - b + 2 * c + 3 * d - h1
-def Row6c (a m b c d _hh _h0 h1 t : ℚ) : Prop :=
-  t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℚ) * d - (2 / 3 : ℚ) * h1
-def Row4p (a _m b c _d hh h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (1 / 4 : ℚ) * hh + (1 / 4 : ℚ) * h0
-def Row3h (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row6c (a m b c d _hh _h0 h1 t : ℝ) : Prop :=
+  t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℝ) * d - (2 / 3 : ℝ) * h1
+def Row4p (a _m b c _d hh h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh + (1 / 4 : ℝ) * h0
+def Row3h (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + 3 * hh + 3 * h0
-def Row2h (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row2h (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + 2 * hh + 2 * h0
-def Row4wang (a _m b c _d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (3 / 8 : ℚ) * hh
-def Row4depth (a _m b c d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - (7 / 8 : ℚ) * c -
-    (1 / 8 : ℚ) * d + (1 / 8 : ℚ) * hh
+def Row4wang (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (3 / 8 : ℝ) * hh
+def Row4depth (a _m b c d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - (7 / 8 : ℝ) * c -
+    (1 / 8 : ℝ) * d + (1 / 8 : ℝ) * hh
 
-def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase deeperBudget a m b c d hh h0 h1 t ∧
   Row3 a m b c d hh h0 h1 t ∧
   Row4dd a m b c d hh h0 h1 t ∧
@@ -251,7 +250,7 @@ def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
   Row6b a m b c d hh h0 h1 t ∧
   Row6c a m b c d hh h0 h1 t
 
-def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase deeperBudget a m b c d hh h0 h1 t ∧
   Row3 a m b c d hh h0 h1 t ∧
   Row4dd a m b c d hh h0 h1 t ∧
@@ -301,15 +300,15 @@ def gadgetGraph : SimpleGraph (Fin 32) :=
   SimpleGraph.fromEdgeSet ((gadgetRed ∪ gadgetBlue : Finset (Sym2 (Fin 32))) : Set (Sym2 (Fin 32)))
 
 /-- A row, as a condition on a point `(a, m, b, c, d, hh, h0, h1)` and a value `t`. -/
-abbrev LPRow := ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop
+abbrev LPRow := ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
 
 /-- The point with value `t` lies in the domain (`P` for `db = false`, its part with the deeper
 blue budget for `db = true`) and satisfies every listed row. -/
-def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase db a m b c d hh h0 h1 t ∧ ∀ R ∈ rows, R a m b c d hh h0 h1 t
 
 /-- The largest value of `t` on the set `S` is `v`, and it is attained. -/
-def IsLPMax (S : LPRow) (v : ℚ) : Prop :=
+def IsLPMax (S : LPRow) (v : ℝ) : Prop :=
   (∀ a m b c d hh h0 h1 t, S a m b c d hh h0 h1 t → t ≤ v) ∧
   ∃ a m b c d hh h0 h1, S a m b c d hh h0 h1 v
 
@@ -320,15 +319,15 @@ def sixRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b]
 def sevenRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]
 
 /-- The points of `P` that satisfy the seven rows and the condition `Z`. -/
-def SevenOn (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) : LPRow :=
+def SevenOn (Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) : LPRow :=
   fun a m b c d hh h0 h1 t => Feasible false sevenRows a m b c d hh h0 h1 t ∧ Z a m b c d hh h0 h1
 
 /-- The multipliers certify the bound `v` on the points of `P` with `Z`: they are nonnegative and
 not all zero, and the combination of the right sides of the seven rows with these multipliers is
 at most `v` times their sum. Each `t`-variable is any value allowed by its row, so it may be the
 right side itself. -/
-def Certifies (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) (v : ℚ)
-    (w3 w4 w5 w5dd w6a w6b w6c : ℚ) : Prop :=
+def Certifies (Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (v : ℝ)
+    (w3 w4 w5 w5dd w6a w6b w6c : ℝ) : Prop :=
   (0 ≤ w3 ∧ 0 ≤ w4 ∧ 0 ≤ w5 ∧ 0 ≤ w5dd ∧ 0 ≤ w6a ∧ 0 ≤ w6b ∧ 0 ≤ w6c) ∧
   0 < w3 + w4 + w5 + w5dd + w6a + w6b + w6c ∧
   ∀ a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c,
@@ -670,8 +669,8 @@ theorem prop_gadget_part_ii :
     (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
       IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
       IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
-    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) := by
+    (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) := by
   sorry
 
 /-- **Proposition 11(iii) for set partitions.** Of the `115975` set partitions of ten roles, `28` are
@@ -761,8 +760,8 @@ theorem prop_gadget :
       (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
         IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
         IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
-      (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-      (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
+      (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+      (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
     ((Nat.card (Setoid (Fin 10)) = 115975 ∧
         Nat.card {C : Set (Set (Fin 10)) // Setoid.IsPartition C} = 115975 ∧
         Nat.card {r : Setoid (Fin 10) // PartitionNonPrivateConfig r} = 28 ∧

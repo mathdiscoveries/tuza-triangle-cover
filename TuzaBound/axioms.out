@@ -1,0 +1,2013 @@
+@TuzaBound.nu : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ
+@TuzaBound.tau : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ
+@TuzaBound.graphEdges : {V : Type u_1} → [Fintype V] → SimpleGraph V → Finset (Sym2 V)
+@TuzaBound.graphTriangles : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset (Finset (Sym2 V))
+@TuzaBound.mem_graphTriangles_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  {T : Finset (Sym2 V)},
+  T ∈ TuzaBound.graphTriangles G ↔ ∃ u v w, G.Adj u v ∧ G.Adj u w ∧ G.Adj v w ∧ T = TuzaBound.triangleEdges u v w
+@TuzaBound.triangleEdges_mem_graphTriangles_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} {u v w : V}, TuzaBound.triangleEdges u v w ∈ TuzaBound.graphTriangles G ↔ G.IsNClique 3 {u, v, w}
+@TuzaBound.graph_trivial_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  TuzaBound.tau G ≤ 3 * TuzaBound.nu G
+@TuzaBound.graph_cover_iff_adj : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  (C : Finset (Sym2 V)),
+  TuzaBound.IsCover (TuzaBound.graphTriangles G) C ↔
+    ∀ (u v w : V), G.Adj u v → G.Adj u w → G.Adj v w → s(u, v) ∈ C ∨ s(u, w) ∈ C ∨ s(v, w) ∈ C
+@TuzaBound.exists_graph_minimumCover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  ∃ C ⊆ TuzaBound.graphEdges G, TuzaBound.IsCover (TuzaBound.graphTriangles G) C ∧ C.card = TuzaBound.tau G
+@TuzaBound.tau_le_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (n : ℕ),
+  TuzaBound.tau G ≤ n ↔ ∃ C ⊆ TuzaBound.graphEdges G, TuzaBound.IsCover (TuzaBound.graphTriangles G) C ∧ C.card ≤ n
+@TuzaBound.le_nu_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (n : ℕ),
+  n ≤ TuzaBound.nu G ↔ ∃ P, TuzaBound.IsPacking (TuzaBound.graphTriangles G) P ∧ n ≤ P.card
+@TuzaBound.complete4_triangles_not_disjoint : ∀ {T₁ T₂ : Finset (Sym2 (Fin 4))},
+  T₁ ∈ TuzaBound.graphTriangles ⊤ → T₂ ∈ TuzaBound.graphTriangles ⊤ → ¬Disjoint T₁ T₂
+TuzaBound.nu_complete4 : TuzaBound.nu ⊤ = 1
+TuzaBound.tau_complete4 : TuzaBound.tau ⊤ = 2
+'TuzaBound.nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.graphEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.graphTriangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.mem_graphTriangles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.triangleEdges_mem_graphTriangles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.graph_trivial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.graph_cover_iff_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.exists_graph_minimumCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.le_nu_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.complete4_triangles_not_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.nu_complete4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau_complete4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TuzaBound.IsPacking : {E : Type u_1} → Finset (Finset E) → Finset (Finset E) → Prop
+@TuzaBound.IsMaximumPacking : {E : Type u_1} → Finset (Finset E) → Finset (Finset E) → Prop
+@TuzaBound.IsLexMaximumPacking : {E : Type u_1} →
+  [DecidableEq E] → Finset (Finset E) → Finset (Finset E) → Finset (Finset E) → Prop
+@TuzaBound.IsCover : {E : Type u_1} → [DecidableEq E] → Finset (Finset E) → Finset E → Prop
+@TuzaBound.packingNumber : {E : Type u_1} → Finset (Finset E) → ℕ
+@TuzaBound.transversalNumber : {E : Type u_1} → [DecidableEq E] → Finset (Finset E) → ℕ
+@TuzaBound.IsMaximumPacking.no_two_for_one : ∀ {E : Type u_1} [inst : DecidableEq E] {F P : Finset (Finset E)},
+  TuzaBound.IsMaximumPacking F P →
+    ∀ {S T U : Finset E},
+      S ∈ P →
+        T ∈ F →
+          U ∈ F →
+            T.Nonempty →
+              U.Nonempty →
+                Disjoint T U →
+                  Disjoint T (TuzaBound.support (P.erase S)) → Disjoint U (TuzaBound.support (P.erase S)) → False
+@TuzaBound.two_page_triangle : ∀ {V : Type u_1} [inst : DecidableEq V] {T : Finset (Sym2 V)},
+  TuzaBound.IsTriangle T →
+    ∀ {u v x y : V},
+      [u, v, x, y].Nodup →
+        s(u, v) ∉ T →
+          (T ∩ TuzaBound.triangleEdges u v x).Nonempty →
+            (T ∩ TuzaBound.triangleEdges u v y).Nonempty →
+              T = TuzaBound.triangleEdges u x y ∨ T = TuzaBound.triangleEdges v x y
+@TuzaBound.two_page_opposite_mem : ∀ {V : Type u_1} [inst : DecidableEq V] {T : Finset (Sym2 V)},
+  TuzaBound.IsTriangle T →
+    ∀ {u v x y : V},
+      [u, v, x, y].Nodup →
+        s(u, v) ∉ T →
+          (T ∩ TuzaBound.triangleEdges u v x).Nonempty → (T ∩ TuzaBound.triangleEdges u v y).Nonempty → s(x, y) ∈ T
+@TuzaBound.three_page_spine : ∀ {V : Type u_1} [inst : DecidableEq V] {T : Finset (Sym2 V)},
+  TuzaBound.IsTriangle T →
+    ∀ {u v x y z : V},
+      [u, v, x, y, z].Nodup →
+        (T ∩ TuzaBound.triangleEdges u v x).Nonempty →
+          (T ∩ TuzaBound.triangleEdges u v y).Nonempty → (T ∩ TuzaBound.triangleEdges u v z).Nonempty → s(u, v) ∈ T
+@TuzaBound.second_colored_cover : ∀ {E : Type u_1} [inst : DecidableEq E] {F P Q : Finset (Finset E)} {R : Finset E},
+  TuzaBound.ColoredFamily F R →
+    TuzaBound.IsPacking F P →
+      TuzaBound.IsMaximumPacking (TuzaBound.residual F (TuzaBound.blueEdges R P)) Q →
+        TuzaBound.transversalNumber F +
+            (TuzaBound.privateRedPages (TuzaBound.residual F (TuzaBound.blueEdges R P)) R Q).card ≤
+          2 * P.card + 3 * Q.card
+@TuzaBound.colored_bound_arithmetic : ∀ {t p a r u : ℕ},
+  t + 2 * a + u ≤ 3 * p + r → t + r ≤ 2 * p + 3 * a → r ≤ a → 3 * t + 2 * u ≤ 8 * p
+@TuzaBound.colored_refined_arithmetic : ∀ {t p a r u : ℕ},
+  t + 2 * a + u ≤ 3 * p + r → 3 * t + 2 * r ≤ 6 * p + 8 * a → 4 * t + u ≤ 9 * p + 6 * a
+@TuzaBound.four_bounds_arithmetic : ∀ {t n a b c d h : ℕ},
+  t + a ≤ 3 * n →
+    8 * t + 8 * c ≤ 12 * n + 20 * a + 12 * b + 3 * h →
+      t + c + d ≤ 3 * n → 4 * t + 4 * b + h ≤ 12 * n + 9 * c + 6 * d → 59 * t + d ≤ 165 * n
+@TuzaBound.five_bounds_arithmetic : ∀ {t n a b c d h h1 : ℕ},
+  t + a ≤ 3 * n →
+    4 * t + 4 * c ≤ 6 * n + 10 * a + 6 * b + h →
+      t + c + d ≤ 3 * n →
+        t + b + 2 * d + h ≤ 3 * n + 3 * c + h1 →
+          3 * t + 3 * b + 2 * h1 ≤ 9 * n + 6 * c + 8 * d → 500 * t + 7 * h + 28 * h1 ≤ 1398 * n
+@TuzaBound.five_bounds_arithmetic_250_699 : ∀ {t n a b c d h h1 : ℕ},
+  t + a ≤ 3 * n →
+    4 * t + 4 * c ≤ 6 * n + 10 * a + 6 * b + h →
+      t + c + d ≤ 3 * n →
+        t + b + 2 * d + h ≤ 3 * n + 3 * c + h1 → 3 * t + 3 * b + 2 * h1 ≤ 9 * n + 6 * c + 8 * d → 250 * t ≤ 699 * n
+@TuzaBound.six_bounds_arithmetic_29_81 : ∀ {t n a b c d h h_hat h0 h1 : ℕ},
+  h_hat + h0 = h →
+    t + a ≤ 3 * n →
+      4 * t + 4 * c ≤ 6 * n + 10 * a + 6 * b + h_hat →
+        t + c + d ≤ 3 * n →
+          t + 2 * c ≤ 3 * n + h_hat + 2 * h0 →
+            t + b + 2 * d + h ≤ 3 * n + 3 * c + h1 → t + b + h1 ≤ 3 * n + 2 * c + 3 * d → 29 * t + 2 * h1 ≤ 81 * n
+@TuzaBound.six_bounds_arithmetic_29_81_simple : ∀ {t n a b c d h h_hat h0 h1 : ℕ},
+  h_hat + h0 = h →
+    t + a ≤ 3 * n →
+      4 * t + 4 * c ≤ 6 * n + 10 * a + 6 * b + h_hat →
+        t + c + d ≤ 3 * n →
+          t + 2 * c ≤ 3 * n + h_hat + 2 * h0 →
+            t + b + 2 * d + h ≤ 3 * n + 3 * c + h1 → t + b + h1 ≤ 3 * n + 2 * c + 3 * d → 29 * t ≤ 81 * n
+'TuzaBound.IsMaximumPacking.no_two_for_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.two_page_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.two_page_opposite_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.three_page_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.second_colored_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.colored_bound_arithmetic' depends on axioms: [propext, Quot.sound]
+'TuzaBound.colored_refined_arithmetic' depends on axioms: [propext, Quot.sound]
+'TuzaBound.four_bounds_arithmetic' depends on axioms: [propext, Quot.sound]
+'TuzaBound.five_bounds_arithmetic' depends on axioms: [propext, Quot.sound]
+'TuzaBound.five_bounds_arithmetic_250_699' depends on axioms: [propext, Quot.sound]
+'TuzaBound.six_bounds_arithmetic_29_81' depends on axioms: [propext, Quot.sound]
+'TuzaBound.six_bounds_arithmetic_29_81_simple' depends on axioms: [propext, Quot.sound]
+@TuzaBound.Book.meets_cover : ∀ {V : Type u_1} [inst : DecidableEq V] (b : TuzaBound.Book V) {T : Finset (Sym2 V)},
+  TuzaBound.IsTriangle T → (∀ U ∈ b.pages, (T ∩ U).Nonempty) → (T ∩ b.cover).Nonempty
+@TuzaBound.exists_cover_of_small_common_spine_books : ∀ {V : Type u_1} [inst : DecidableEq V] {I : Type u_2}
+  [inst_1 : Fintype I] (F : Finset (Finset (Sym2 V))) (pages : I → Finset (Finset (Sym2 V))),
+  (∀ (i : I), (pages i).Nonempty) →
+    (∀ (i : I), (pages i).card ≤ 3) →
+      (∀ (i : I), ∀ T ∈ pages i, TuzaBound.IsTriangle T) →
+        (∀ (i : I), ∃ e, ∀ T ∈ pages i, e ∈ T) →
+          (∀ T ∈ F, TuzaBound.IsTriangle T) →
+            TuzaBound.Books.EveryChoiceMeets F pages →
+              ∃ C, TuzaBound.IsCover F C ∧ C.card + ∑ i, (pages i).card ≤ 4 * Fintype.card I
+@TuzaBound.unique_residual_triangle : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {A R : Finset (Sym2 V)} {P : Finset (Finset (Sym2 V))} {u v x y : V},
+  TuzaBound.IsMaximumPacking (TuzaBound.oneRedTriangles A R) P →
+    TuzaBound.triangleEdges u v x ∈ P →
+      TuzaBound.triangleEdges u v y ∈ TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P) →
+        s(u, v) ∈ R →
+          s(x, y) ∈ A →
+            s(x, y) ∈ R →
+              s(x, y) ∉ TuzaBound.redEdges R P →
+                ∀ T ∈ TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P),
+                  s(u, v) ∈ T → T = TuzaBound.triangleEdges u v y
+@TuzaBound.exists_first_colored_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {A R : Finset (Sym2 V)} {P Q U : Finset (Finset (Sym2 V))},
+  TuzaBound.IsMaximumPacking (TuzaBound.oneRedTriangles A R) P →
+    TuzaBound.IsPacking (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) Q →
+      U ⊆ TuzaBound.privateRedPages (TuzaBound.oneRedTriangles A R) R P →
+        ∃ C,
+          TuzaBound.IsCover (TuzaBound.oneRedTriangles A R) C ∧
+            C.card + 2 * Q.card + U.card ≤
+              3 * P.card +
+                (TuzaBound.privateRedPages
+                    (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) R Q).card
+@TuzaBound.first_colored_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {A R : Finset (Sym2 V)}
+  {P Q U : Finset (Finset (Sym2 V))},
+  TuzaBound.IsMaximumPacking (TuzaBound.oneRedTriangles A R) P →
+    TuzaBound.IsPacking (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) Q →
+      U ⊆ TuzaBound.privateRedPages (TuzaBound.oneRedTriangles A R) R P →
+        TuzaBound.transversalNumber (TuzaBound.oneRedTriangles A R) + 2 * Q.card + U.card ≤
+          3 * P.card +
+            (TuzaBound.privateRedPages (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) R
+                Q).card
+@TuzaBound.colored_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {A R : Finset (Sym2 V)}
+  {P Q U : Finset (Finset (Sym2 V))},
+  TuzaBound.IsMaximumPacking (TuzaBound.oneRedTriangles A R) P →
+    TuzaBound.IsMaximumPacking (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) Q →
+      U ⊆ TuzaBound.privateRedPages (TuzaBound.oneRedTriangles A R) R P →
+        3 * TuzaBound.transversalNumber (TuzaBound.oneRedTriangles A R) + 2 * U.card ≤ 8 * P.card
+@TuzaBound.recursive_colored_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {A R : Finset (Sym2 V)} {P Q : Finset (Finset (Sym2 V))},
+  TuzaBound.IsMaximumPacking (TuzaBound.oneRedTriangles A R) P →
+    TuzaBound.IsMaximumPacking (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) Q →
+      3 * TuzaBound.transversalNumber (TuzaBound.oneRedTriangles A R) +
+          2 *
+            (TuzaBound.privateRedPages (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) R
+                Q).card ≤
+        6 * P.card + 8 * Q.card
+@TuzaBound.colored_refined : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {A R : Finset (Sym2 V)}
+  {P Q U : Finset (Finset (Sym2 V))},
+  TuzaBound.IsMaximumPacking (TuzaBound.oneRedTriangles A R) P →
+    TuzaBound.IsMaximumPacking (TuzaBound.residual (TuzaBound.oneRedTriangles A R) (TuzaBound.blueEdges R P)) Q →
+      U ⊆ TuzaBound.privateRedPages (TuzaBound.oneRedTriangles A R) R P →
+        4 * TuzaBound.transversalNumber (TuzaBound.oneRedTriangles A R) + U.card ≤ 9 * P.card + 6 * Q.card
+'TuzaBound.Book.meets_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.exists_cover_of_small_common_spine_books' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.unique_residual_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.exists_first_colored_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.first_colored_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.colored_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.recursive_colored_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.colored_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TuzaBound.finiteAverage : {Ω : Type u_1} → [Fintype Ω] → (Ω → ℚ) → ℚ
+@TuzaBound.bitAverage : {V : Type u_1} → [Fintype V] → [DecidableEq V] → ((V → Bool) → ℚ) → ℚ
+@TuzaBound.exists_le_finiteAverage : ∀ {Ω : Type u_1} [inst : Fintype Ω] [Nonempty Ω] (f : Ω → ℚ),
+  ∃ ω, f ω ≤ TuzaBound.finiteAverage f
+@TuzaBound.bitAverage_restrict : ∀ {I : Type u_1} {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V]
+  [inst_2 : Fintype I] [inst_3 : DecidableEq I] (v : I → V),
+  Function.Injective v → ∀ (f : (I → Bool) → ℚ), (TuzaBound.bitAverage fun χ => f (χ ∘ v)) = TuzaBound.bitAverage f
+@TuzaBound.allConstColor_average : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (U : Finset V)
+  (b : Bool), (TuzaBound.bitAverage fun χ => if TuzaBound.allConstColor U b χ then 1 else 0) = (1 / 2) ^ U.card
+@TuzaBound.sameColor_average : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (u v : V),
+  u ≠ v → (TuzaBound.bitAverage fun χ => if TuzaBound.sameColor u v χ then 1 else 0) = 1 / 2
+@TuzaBound.spineEvent_average : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (u v : V) (S : Finset V),
+  u ≠ v →
+    u ∉ S →
+      v ∉ S →
+        (TuzaBound.bitAverage fun χ => if TuzaBound.spineEvent u v S χ then 1 else 0) = 1 / 2 - (1 / 2) ^ (S.card + 1)
+@TuzaBound.bookEvent_average : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (u v x y : V),
+  u ≠ v →
+    u ≠ x →
+      u ≠ y →
+        v ≠ x → v ≠ y → x ≠ y → (TuzaBound.bitAverage fun χ => if TuzaBound.bookEvent u v x y χ then 1 else 0) = 3 / 8
+@TuzaBound.cutCover_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (A W O : Finset (Sym2 V))
+  (χ : V → Bool), TuzaBound.IsCover (TuzaBound.trianglesOn A) (TuzaBound.cutCover A W O χ)
+@TuzaBound.selectedOld_average : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {W O : Finset (Sym2 V)},
+  W ⊆ O →
+    (∀ e ∈ O, ¬e.IsDiag) →
+      (TuzaBound.bitAverage fun χ => ↑(TuzaBound.selectedOld W O χ).card) = ↑W.card + (↑O.card - ↑W.card) / 2
+@TuzaBound.cutAddedEdges_book_witness : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {I : Type u_2}
+  [inst_2 : Fintype I] {A W O N : Finset (Sym2 V)} (books : I → TuzaBound.Book V),
+  (∀ T ∈ TuzaBound.trianglesOn A, 2 ≤ (T ∩ O).card) →
+    Disjoint N O →
+      (∀ (i : I), (books i).spine ∈ N) →
+        (∀ (i : I), ∀ U ∈ (books i).pages, U \ {(books i).spine} ⊆ O) →
+          (∀ (i : I), (books i).pages.card = 1 → ∀ U ∈ (books i).pages, U ∩ O ⊆ W) →
+            (TuzaBound.Books.EveryChoiceMeets (TuzaBound.typeFamily A O 2) fun i => (books i).pages) →
+              ∀ (χ : V → Bool) {e : Sym2 V},
+                e ∈ TuzaBound.cutAddedEdges A W O χ \ N →
+                  ∃ i ∈ TuzaBound.oppositeBooks A O N books, (books i).opposite = some e ∧ (books i).cutEvent χ
+@TuzaBound.random_book_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {I : Type u_2}
+  [inst_2 : Fintype I] {A W O N : Finset (Sym2 V)} (books : I → TuzaBound.Book V),
+  (∀ T ∈ TuzaBound.trianglesOn A, 2 ≤ (T ∩ O).card) →
+    Disjoint N O →
+      W ⊆ O →
+        (∀ e ∈ O, ¬e.IsDiag) →
+          (∀ e ∈ N, ¬e.IsDiag) →
+            (∀ (i : I), (books i).spine ∈ N) →
+              (∀ (i : I), ∀ U ∈ (books i).pages, U \ {(books i).spine} ⊆ O) →
+                (∀ (i : I), (books i).pages.card = 1 → ∀ U ∈ (books i).pages, U ∩ O ⊆ W) →
+                  (TuzaBound.Books.EveryChoiceMeets (TuzaBound.typeFamily A O 2) fun i => (books i).pages) →
+                    8 * TuzaBound.transversalNumber (TuzaBound.trianglesOn A) ≤
+                      4 * O.card + 4 * W.card + 4 * N.card + 3 * (TuzaBound.oppositeBooks A O N books).card
+@TuzaBound.Arborescence.reachIn_sink_unique : ∀ {I : Type u_1} {next : I → Option I} {k₁ k₂ : ℕ} {x r₁ r₂ : I},
+  TuzaBound.Arborescence.reachIn next k₁ x = some r₁ →
+    TuzaBound.Arborescence.reachIn next k₂ x = some r₂ → next r₁ = none → next r₂ = none → k₁ = k₂ ∧ r₁ = r₂
+@TuzaBound.Arborescence.exists_chain_from_sink : ∀ {I : Type u_1} {next : I → Option I} {k : ℕ} {v r : I},
+  TuzaBound.Arborescence.reachIn next k v = some r →
+    next r = none →
+      ∃ idx,
+        idx 0 = r ∧
+          idx (Fin.last k) = v ∧
+            Function.Injective idx ∧
+              (∀ (s : Fin (k + 1)), TuzaBound.Arborescence.reachIn next (↑s) (idx s) = some r) ∧
+                ∀ (t : Fin k), next (idx t.succ) = some (idx t.castSucc)
+@TuzaBound.Arborescence.basin_disjoint : ∀ {I : Type u_1} [inst : Fintype I] {next : I → Option I} {r₁ r₂ : I},
+  next r₁ = none →
+    next r₂ = none → r₁ ≠ r₂ → Disjoint (TuzaBound.Arborescence.basin next r₁) (TuzaBound.Arborescence.basin next r₂)
+@TuzaBound.Arborescence.biUnion_childrenOf_eq_erase : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  {next : I → Option I} {r : I},
+  next r = none →
+    (TuzaBound.Arborescence.basin next r).biUnion (TuzaBound.Arborescence.childrenOf next) =
+      (TuzaBound.Arborescence.basin next r).erase r
+@TuzaBound.Arborescence.sum_childrenOf_card : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  {next : I → Option I} {r : I},
+  next r = none →
+    ∑ v ∈ TuzaBound.Arborescence.basin next r, (TuzaBound.Arborescence.childrenOf next v).card + 1 =
+      (TuzaBound.Arborescence.basin next r).card
+TuzaBound.Arborescence.fourth_pow_secant : ∀ (k : ℕ), 1 / 8 - 3 / 32 * ↑k ≤ 1 / 8 * (1 / 4) ^ k
+@TuzaBound.Arborescence.basin_prob_sum_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  {next : I → Option I} {r : I},
+  next r = none →
+    ∀ (prob : I → ℚ),
+      (∀ v ∈ TuzaBound.Arborescence.basin next r,
+          prob v ≤ 1 / 2 - 1 / 8 * (1 / 4) ^ (TuzaBound.Arborescence.childrenOf next v).card) →
+        ∑ v ∈ TuzaBound.Arborescence.basin next r, prob v ≤ 1 / 2 * ↑(TuzaBound.Arborescence.basin next r).card - 1 / 8
+@TuzaBound.Arborescence.global_prob_sum_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  {next : I → Option I} {roots : Finset I},
+  (∀ r ∈ roots, next r = none) →
+    ∀ (prob : I → ℚ),
+      (∀ (i : I), prob i ≤ 1 / 2) →
+        (∀ r ∈ roots,
+            ∀ v ∈ TuzaBound.Arborescence.basin next r,
+              prob v ≤ 1 / 2 - 1 / 8 * (1 / 4) ^ (TuzaBound.Arborescence.childrenOf next v).card) →
+          ∑ i, prob i ≤ 1 / 2 * ↑(Fintype.card I) - 1 / 8 * ↑roots.card
+'TuzaBound.exists_le_finiteAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.bitAverage_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.allConstColor_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.sameColor_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.spineEvent_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.bookEvent_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.cutCover_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.selectedOld_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.cutAddedEdges_book_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.random_book_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.reachIn_sink_unique' depends on axioms: [propext, Quot.sound]
+'TuzaBound.Arborescence.exists_chain_from_sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.basin_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.biUnion_childrenOf_eq_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.sum_childrenOf_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.fourth_pow_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.basin_prob_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Arborescence.global_prob_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TuzaBound.exists_construction : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (edges : Finset (Sym2 V)),
+  Nonempty (TuzaBound.Construction edges)
+@TuzaBound.exists_refinedConstruction : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges), Nonempty (TuzaBound.RefinedConstruction c)
+@TuzaBound.Construction.first_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.first.card ≤ 3 * c.initial.card
+@TuzaBound.Construction.full_book_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + r.second.card + r.third.card ≤ 3 * c.initial.card
+@TuzaBound.Construction.exists_unmerged_cover_6a : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  ∃ C,
+    TuzaBound.IsCover (TuzaBound.trianglesOn edges) C ∧
+      C.card + c.typeTwo.card + 2 * r.third.card +
+          (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+        3 * c.initial.card + 3 * r.second.card +
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card
+@TuzaBound.Construction.exists_unmerged_cover_6b : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  ∃ C,
+    TuzaBound.IsCover (TuzaBound.trianglesOn edges) C ∧
+      C.card + c.typeTwo.card +
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card ≤
+        3 * c.initial.card + 2 * r.second.card + 3 * r.third.card
+@TuzaBound.Construction.exists_unmerged_cover_6c : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  ∃ C,
+    TuzaBound.IsCover (TuzaBound.trianglesOn edges) C ∧
+      3 * C.card + 3 * c.typeTwo.card +
+          2 *
+            (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+                c.newEdges r.third).card ≤
+        9 * c.initial.card + 6 * r.second.card + 8 * r.third.card
+@TuzaBound.Construction.unmerged_cover_6a : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card + 2 * r.third.card +
+      (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+    3 * c.initial.card + 3 * r.second.card +
+      (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+          c.newEdges r.third).card
+@TuzaBound.Construction.unmerged_cover_6b : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card +
+      (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+          c.newEdges r.third).card ≤
+    3 * c.initial.card + 2 * r.second.card + 3 * r.third.card
+@TuzaBound.Construction.unmerged_cover_6c : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  3 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 3 * c.typeTwo.card +
+      2 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    9 * c.initial.card + 6 * r.second.card + 8 * r.third.card
+@TuzaBound.Construction.unmerged_colored_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card + 2 * r.third.card +
+        (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+      3 * c.initial.card + 3 * r.second.card +
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ∧
+    3 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 3 * c.typeTwo.card +
+        2 *
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card ≤
+      9 * c.initial.card + 6 * r.second.card + 8 * r.third.card
+@TuzaBound.Construction.elementary_colored_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card + 2 * r.third.card +
+        (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+      3 * c.initial.card + 3 * r.second.card +
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ∧
+    TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card +
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+      3 * c.initial.card + 2 * r.second.card + 3 * r.third.card
+@TuzaBound.Construction.fourth_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q Q1 : Finset (Finset (Sym2 V))},
+  TuzaBound.IsMaximumPacking c.specialFamily Q →
+    TuzaBound.IsMaximumPacking (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges Q)) Q1 →
+      4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * c.typeTwo.card +
+          (TuzaBound.privateRedPages c.specialFamily c.newEdges Q).card ≤
+        12 * c.initial.card + 9 * Q.card + 6 * Q1.card
+@TuzaBound.TwoLayer.random_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))},
+  TuzaBound.IsPacking c.specialFamily Q →
+    8 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 8 * Q.card ≤
+      12 * c.initial.card + 20 * c.first.card + 12 * c.typeTwo.card +
+        3 * (TuzaBound.privateRedPages c.specialFamily c.newEdges Q).card
+@TuzaBound.HelperArborescence.exists_disjoint_spokes : ∀ {V : Type u_1} [inst : DecidableEq V]
+  {us vs xs ys uk vk z : V},
+  [us, vs, xs, ys].Nodup →
+    ¬(s(uk, vk) = s(us, vs) ∧ (z = xs ∨ z = ys)) →
+      Disjoint {s(uk, z), s(vk, z)} {s(us, xs), s(us, ys)} ∨ Disjoint {s(uk, z), s(vk, z)} {s(vs, xs), s(vs, ys)}
+@TuzaBound.HelperArborescence.spine_injective : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q), Function.Injective fun i => (TuzaBound.TwoLayer.book c hQ i).spine
+@TuzaBound.HelperArborescence.helperNext_eq_some_iff : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q) {j i : ↥c.typeTwo},
+  TuzaBound.HelperArborescence.helperNext c hQ j = some i ↔
+    (TuzaBound.TwoLayer.book c hQ j).opposite = some (TuzaBound.TwoLayer.book c hQ i).spine
+@TuzaBound.HelperArborescence.helperNext_eq_none_of_roots : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q) {r : ↥c.typeTwo},
+  r ∈ TuzaBound.HelperArborescence.helperRoots c hQ → TuzaBound.HelperArborescence.helperNext c hQ r = none
+@TuzaBound.HelperArborescence.cand_properties : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q) {i : ↥c.typeTwo} {e_opp : Sym2 V},
+  (TuzaBound.TwoLayer.book c hQ i).opposite = some e_opp →
+    e_opp ∈ c.remainingEdges \ c.old →
+      ∀ (ε : Bool),
+        (TuzaBound.TwoLayer.book c hQ i).cand ε ∈ TuzaBound.typeFamily c.remainingEdges c.old 2 ∧
+          ((TuzaBound.TwoLayer.book c hQ i).cand ε).Nonempty ∧
+            (TuzaBound.TwoLayer.book c hQ i).cand ε \ {e_opp} ⊆
+              TuzaBound.support (TuzaBound.TwoLayer.book c hQ i).pages ∩ c.old
+@TuzaBound.HelperArborescence.basin_third_vertex_child : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q) {r₀ v : ↥c.typeTwo},
+  r₀ ∈ TuzaBound.HelperArborescence.helperRoots c hQ →
+    v ∈ TuzaBound.Arborescence.basin (TuzaBound.HelperArborescence.helperNext c hQ) r₀ →
+      ∀ {uv vv xv yv z : V} {hvv : [uv, vv, xv, yv].Nodup},
+        TuzaBound.TwoLayer.book c hQ v = TuzaBound.Book.double uv vv xv yv hvv →
+          uv ≠ z →
+            vv ≠ z →
+              z ≠ xv →
+                z ≠ yv →
+                  TuzaBound.triangleEdges uv vv z ∈ TuzaBound.typeFamily c.remainingEdges c.old 2 →
+                    s(uv, z) ∉ TuzaBound.TwoLayer.fixedOld c Q →
+                      s(vv, z) ∉ TuzaBound.TwoLayer.fixedOld c Q →
+                        ∃ j ∈ TuzaBound.Arborescence.childrenOf (TuzaBound.HelperArborescence.helperNext c hQ) v,
+                          z ∈ (TuzaBound.TwoLayer.book c hQ j).spine
+@TuzaBound.HelperArborescence.spine_prob_le_in_basin : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q) {r₀ v : ↥c.typeTwo},
+  r₀ ∈ TuzaBound.HelperArborescence.helperRoots c hQ →
+    v ∈ TuzaBound.Arborescence.basin (TuzaBound.HelperArborescence.helperNext c hQ) r₀ →
+      (TuzaBound.bitAverage fun χ =>
+          if
+              (TuzaBound.TwoLayer.book c hQ v).spine ∈
+                TuzaBound.cutAddedEdges c.remainingEdges (TuzaBound.TwoLayer.fixedOld c Q) c.oldRemaining χ then
+            1
+          else 0) ≤
+        1 / 2 -
+          1 / 8 * (1 / 4) ^ (TuzaBound.Arborescence.childrenOf (TuzaBound.HelperArborescence.helperNext c hQ) v).card
+@TuzaBound.HelperArborescence.remaining_helper_random_cover_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn c.remainingEdges) + 4 * Q.card ≤
+    2 * c.oldRemaining.card + 6 * c.typeTwo.card + (TuzaBound.HelperArborescence.helperRoots c hQ).card
+@TuzaBound.HelperArborescence.remaining_helper_random_cover : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))},
+  TuzaBound.IsPacking c.specialFamily Q →
+    4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn c.remainingEdges) + 4 * Q.card ≤
+      2 * c.oldRemaining.card + 6 * c.typeTwo.card + (TuzaBound.privateRedPages c.specialFamily c.newEdges Q).card
+@TuzaBound.HelperArborescence.helper_arborescence_random_cover_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * Q.card ≤
+    6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card + (TuzaBound.HelperArborescence.helperRoots c hQ).card
+@TuzaBound.HelperArborescence.helper_arborescence_random_cover : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))},
+  TuzaBound.IsPacking c.specialFamily Q →
+    4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * Q.card ≤
+      6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card +
+        (TuzaBound.privateRedPages c.specialFamily c.newEdges Q).card
+@TuzaBound.Construction.helper_arborescence_random_cover_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges)
+  (r : TuzaBound.RefinedConstruction c),
+  4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * r.second.card ≤
+    6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card + (TuzaBound.HelperArborescence.helperRoots c ⋯).card
+@TuzaBound.Construction.helper_arborescence_random_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * r.second.card ≤
+    6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card +
+      (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card
+@TuzaBound.IsLexMaximumPacking.no_one_to_two : ∀ {E : Type u_1} [inst : DecidableEq E] {F S P : Finset (Finset E)},
+  TuzaBound.IsLexMaximumPacking F S P →
+    S ⊆ F →
+      ∀ {p Z U : Finset E},
+        p ∈ P ∩ S →
+          Z ∈ S →
+            U ∈ F →
+              Z.Nonempty →
+                U.Nonempty →
+                  Disjoint U Z →
+                    Disjoint Z (TuzaBound.support (P.erase p)) → Disjoint U (TuzaBound.support (P.erase p)) → False
+@TuzaBound.IsLexMaximumPacking.no_two_to_three : ∀ {E : Type u_1} [inst : DecidableEq E] {F S P : Finset (Finset E)},
+  TuzaBound.IsLexMaximumPacking F S P →
+    S ⊆ F →
+      ∀ {p₁ p₂ Z₁ Z₂ U : Finset E},
+        p₁ ∈ P ∩ S →
+          p₂ ∈ P ∩ S →
+            p₁ ≠ p₂ →
+              Z₁ ∈ S →
+                Z₂ ∈ S →
+                  U ∈ F →
+                    Z₁.Nonempty →
+                      Z₂.Nonempty →
+                        U.Nonempty →
+                          Disjoint Z₁ Z₂ →
+                            Disjoint U Z₁ →
+                              Disjoint U Z₂ →
+                                Disjoint Z₁ (TuzaBound.support ((P.erase p₁).erase p₂)) →
+                                  Disjoint Z₂ (TuzaBound.support ((P.erase p₁).erase p₂)) →
+                                    Disjoint U (TuzaBound.support ((P.erase p₁).erase p₂)) → False
+@TuzaBound.OppositeElimination.rootPages_subset_privPages : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  TuzaBound.OppositeElimination.rootPages c hQ ⊆ TuzaBound.OppositeElimination.privPages c Q
+@TuzaBound.OppositeElimination.rootPages_card_eq : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  (TuzaBound.OppositeElimination.rootPages c hQ).card = (TuzaBound.HelperArborescence.helperRoots c hQ).card
+@TuzaBound.OppositeElimination.helperRoots_add_privZeroPages_card : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  (TuzaBound.HelperArborescence.helperRoots c hQ).card + (TuzaBound.OppositeElimination.privZeroPages c hQ).card =
+    (TuzaBound.OppositeElimination.privPages c Q).card
+@TuzaBound.OppositeElimination.step3_nonprivate_obstruction : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))},
+  TuzaBound.IsPacking c.specialFamily Q →
+    ∀ {ui vi wi xi zi uk vk wk xk zk : V},
+      [ui, vi, wi, xi, zi].Nodup →
+        [uk, vk, wk, xk, zk].Nodup →
+          TuzaBound.triangleEdges ui vi wi ∈ c.typeTwo →
+            TuzaBound.triangleEdges ui vi xi ∈ Q →
+              TuzaBound.triangleEdges ui vi zi ∈ c.specialFamily →
+                s(ui, vi) ∈ c.newEdges →
+                  TuzaBound.triangleEdges uk vk wk ∈ c.typeTwo →
+                    TuzaBound.triangleEdges uk vk xk ∈ Q →
+                      TuzaBound.triangleEdges uk vk zk ∈ c.specialFamily →
+                        s(uk, vk) ∈ c.newEdges →
+                          TuzaBound.triangleEdges ui vi wi ≠ TuzaBound.triangleEdges uk vk wk →
+                            s(wi, xi) = s(uk, wk) → False
+@TuzaBound.OppositeElimination.step4_bout_obstruction : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))},
+  TuzaBound.IsPacking c.specialFamily Q →
+    ∀ {ui vi wi xi zi uk vk wk xk : V},
+      [ui, vi, wi, xi, zi].Nodup →
+        [uk, vk, wk, xk].Nodup →
+          TuzaBound.triangleEdges ui vi wi ∈ c.typeTwo →
+            TuzaBound.triangleEdges ui vi xi ∈ Q →
+              TuzaBound.triangleEdges ui vi zi ∈ c.specialFamily →
+                s(ui, vi) ∈ c.newEdges →
+                  TuzaBound.triangleEdges uk vk wk ∈ c.typeTwo →
+                    TuzaBound.triangleEdges uk vk xk ∈ Q →
+                      s(uk, vk) ∈ c.newEdges →
+                        s(wk, xk) ∈ c.remainingEdges \ c.old →
+                          s(wk, xk) ∉ c.newEdges →
+                            TuzaBound.triangleEdges ui vi wi ≠ TuzaBound.triangleEdges uk vk wk →
+                              s(wi, xi) = s(uk, wk) → False
+@TuzaBound.OppositeElimination.remainingCoreCover_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  TuzaBound.IsCover (TuzaBound.trianglesOn c.remainingEdges) (TuzaBound.OppositeElimination.remainingCoreCover c hQ)
+@TuzaBound.Construction.helperRoots_add_privZeroPages_card : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges)
+  (r : TuzaBound.RefinedConstruction c),
+  (TuzaBound.HelperArborescence.helperRoots c ⋯).card + (TuzaBound.OppositeElimination.privZeroPages c ⋯).card =
+    (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card
+@TuzaBound.Construction.exists_opposite_elimination_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  ∃ C,
+    TuzaBound.IsCover (TuzaBound.trianglesOn edges) C ∧
+      C.card + 2 * r.second.card ≤
+        3 * c.initial.card + (TuzaBound.HelperArborescence.helperRoots c ⋯).card +
+          2 * (TuzaBound.OppositeElimination.privZeroPages c ⋯).card
+@TuzaBound.Construction.opposite_elimination_cover : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 2 * r.second.card ≤
+    3 * c.initial.card + (TuzaBound.HelperArborescence.helperRoots c ⋯).card +
+      2 * (TuzaBound.OppositeElimination.privZeroPages c ⋯).card
+'TuzaBound.exists_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.exists_refinedConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.first_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.full_book_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.exists_unmerged_cover_6a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.exists_unmerged_cover_6b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.exists_unmerged_cover_6c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.unmerged_cover_6a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.unmerged_cover_6b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.unmerged_cover_6c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.unmerged_colored_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.elementary_colored_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.fourth_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoLayer.random_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.exists_disjoint_spokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.spine_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.helperNext_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.helperNext_eq_none_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.cand_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.basin_third_vertex_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.spine_prob_le_in_basin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.remaining_helper_random_cover_unrelaxed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.HelperArborescence.remaining_helper_random_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.helper_arborescence_random_cover_unrelaxed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.HelperArborescence.helper_arborescence_random_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.Construction.helper_arborescence_random_cover_unrelaxed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.Construction.helper_arborescence_random_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.IsLexMaximumPacking.no_one_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.IsLexMaximumPacking.no_two_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.OppositeElimination.rootPages_subset_privPages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.OppositeElimination.rootPages_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.OppositeElimination.helperRoots_add_privZeroPages_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.OppositeElimination.step3_nonprivate_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.OppositeElimination.step4_bout_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.OppositeElimination.remainingCoreCover_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.helperRoots_add_privZeroPages_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.exists_opposite_elimination_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.opposite_elimination_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TuzaBound.Construction.four_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.first.card ≤ 3 * c.initial.card ∧
+    8 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 8 * r.second.card ≤
+        12 * c.initial.card + 20 * c.first.card + 12 * c.typeTwo.card +
+          3 * (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ∧
+      TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + r.second.card + r.third.card ≤ 3 * c.initial.card ∧
+        4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * c.typeTwo.card +
+            (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+          12 * c.initial.card + 9 * r.second.card + 6 * r.third.card
+@TuzaBound.Construction.five_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.first.card ≤ 3 * c.initial.card ∧
+    4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * r.second.card ≤
+        6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card +
+          (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ∧
+      TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + r.second.card + r.third.card ≤ 3 * c.initial.card ∧
+        TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card + 2 * r.third.card +
+              (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+            3 * c.initial.card + 3 * r.second.card +
+              (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+                  c.newEdges r.third).card ∧
+          3 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 3 * c.typeTwo.card +
+              2 *
+                (TuzaBound.privateRedPages
+                    (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second)) c.newEdges
+                    r.third).card ≤
+            9 * c.initial.card + 6 * r.second.card + 8 * r.third.card
+@TuzaBound.Construction.six_covers_81_29 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.first.card ≤ 3 * c.initial.card ∧
+    4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * r.second.card ≤
+        6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card +
+          (TuzaBound.HelperArborescence.helperRoots c ⋯).card ∧
+      TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + r.second.card + r.third.card ≤ 3 * c.initial.card ∧
+        TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 2 * r.second.card ≤
+            3 * c.initial.card + (TuzaBound.HelperArborescence.helperRoots c ⋯).card +
+              2 * (TuzaBound.OppositeElimination.privZeroPages c ⋯).card ∧
+          TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card + 2 * r.third.card +
+                (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+              3 * c.initial.card + 3 * r.second.card +
+                (TuzaBound.privateRedPages
+                    (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second)) c.newEdges
+                    r.third).card ∧
+            TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card +
+                (TuzaBound.privateRedPages
+                    (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second)) c.newEdges
+                    r.third).card ≤
+              3 * c.initial.card + 2 * r.second.card + 3 * r.third.card
+@TuzaBound.Construction.bound_with_private_slack : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  500 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+        7 * (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card +
+      28 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    1398 * c.initial.card
+@TuzaBound.Construction.bound_with_residual : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  250 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) ≤ 699 * c.initial.card
+@TuzaBound.Construction.bound_81_29_with_slack : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  29 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+      2 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    81 * c.initial.card
+@TuzaBound.Construction.bound_81_29 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  29 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) ≤ 81 * c.initial.card
+@TuzaBound.triangles_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (edges : Finset (Sym2 V)),
+  250 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) ≤
+    699 * TuzaBound.packingNumber (TuzaBound.trianglesOn edges)
+@TuzaBound.triangles_bound_81_29 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (edges : Finset (Sym2 V)),
+  29 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) ≤
+    81 * TuzaBound.packingNumber (TuzaBound.trianglesOn edges)
+@TuzaBound.tuza_bound_nat : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  250 * TuzaBound.tau G ≤ 699 * TuzaBound.nu G
+@TuzaBound.tuza_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  ↑(TuzaBound.tau G) ≤ 699 / 250 * ↑(TuzaBound.nu G)
+@TuzaBound.exists_small_triangle_transversal : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V),
+  ∃ C ⊆ TuzaBound.graphEdges G,
+    (∀ (u v w : V), G.Adj u v → G.Adj u w → G.Adj v w → s(u, v) ∈ C ∨ s(u, w) ∈ C ∨ s(v, w) ∈ C) ∧
+      250 * C.card ≤ 699 * TuzaBound.nu G
+@TuzaBound.tuza_bound_81_29_nat : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  29 * TuzaBound.tau G ≤ 81 * TuzaBound.nu G
+@TuzaBound.tuza_bound_81_29 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  ↑(TuzaBound.tau G) ≤ 81 / 29 * ↑(TuzaBound.nu G)
+@TuzaBound.exists_small_triangle_transversal_81_29 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V),
+  ∃ C ⊆ TuzaBound.graphEdges G,
+    (∀ (u v w : V), G.Adj u v → G.Adj u w → G.Adj v w → s(u, v) ∈ C ∨ s(u, w) ∈ C ∨ s(v, w) ∈ C) ∧
+      29 * C.card ≤ 81 * TuzaBound.nu G
+@TuzaBound.bound_699_250_from_81_29 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  250 * TuzaBound.tau G ≤ 699 * TuzaBound.nu G
+@TuzaBound.wang_bound_from_699_250 : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  59 * TuzaBound.tau G ≤ 165 * TuzaBound.nu G
+'TuzaBound.Construction.four_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.five_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.six_covers_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_with_private_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_with_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_81_29_with_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.triangles_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.triangles_bound_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.exists_small_triangle_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_81_29_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.exists_small_triangle_transversal_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.bound_699_250_from_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.wang_bound_from_699_250' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TuzaBound.book2_le_book3 : ∀ {pr p1 p2 ur u1 : ℚ}, p2 + u1 ≤ p1 → 3 * pr - 2 * p1 + u1 - ur ≤ 3 * pr - p1 - p2 - ur
+TuzaBound.fixed_point_recurrence_eq : ∀ (p q r u : ℚ),
+  2 / 3 * (3 * p - 2 * q + r - u) + 1 / 3 * (2 * p + 8 / 3 * q - 2 / 3 * r) = 8 / 3 * p - 2 / 3 * u - 4 / 9 * (q - r)
+@TuzaBound.fixed_point_recurrence : ∀ {p q r u : ℚ},
+  r ≤ q → 2 / 3 * (3 * p - 2 * q + r - u) + 1 / 3 * (2 * p + 8 / 3 * q - 2 / 3 * r) ≤ 8 / 3 * p - 2 / 3 * u
+TuzaBound.IsValidInfiniteHierarchyPoint : ℚ → ℚ → ℚ → ℚ → ℚ → (ℕ → ℚ) → (ℕ → ℚ) → Prop
+@TuzaBound.infinite_depth_lp_upper : ∀ {n t a m b : ℚ} {p u : ℕ → ℚ},
+  TuzaBound.IsValidInfiniteHierarchyPoint n t a m b p u → t ≤ 699 / 250 * n
+TuzaBound.infinite_depth_lp_attained : TuzaBound.IsValidInfiniteHierarchyPoint 250 699 51 199 159 TuzaBound.primalP
+  TuzaBound.primalU
+TuzaBound.infinite_depth_lp_exact_699_250 : (∀ (n t a m b : ℚ) (p u : ℕ → ℚ),
+    TuzaBound.IsValidInfiniteHierarchyPoint n t a m b p u → t ≤ 699 / 250 * n) ∧
+  ∃ n t a m b p u, 0 < n ∧ TuzaBound.IsValidInfiniteHierarchyPoint n t a m b p u ∧ t = 699 / 250 * n
+'TuzaBound.book2_le_book3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.fixed_point_recurrence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.fixed_point_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_exact_699_250' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaBound.IsValidInfiniteHierarchyPoint8129 : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → (ℕ → ℚ) → (ℕ → ℚ) → Prop
+TuzaBound.primalP8129 : ℕ → ℚ
+TuzaBound.primalU8129 : ℕ → ℚ
+@TuzaBound.infinite_depth_lp_81_29_upper_with_slack : ∀ {n t a m b h_hat h0 : ℚ} {p u : ℕ → ℚ},
+  TuzaBound.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u → 29 * t + 45 * (n - a - m) + 2 * u 1 ≤ 81 * n
+@TuzaBound.infinite_depth_lp_81_29_upper_with_d_slack : ∀ {n t a m b h_hat h0 : ℚ} {p u : ℕ → ℚ},
+  TuzaBound.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u →
+    87 * t + 135 * (n - a - m) + 4 * p 1 + 2 * u 1 ≤ 243 * n
+@TuzaBound.infinite_depth_lp_81_29_upper : ∀ {n t a m b h_hat h0 : ℚ} {p u : ℕ → ℚ},
+  TuzaBound.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u → t ≤ 81 / 29 * n
+TuzaBound.bluePrefix_primalP8129_succ : ∀ (k : ℕ), TuzaBound.bluePrefix TuzaBound.primalP8129 (k + 1) = 12
+TuzaBound.infinite_depth_lp_81_29_attained : TuzaBound.IsValidInfiniteHierarchyPoint8129 29 81 6 23 18 6 0
+  TuzaBound.primalP8129 TuzaBound.primalU8129
+TuzaBound.primal8129_satisfies_tuza_S : 81 = 3 * 6 + 3 * 23 - 18 + 2 * TuzaBound.primalP8129 0
+TuzaBound.infinite_depth_lp_81_29_exact : (∀ (n t a m b h_hat h0 : ℚ) (p u : ℕ → ℚ),
+    TuzaBound.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u → t ≤ 81 / 29 * n) ∧
+  ∃ n t a m b h_hat h0 p u, 0 < n ∧ TuzaBound.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u ∧ t = 81 / 29 * n
+@TuzaBound.infinite_depth_lp_81_29_primal_unique : ∀ {n t a m b h_hat h0 : ℚ} {p u : ℕ → ℚ},
+  TuzaBound.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u →
+    t = 81 / 29 * n →
+      a = 6 / 29 * n ∧
+        m = 23 / 29 * n ∧
+          b = 18 / 29 * n ∧
+            p 0 = 6 / 29 * n ∧ h_hat = 6 / 29 * n ∧ h0 = 0 ∧ u 0 = 6 / 29 * n ∧ ∀ (k : ℕ), p (k + 1) = 0 ∧ u (k + 1) = 0
+@TuzaBound.dual_certificate_81_29_unique : ∀ {y3 y4 y5 y5p y6a y6b : ℚ},
+  y3 + y4 + y5 + y5p + y6a + y6b = 1 →
+    -y3 + 5 / 2 * y4 ≤ 0 →
+      3 / 2 * y4 - y6a - y6b ≤ 0 →
+        -y4 - y5 - 2 * y5p + 3 * y6a + 2 * y6b ≤ 0 →
+          -y5 - 2 * y6a + 3 * y6b ≤ 0 →
+            2 * y5p - y6a ≤ 0 →
+              3 * y3 + 3 / 2 * y4 + 3 * y5 + 3 * y5p + 3 * y6a + 3 * y6b ≤ 81 / 29 →
+                y3 = 10 / 29 ∧ y4 = 4 / 29 ∧ y5 = 8 / 29 ∧ y5p = 1 / 29 ∧ y6a = 2 / 29 ∧ y6b = 4 / 29
+@TuzaBound.Construction.full_book_cover_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + r.second.card + r.third.card ≤
+    3 * c.first.card + 3 * c.rest.card
+@TuzaBound.Construction.opposite_elimination_cover_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges)
+  (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 2 * r.second.card ≤
+    3 * c.first.card + 3 * c.rest.card + (TuzaBound.HelperArborescence.helperRoots c ⋯).card +
+      2 * (TuzaBound.OppositeElimination.privZeroPages c ⋯).card
+@TuzaBound.Construction.transversalNumber_le_add_specialFamily_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card ≤
+    3 * c.first.card + 3 * c.rest.card + TuzaBound.transversalNumber c.specialFamily
+@TuzaBound.Construction.unmerged_cover_6a_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card + 2 * r.third.card +
+      (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤
+    3 * c.first.card + 3 * c.rest.card + 3 * r.second.card +
+      (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+          c.newEdges r.third).card
+@TuzaBound.Construction.unmerged_cover_6b_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + c.typeTwo.card +
+      (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+          c.newEdges r.third).card ≤
+    3 * c.first.card + 3 * c.rest.card + 2 * r.second.card + 3 * r.third.card
+@TuzaBound.Construction.unmerged_cover_6c_unrelaxed : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  3 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 3 * c.typeTwo.card +
+      2 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    9 * c.first.card + 9 * c.rest.card + 6 * r.second.card + 8 * r.third.card
+@TuzaBound.Construction.second_card_le_typeTwo_card : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  r.second.card ≤ c.typeTwo.card
+@TuzaBound.Construction.third_priv_card_le_third_card : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second)) c.newEdges
+        r.third).card ≤
+    r.third.card
+@TuzaBound.Construction.second_priv_card_le_second_card : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card ≤ r.second.card
+@TuzaBound.Construction.third_card_eq_zero_of_second_eq_zero : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges)
+  (r : TuzaBound.RefinedConstruction c), r.second.card = 0 → r.third.card = 0
+@TuzaBound.Construction.bound_81_29_full_slack : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  29 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+        45 * (c.initial.card - (c.first.card + c.rest.card)) +
+      2 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    81 * c.initial.card
+@TuzaBound.Construction.bound_81_29_with_d_slack : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  87 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+          135 * (c.initial.card - (c.first.card + c.rest.card)) +
+        4 * r.third.card +
+      2 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    243 * c.initial.card
+@TuzaBound.Construction.bound_36_13_parametrized : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  26 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+        36 * (c.initial.card - (c.first.card + c.rest.card)) +
+      2 *
+        (r.third.card -
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card) ≤
+    72 * c.initial.card + 3 * (TuzaBound.HelperArborescence.helperRoots c ⋯).card +
+      8 * (TuzaBound.OppositeElimination.privZeroPages c ⋯).card
+@TuzaBound.Construction.bound_zero_privPages : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card = 0 →
+    13 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+          18 * (c.initial.card - (c.first.card + c.rest.card)) +
+        (r.third.card -
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card) ≤
+      36 * c.initial.card
+@TuzaBound.Construction.bound_282_101_parametrized : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  202 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+        312 * (c.initial.card - (c.first.card + c.rest.card)) +
+      8 *
+        (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+            c.newEdges r.third).card ≤
+    564 * c.initial.card + (TuzaBound.HelperArborescence.helperRoots c ⋯).card
+@TuzaBound.Construction.bound_zero_helperRoots : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  (TuzaBound.HelperArborescence.helperRoots c ⋯).card = 0 →
+    101 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+          156 * (c.initial.card - (c.first.card + c.rest.card)) +
+        4 *
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card ≤
+      282 * c.initial.card
+@TuzaBound.Construction.bound_zero_typeOne : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  c.first.card = 0 →
+    19 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 45 * (c.initial.card - c.rest.card) +
+        2 *
+          (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+              c.newEdges r.third).card ≤
+      51 * c.initial.card
+@TuzaBound.Construction.bound_zero_second : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  r.second.card = 0 →
+    10 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+        9 * (c.initial.card - (c.first.card + c.rest.card)) ≤
+      27 * c.initial.card
+@TuzaBound.Construction.bound_zero_typeTwo : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  c.typeTwo.card = 0 → 7 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) ≤ 18 * c.initial.card
+@TuzaBound.Construction.bound_zero_typeOne_zero_privPages : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  c.first.card = 0 →
+    (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card = 0 →
+      8 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 18 * (c.initial.card - c.rest.card) +
+          (r.third.card -
+            (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+                c.newEdges r.third).card) ≤
+        21 * c.initial.card
+@TuzaBound.Construction.bound_zero_third_zero_privPages : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  r.third.card = 0 →
+    (TuzaBound.privateRedPages c.specialFamily c.newEdges r.second).card = 0 →
+      4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+          5 * (c.initial.card - (c.first.card + c.rest.card)) ≤
+        11 * c.initial.card
+@TuzaBound.Construction.bound_zero_third_zero_helperRoots : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  r.third.card = 0 →
+    (TuzaBound.HelperArborescence.helperRoots c ⋯).card = 0 →
+      14 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+          21 * (c.initial.card - (c.first.card + c.rest.card)) ≤
+        39 * c.initial.card
+@TuzaBound.disjointCopy : {W : Type u_1} → (k : ℕ) → SimpleGraph W → SimpleGraph (Fin k × W)
+@TuzaBound.copyVertEmb : {W : Type u_1} → (k : ℕ) → Fin k → W ↪ Fin k × W
+@TuzaBound.copyEdgeEmb : {W : Type u_1} → (k : ℕ) → Fin k → Sym2 W ↪ Sym2 (Fin k × W)
+@TuzaBound.copyTriEmb : {W : Type u_1} → (k : ℕ) → Fin k → Finset (Sym2 W) ↪ Finset (Sym2 (Fin k × W))
+@TuzaBound.copyEdgeEmb_apply : ∀ {W : Type u_1} (k : ℕ) (i : Fin k) (u v : W),
+  (TuzaBound.copyEdgeEmb k i) s(u, v) = s((i, u), (i, v))
+@TuzaBound.copyTriEmb_apply : ∀ {W : Type u_1} (k : ℕ) (i : Fin k) (T : Finset (Sym2 W)),
+  (TuzaBound.copyTriEmb k i) T = Finset.map (TuzaBound.copyEdgeEmb k i) T
+@TuzaBound.copyEdgeEmb_disjoint : ∀ {W : Type u_1} {k : ℕ} {i j : Fin k},
+  i ≠ j → ∀ {e₁ e₂ : Sym2 W}, (TuzaBound.copyEdgeEmb k i) e₁ ≠ (TuzaBound.copyEdgeEmb k j) e₂
+@TuzaBound.copyTriEmb_triangleEdges : ∀ {W : Type u_1} [inst : DecidableEq W] (k : ℕ) (i : Fin k) (u v w : W),
+  (TuzaBound.copyTriEmb k i) (TuzaBound.triangleEdges u v w) = TuzaBound.triangleEdges (i, u) (i, v) (i, w)
+@TuzaBound.copyTriEmb_mem_graphTriangles : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] {k : ℕ}
+  {G : SimpleGraph W} (i : Fin k) {T : Finset (Sym2 W)},
+  T ∈ TuzaBound.graphTriangles G → (TuzaBound.copyTriEmb k i) T ∈ TuzaBound.graphTriangles (TuzaBound.disjointCopy k G)
+@TuzaBound.mem_graphTriangles_disjointCopy : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] {k : ℕ}
+  {G : SimpleGraph W} {T : Finset (Sym2 (Fin k × W))},
+  T ∈ TuzaBound.graphTriangles (TuzaBound.disjointCopy k G) →
+    ∃ i, ∃ T' ∈ TuzaBound.graphTriangles G, T = (TuzaBound.copyTriEmb k i) T'
+@TuzaBound.copyTriEmb_disjoint_of_ne : ∀ {W : Type u_1} {k : ℕ} {i j : Fin k},
+  i ≠ j → ∀ (T₁ T₂ : Finset (Sym2 W)), Disjoint ((TuzaBound.copyTriEmb k i) T₁) ((TuzaBound.copyTriEmb k j) T₂)
+@TuzaBound.nu_disjointCopy : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) (k : ℕ),
+  TuzaBound.nu (TuzaBound.disjointCopy k G) = k * TuzaBound.nu G
+@TuzaBound.tau_disjointCopy : ∀ {W : Type u_1} [inst : Fintype W] [inst_1 : DecidableEq W] (G : SimpleGraph W) (k : ℕ),
+  TuzaBound.tau (TuzaBound.disjointCopy k G) = k * TuzaBound.tau G
+TuzaBound.disjointK4 : (k : ℕ) → SimpleGraph (Fin k × Fin 4)
+TuzaBound.nu_disjointK4 : ∀ (k : ℕ), TuzaBound.nu (TuzaBound.disjointK4 k) = k
+TuzaBound.tau_disjointK4 : ∀ (k : ℕ), TuzaBound.tau (TuzaBound.disjointK4 k) = 2 * k
+TuzaBound.tuza_tight_disjointK4 : ∀ (k : ℕ),
+  TuzaBound.tau (TuzaBound.disjointK4 k) = 2 * TuzaBound.nu (TuzaBound.disjointK4 k)
+TuzaBound.complete5_edge_card : (TuzaBound.graphEdges ⊤).card = 10
+TuzaBound.nu_complete5 : TuzaBound.nu ⊤ = 2
+@TuzaBound.mantel_five : ∀ {H : Finset (Sym2 (Fin 5))},
+  H ⊆ TuzaBound.graphEdges ⊤ → (∀ (u v w : Fin 5), s(u, v) ∈ H → s(u, w) ∈ H → s(v, w) ∈ H → False) → H.card ≤ 6
+TuzaBound.tau_complete5 : TuzaBound.tau ⊤ = 4
+TuzaBound.tuza_tight_complete5 : TuzaBound.tau ⊤ = 2 * TuzaBound.nu ⊤
+TuzaBound.disjointK5 : (k : ℕ) → SimpleGraph (Fin k × Fin 5)
+TuzaBound.nu_disjointK5 : ∀ (k : ℕ), TuzaBound.nu (TuzaBound.disjointK5 k) = 2 * k
+TuzaBound.tau_disjointK5 : ∀ (k : ℕ), TuzaBound.tau (TuzaBound.disjointK5 k) = 4 * k
+TuzaBound.tuza_tight_disjointK5 : ∀ (k : ℕ),
+  TuzaBound.tau (TuzaBound.disjointK5 k) = 2 * TuzaBound.nu (TuzaBound.disjointK5 k)
+'TuzaBound.infinite_depth_lp_81_29_upper_with_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_81_29_upper_with_d_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_81_29_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.bluePrefix_primalP8129_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_81_29_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.primal8129_satisfies_tuza_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_81_29_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.infinite_depth_lp_81_29_primal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.dual_certificate_81_29_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.full_book_cover_unrelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.opposite_elimination_cover_unrelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.transversalNumber_le_add_specialFamily_unrelaxed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.Construction.unmerged_cover_6a_unrelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.unmerged_cover_6b_unrelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.unmerged_cover_6c_unrelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.second_card_le_typeTwo_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.third_priv_card_le_third_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.second_priv_card_le_second_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.third_card_eq_zero_of_second_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_81_29_full_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_81_29_with_d_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_36_13_parametrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_privPages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_282_101_parametrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_helperRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_typeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_typeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_typeOne_zero_privPages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_third_zero_privPages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Construction.bound_zero_third_zero_helperRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.copyEdgeEmb_apply' depends on axioms: [propext, Quot.sound]
+'TuzaBound.copyTriEmb_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.copyEdgeEmb_disjoint' depends on axioms: [propext, Quot.sound]
+'TuzaBound.copyTriEmb_triangleEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.copyTriEmb_mem_graphTriangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.mem_graphTriangles_disjointCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.copyTriEmb_disjoint_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.nu_disjointCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau_disjointCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.nu_disjointK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau_disjointK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_tight_disjointK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.complete5_edge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.nu_complete5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.mantel_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau_complete5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_tight_complete5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.nu_disjointK5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tau_disjointK5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_tight_disjointK5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TuzaBound.lt_finiteAverage_of_le_of_exists_lt : ∀ {Ω : Type u_1} [inst : Fintype Ω] [Nonempty Ω] (f : Ω → ℚ) (c : ℚ),
+  (∀ (ω : Ω), c ≤ f ω) → (∃ ω₀, c < f ω₀) → c < TuzaBound.finiteAverage f
+@TuzaBound.cutCover_const_false : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {A W O : Finset (Sym2 V)},
+  W ⊆ O → (∀ T ∈ TuzaBound.trianglesOn A, 2 ≤ (T ∩ O).card) → (TuzaBound.cutCover A W O fun x => false) = O
+@TuzaBound.erase_old_covers : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {A O : Finset (Sym2 V)},
+  (∀ T ∈ TuzaBound.trianglesOn A, 2 ≤ (T ∩ O).card) →
+    ∀ (e₀ : Sym2 V), TuzaBound.IsCover (TuzaBound.trianglesOn A) (O.erase e₀)
+@TuzaBound.HelperArborescence.remaining_helper_random_cover_avg_le : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  (4 *
+      TuzaBound.bitAverage fun χ =>
+        ↑(TuzaBound.cutCover c.remainingEdges (TuzaBound.TwoLayer.fixedOld c Q) c.oldRemaining χ).card) ≤
+    2 * ↑c.oldRemaining.card + 2 * ↑(TuzaBound.TwoLayer.fixedOld c Q).card + 2 * ↑c.typeTwo.card +
+      ↑(TuzaBound.HelperArborescence.helperRoots c hQ).card
+@TuzaBound.HelperArborescence.remaining_helper_random_cover_unrelaxed_strict : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  c.oldRemaining.Nonempty →
+    4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn c.remainingEdges) + 4 * Q.card + 1 ≤
+      2 * c.oldRemaining.card + 6 * c.typeTwo.card + (TuzaBound.HelperArborescence.helperRoots c hQ).card
+@TuzaBound.HelperArborescence.helper_arborescence_random_cover_unrelaxed_strict : ∀ {V : Type u_1} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) {Q : Finset (Finset (Sym2 V))}
+  (hQ : TuzaBound.IsPacking c.specialFamily Q),
+  0 < c.initial.card →
+    4 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 4 * Q.card + 1 ≤
+      6 * c.initial.card + 10 * c.first.card + 6 * c.typeTwo.card + (TuzaBound.HelperArborescence.helperRoots c hQ).card
+@TuzaBound.Construction.bound_81_29_full_slack_strict : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {edges : Finset (Sym2 V)} (c : TuzaBound.Construction edges) (r : TuzaBound.RefinedConstruction c),
+  0 < c.initial.card →
+    29 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) +
+            45 * (c.initial.card - (c.first.card + c.rest.card)) +
+          2 *
+            (TuzaBound.privateRedPages (TuzaBound.residual c.specialFamily (TuzaBound.blueEdges c.newEdges r.second))
+                c.newEdges r.third).card +
+        1 ≤
+      81 * c.initial.card
+@TuzaBound.triangles_bound_81_29_strict : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (edges : Finset (Sym2 V)),
+  0 < TuzaBound.packingNumber (TuzaBound.trianglesOn edges) →
+    29 * TuzaBound.transversalNumber (TuzaBound.trianglesOn edges) + 1 ≤
+      81 * TuzaBound.packingNumber (TuzaBound.trianglesOn edges)
+@TuzaBound.tuza_bound_81_29_strict : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  0 < TuzaBound.nu G → 29 * TuzaBound.tau G + 1 ≤ 81 * TuzaBound.nu G
+@TuzaBound.tuza_bound_81_29_strict_sub : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V), 0 < TuzaBound.nu G → 29 * TuzaBound.tau G ≤ 81 * TuzaBound.nu G - 1
+@TuzaBound.triangleBearingComponents : {V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → Finset G.ConnectedComponent
+@TuzaBound.tuza_bound_81_29_components : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V), 29 * TuzaBound.tau G + (TuzaBound.triangleBearingComponents G).card ≤ 81 * TuzaBound.nu G
+@TuzaBound.tuza_bound_81_29_components_sub : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V), 29 * TuzaBound.tau G ≤ 81 * TuzaBound.nu G - (TuzaBound.triangleBearingComponents G).card
+@TuzaBound.cor_strict : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V),
+  (0 < TuzaBound.nu G → 29 * TuzaBound.tau G + 1 ≤ 81 * TuzaBound.nu G) ∧
+    29 * TuzaBound.tau G + (TuzaBound.triangleBearingComponents G).card ≤ 81 * TuzaBound.nu G
+'TuzaBound.lt_finiteAverage_of_le_of_exists_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.cutCover_const_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.erase_old_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.HelperArborescence.remaining_helper_random_cover_avg_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.HelperArborescence.remaining_helper_random_cover_unrelaxed_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.HelperArborescence.helper_arborescence_random_cover_unrelaxed_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TuzaBound.Construction.bound_81_29_full_slack_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.triangles_bound_81_29_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_81_29_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_81_29_strict_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_81_29_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.tuza_bound_81_29_components_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.cor_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaBound.Gadget.gadgetGraph : SimpleGraph (Fin 32)
+TuzaBound.Gadget.gadgetRed_card : TuzaBound.Gadget.gadgetRed.card = 14
+TuzaBound.Gadget.gadgetBlue_card : TuzaBound.Gadget.gadgetBlue.card = 48
+TuzaBound.Gadget.gadgetRed_disjoint_blue : Disjoint TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetBlue
+TuzaBound.Gadget.gadgetGraph_edge_card : (TuzaBound.graphEdges TuzaBound.Gadget.gadgetGraph).card = 62
+TuzaBound.Gadget.gadgetGraph_triangle_card : (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph).card = 32
+TuzaBound.Gadget.gadgetGraph_colored : TuzaBound.ColoredFamily (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+  TuzaBound.Gadget.gadgetRed
+TuzaBound.Gadget.nu_gadgetGraph : TuzaBound.nu TuzaBound.Gadget.gadgetGraph = 14
+TuzaBound.Gadget.tau_gadgetGraph : TuzaBound.tau TuzaBound.Gadget.gadgetGraph = 14
+TuzaBound.Gadget.gadgetP0_maximum : TuzaBound.IsMaximumPacking (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+  TuzaBound.Gadget.gadgetP0
+TuzaBound.Gadget.gadgetP0_private_card : (TuzaBound.privateRedPages
+      (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph) TuzaBound.Gadget.gadgetRed
+      TuzaBound.Gadget.gadgetP0).card =
+  0
+TuzaBound.Gadget.gadgetP1_maximum : TuzaBound.IsMaximumPacking
+  (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+    (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+  TuzaBound.Gadget.gadgetP1
+TuzaBound.Gadget.gadgetP1_private_card : (TuzaBound.privateRedPages
+      (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+      TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1).card =
+  0
+TuzaBound.Gadget.gadgetP2_maximum : TuzaBound.IsMaximumPacking
+  (TuzaBound.residual
+    (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+      (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+    (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1))
+  TuzaBound.Gadget.gadgetP2
+TuzaBound.Gadget.gadgetP2_private_card : (TuzaBound.privateRedPages
+      (TuzaBound.residual
+        (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+          (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1))
+      TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP2).card =
+  1
+TuzaBound.Gadget.prop_gadget_part_i : ∃ H R B P₀ P₁ P₂,
+  Disjoint R B ∧
+    TuzaBound.graphEdges H = R ∪ B ∧
+      R.card = 14 ∧
+        B.card = 48 ∧
+          (TuzaBound.graphEdges H).card = 62 ∧
+            (TuzaBound.graphTriangles H).card = 32 ∧
+              (∀ T ∈ TuzaBound.graphTriangles H, (T ∩ R).card = 1) ∧
+                TuzaBound.IsMaximumPacking (TuzaBound.graphTriangles H) P₀ ∧
+                  TuzaBound.IsMaximumPacking
+                      (TuzaBound.residual (TuzaBound.graphTriangles H) (TuzaBound.blueEdges R P₀)) P₁ ∧
+                    TuzaBound.IsMaximumPacking
+                        (TuzaBound.residual (TuzaBound.residual (TuzaBound.graphTriangles H) (TuzaBound.blueEdges R P₀))
+                          (TuzaBound.blueEdges R P₁))
+                        P₂ ∧
+                      P₀.card = 14 ∧
+                        P₁.card = 3 ∧
+                          P₂.card = 1 ∧
+                            (TuzaBound.privateRedPages (TuzaBound.graphTriangles H) R P₀).card = 0 ∧
+                              (TuzaBound.privateRedPages
+                                      (TuzaBound.residual (TuzaBound.graphTriangles H) (TuzaBound.blueEdges R P₀)) R
+                                      P₁).card =
+                                  0 ∧
+                                (TuzaBound.privateRedPages
+                                        (TuzaBound.residual
+                                          (TuzaBound.residual (TuzaBound.graphTriangles H) (TuzaBound.blueEdges R P₀))
+                                          (TuzaBound.blueEdges R P₁))
+                                        R P₂).card =
+                                    1 ∧
+                                  3 * P₀.card - 2 * P₁.card +
+                                          (TuzaBound.privateRedPages
+                                              (TuzaBound.residual (TuzaBound.graphTriangles H)
+                                                (TuzaBound.blueEdges R P₀))
+                                              R P₁).card -
+                                        (TuzaBound.privateRedPages (TuzaBound.graphTriangles H) R P₀).card =
+                                      36 ∧
+                                    2 * P₀.card + 3 * P₁.card - 2 * P₂.card +
+                                            (TuzaBound.privateRedPages
+                                                (TuzaBound.residual
+                                                  (TuzaBound.residual (TuzaBound.graphTriangles H)
+                                                    (TuzaBound.blueEdges R P₀))
+                                                  (TuzaBound.blueEdges R P₁))
+                                                R P₂).card -
+                                          (TuzaBound.privateRedPages
+                                              (TuzaBound.residual (TuzaBound.graphTriangles H)
+                                                (TuzaBound.blueEdges R P₀))
+                                              R P₁).card =
+                                        36 ∧
+                                      2 * P₀.card + 2 * P₁.card + 3 * P₂.card -
+                                            (TuzaBound.privateRedPages
+                                                (TuzaBound.residual
+                                                  (TuzaBound.residual (TuzaBound.graphTriangles H)
+                                                    (TuzaBound.blueEdges R P₀))
+                                                  (TuzaBound.blueEdges R P₁))
+                                                R P₂).card =
+                                          36 ∧
+                                        TuzaBound.nu H = 14 ∧ TuzaBound.tau H = 14
+'TuzaBound.Gadget.gadgetRed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetBlue_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetRed_disjoint_blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetGraph_edge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetGraph_triangle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetGraph_colored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.nu_gadgetGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.tau_gadgetGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetP0_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetP0_private_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetP1_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetP1_private_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetP2_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetP2_private_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.prop_gadget_part_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaBound.LPCertificates.ablation_699_250 : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4p a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 699 / 250) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4p a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 699 / 250
+TuzaBound.LPCertificates.ablation_3687_1319 : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4p a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row3h a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 3687 / 1319) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4p a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row3h a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 3687 / 1319
+TuzaBound.LPCertificates.ablation_109_39 : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4p a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row2h a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 109 / 39) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4p a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row2h a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 109 / 39
+TuzaBound.LPCertificates.ablation_4071_1457 : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4wang a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row4depth a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+                  TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t →
+                    TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 4071 / 1457) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase true a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4wang a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row4depth a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+                  TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t ∧
+                    TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 4071 / 1457
+TuzaBound.LPCertificates.ablation_81_29 : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SixRowLP true a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SixRowLP true a m b c d hh h0 h1 t ∧ t = 81 / 29
+TuzaBound.LPCertificates.del_row3_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 3) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 3
+TuzaBound.LPCertificates.del_row4dd_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 3) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 3
+TuzaBound.LPCertificates.del_row5_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 37 / 13) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 37 / 13
+TuzaBound.LPCertificates.del_row5dd_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 699 / 250) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 699 / 250
+TuzaBound.LPCertificates.del_row6a_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 45 / 16) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6b a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 45 / 16
+TuzaBound.LPCertificates.del_row6b_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t →
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t →
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t →
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t →
+            TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t →
+              TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t →
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.FiniteLPBase false a m b c d hh h0 h1 t ∧
+      TuzaBound.LPCertificates.Row3 a m b c d hh h0 h1 t ∧
+        TuzaBound.LPCertificates.Row4dd a m b c d hh h0 h1 t ∧
+          TuzaBound.LPCertificates.Row5 a m b c d hh h0 h1 t ∧
+            TuzaBound.LPCertificates.Row5dd a m b c d hh h0 h1 t ∧
+              TuzaBound.LPCertificates.Row6a a m b c d hh h0 h1 t ∧
+                TuzaBound.LPCertificates.Row6c a m b c d hh h0 h1 t ∧ t = 81 / 29
+TuzaBound.LPCertificates.del_row6c_opt : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SixRowLP false a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SixRowLP false a m b c d hh h0 h1 t ∧ t = 81 / 29
+TuzaBound.LPCertificates.slice_hh_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → hh = 0 → t ≤ 282 / 101) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ hh = 0 ∧ t = 282 / 101
+TuzaBound.LPCertificates.slice_d_hh_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → d = 0 → hh = 0 → t ≤ 39 / 14) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ hh = 0 ∧ t = 39 / 14
+TuzaBound.LPCertificates.slice_h_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → hh = 0 → h0 = 0 → t ≤ 36 / 13) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ hh = 0 ∧ h0 = 0 ∧ t = 36 / 13
+TuzaBound.LPCertificates.slice_d_h_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → d = 0 → hh = 0 → h0 = 0 → t ≤ 11 / 4) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ hh = 0 ∧ h0 = 0 ∧ t = 11 / 4
+TuzaBound.LPCertificates.slice_c_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → c = 0 → t ≤ 27 / 10) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ c = 0 ∧ t = 27 / 10
+TuzaBound.LPCertificates.slice_a_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → a = 0 → t ≤ 51 / 19) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ a = 0 ∧ t = 51 / 19
+TuzaBound.LPCertificates.slice_a_h_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → a = 0 → hh = 0 → h0 = 0 → t ≤ 21 / 8) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ a = 0 ∧ hh = 0 ∧ h0 = 0 ∧ t = 21 / 8
+TuzaBound.LPCertificates.slice_b_zero : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → b = 0 → t ≤ 18 / 7) ∧
+  ∃ a m b c d hh h0 h1 t, TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ b = 0 ∧ t = 18 / 7
+TuzaBound.LPCertificates.neutral_slices_81_29 : (∀ (a m b c d hh h0 h1 t : ℝ),
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t → t ≤ 81 / 29) ∧
+  ∃ a m b c d hh h0 h1 t,
+    TuzaBound.LPCertificates.SevenRowLP false a m b c d hh h0 h1 t ∧ d = 0 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29
+@TuzaBound.LPCertificates.finite_primal_face_unique : ∀ {a m b c d hh h0 h1 t : ℝ},
+  TuzaBound.LPCertificates.SevenRowLP true a m b c d hh h0 h1 t →
+    81 / 29 ≤ t →
+      a = 6 / 29 ∧
+        m = 23 / 29 ∧
+          b = 18 / 29 ∧ c = 6 / 29 ∧ d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29 ∧ 1 - a ≤ 3 * m - b - 2 * hh
+@TuzaBound.LPCertificates.dual_uniqueness_slack_identity : ∀ {y3 y4 y5 y5p y6a y6b : ℚ},
+  y3 + y4 + y5 + y5p + y6a + y6b = 1 →
+    10 * (1 - 29 / 4 * y4) =
+      10 * (y3 - 5 / 2 * y4) + 31 * (y6a + y6b - 3 / 2 * y4) + 9 * (y4 + y5 + 2 * y5p - 3 * y6a - 2 * y6b) +
+          (y5 + 2 * y6a - 3 * y6b) +
+        4 * (y6a - 2 * y5p)
+TuzaBound.LPCertificates.wang_point_and_gaps : 3 * 59 - 12 = 165 ∧
+  3 * 12 + 3 * 39 - 12 - 0 = 141 ∧
+    165 / 59 - 699 / 250 = 9 / 14750 ∧ 699 / 250 - 81 / 29 = 21 / 7250 ∧ 165 / 59 - 81 / 29 = 6 / 1711
+'TuzaBound.LPCertificates.ablation_699_250' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.ablation_3687_1319' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.ablation_109_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.ablation_4071_1457' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.ablation_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row3_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row4dd_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row5_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row5dd_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row6a_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row6b_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.del_row6c_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_hh_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_d_hh_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_h_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_d_h_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_c_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_a_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_a_h_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.slice_b_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.neutral_slices_81_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.finite_primal_face_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.dual_uniqueness_slack_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.wang_point_and_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaBound.TwoBookPartitions.bell_10_card : (Finset.filter TuzaBound.TwoBookPartitions.IsRGS Finset.univ).card = 115975
+TuzaBound.TwoBookPartitions.nonPrivate10_admissible_card : {f |
+      TuzaBound.TwoBookPartitions.IsRGS f ∧ TuzaBound.TwoBookPartitions.IsAdmissibleNonPrivate10 f}.card =
+  28
+TuzaBound.TwoBookPartitions.nonPrivate10_no_obstruction : ∀ (f : Fin 10 → Fin 10),
+  TuzaBound.TwoBookPartitions.IsRGS f →
+    TuzaBound.TwoBookPartitions.IsAdmissibleNonPrivate10 f → TuzaBound.TwoBookPartitions.HasNonPrivateExchange10 f
+TuzaBound.TwoBookPartitions.bell_9_card : (Finset.filter TuzaBound.TwoBookPartitions.IsRGS Finset.univ).card = 21147
+TuzaBound.TwoBookPartitions.root9_admissible_card : {f |
+      TuzaBound.TwoBookPartitions.IsRGS f ∧ TuzaBound.TwoBookPartitions.IsAdmissibleRoot9 f}.card =
+  12
+TuzaBound.TwoBookPartitions.root9_no_obstruction : ∀ (f : Fin 9 → Fin 9),
+  TuzaBound.TwoBookPartitions.IsRGS f →
+    TuzaBound.TwoBookPartitions.IsAdmissibleRoot9 f → TuzaBound.TwoBookPartitions.HasRootExchange9 f
+TuzaBound.TwoBookPartitions.prop_gadget_part_iii : (Finset.filter TuzaBound.TwoBookPartitions.IsRGS Finset.univ).card =
+    115975 ∧
+  {f | TuzaBound.TwoBookPartitions.IsRGS f ∧ TuzaBound.TwoBookPartitions.IsAdmissibleNonPrivate10 f}.card = 28 ∧
+    (∀ (f : Fin 10 → Fin 10),
+        TuzaBound.TwoBookPartitions.IsRGS f →
+          TuzaBound.TwoBookPartitions.IsAdmissibleNonPrivate10 f →
+            TuzaBound.TwoBookPartitions.HasNonPrivateExchange10 f) ∧
+      (Finset.filter TuzaBound.TwoBookPartitions.IsRGS Finset.univ).card = 21147 ∧
+        {f | TuzaBound.TwoBookPartitions.IsRGS f ∧ TuzaBound.TwoBookPartitions.IsAdmissibleRoot9 f}.card = 12 ∧
+          ∀ (f : Fin 9 → Fin 9),
+            TuzaBound.TwoBookPartitions.IsRGS f →
+              TuzaBound.TwoBookPartitions.IsAdmissibleRoot9 f → TuzaBound.TwoBookPartitions.HasRootExchange9 f
+'TuzaBound.TwoBookPartitions.bell_10_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.nonPrivate10_admissible_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.nonPrivate10_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.bell_9_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.root9_admissible_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.root9_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.prop_gadget_part_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+TuzaBound.Gadget.gadgetGraph_no_isolated : ∀ (v : Fin 32), ∃ w, TuzaBound.Gadget.gadgetGraph.Adj v w
+TuzaBound.Gadget.gadgetGraph_prop11i : (∀ (v : Fin 32), ∃ w, TuzaBound.Gadget.gadgetGraph.Adj v w) ∧
+  Disjoint TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetBlue ∧
+    TuzaBound.graphEdges TuzaBound.Gadget.gadgetGraph = TuzaBound.Gadget.gadgetRed ∪ TuzaBound.Gadget.gadgetBlue ∧
+      TuzaBound.Gadget.gadgetRed.card = 14 ∧
+        TuzaBound.Gadget.gadgetBlue.card = 48 ∧
+          (TuzaBound.graphEdges TuzaBound.Gadget.gadgetGraph).card = 62 ∧
+            (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph).card = 32 ∧
+              (∀ T ∈ TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph, (T ∩ TuzaBound.Gadget.gadgetRed).card = 1) ∧
+                TuzaBound.IsMaximumPacking (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                    TuzaBound.Gadget.gadgetP0 ∧
+                  TuzaBound.IsMaximumPacking
+                      (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+                      TuzaBound.Gadget.gadgetP1 ∧
+                    TuzaBound.IsMaximumPacking
+                        (TuzaBound.residual
+                          (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                            (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+                          (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1))
+                        TuzaBound.Gadget.gadgetP2 ∧
+                      TuzaBound.Gadget.gadgetP0.card = 14 ∧
+                        TuzaBound.Gadget.gadgetP1.card = 3 ∧
+                          TuzaBound.Gadget.gadgetP2.card = 1 ∧
+                            (TuzaBound.privateRedPages (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                    TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0).card =
+                                0 ∧
+                              (TuzaBound.privateRedPages
+                                      (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+                                      TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1).card =
+                                  0 ∧
+                                (TuzaBound.privateRedPages
+                                        (TuzaBound.residual
+                                          (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                            (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+                                          (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1))
+                                        TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP2).card =
+                                    1 ∧
+                                  TuzaBound.nu TuzaBound.Gadget.gadgetGraph = 14 ∧
+                                    TuzaBound.tau TuzaBound.Gadget.gadgetGraph = 14
+TuzaBound.Gadget.gadgetGraph_cover_formulas : 3 * ↑TuzaBound.Gadget.gadgetP0.card -
+          2 * ↑TuzaBound.Gadget.gadgetP1.card +
+        ↑(TuzaBound.privateRedPages
+              (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+              TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1).card -
+      ↑(TuzaBound.privateRedPages (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph) TuzaBound.Gadget.gadgetRed
+            TuzaBound.Gadget.gadgetP0).card =
+    36 ∧
+  2 * ↑TuzaBound.Gadget.gadgetP0.card + 3 * ↑TuzaBound.Gadget.gadgetP1.card - 2 * ↑TuzaBound.Gadget.gadgetP2.card +
+          ↑(TuzaBound.privateRedPages
+                (TuzaBound.residual
+                  (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                    (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+                  (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1))
+                TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP2).card -
+        ↑(TuzaBound.privateRedPages
+              (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+              TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1).card =
+      36 ∧
+    2 * ↑TuzaBound.Gadget.gadgetP0.card + 2 * ↑TuzaBound.Gadget.gadgetP1.card + 3 * ↑TuzaBound.Gadget.gadgetP2.card -
+        ↑(TuzaBound.privateRedPages
+              (TuzaBound.residual
+                (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                  (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP0))
+                (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP1))
+              TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetP2).card =
+      36
+TuzaBound.LPCertificates.ray_sevenRow : ∀ (db : Bool),
+  TuzaBound.LPCertificates.SevenRowLP db (6 / 29) (23 / 29) (18 / 29) (6 / 29) 0 (6 / 29) 0 0 (81 / 29)
+TuzaBound.LPCertificates.wang_point_rows : (∀ (db : Bool),
+    TuzaBound.LPCertificates.FiniteLPBase db (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 (141 / 59)) ∧
+  (∀ (t : ℝ), TuzaBound.LPCertificates.Row3 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    ∀ (t : ℝ), TuzaBound.LPCertificates.Row5 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 141 / 59
+TuzaBound.LPCertificates.lp_max_seven_unique : TuzaBound.LPCertificates.IsLPMax
+    (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows) (81 / 29) ∧
+  ∀ (a m b c d hh h0 h1 : ℝ),
+    TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+      a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧ d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0
+@TuzaBound.LPCertificates.Certifies.bound : ∀ {Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
+  {v w3 w4 w5 w5dd w6a w6b w6c : ℝ},
+  TuzaBound.LPCertificates.Certifies Z v w3 w4 w5 w5dd w6a w6b w6c →
+    ∀ {a m b c d hh h0 h1 t : ℝ}, TuzaBound.LPCertificates.SevenOn Z a m b c d hh h0 h1 t → t ≤ v
+TuzaBound.LPCertificates.prop11_ii : (TuzaBound.LPCertificates.IsLPMax
+      (TuzaBound.LPCertificates.Feasible true
+        [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+          TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+      (699 / 250) ∧
+    TuzaBound.LPCertificates.IsLPMax
+        (TuzaBound.LPCertificates.Feasible true
+          [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+            TuzaBound.LPCertificates.Row3h, TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+        (3687 / 1319) ∧
+      TuzaBound.LPCertificates.IsLPMax
+          (TuzaBound.LPCertificates.Feasible true
+            [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+              TuzaBound.LPCertificates.Row2h, TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+          (109 / 39) ∧
+        TuzaBound.LPCertificates.IsLPMax
+            (TuzaBound.LPCertificates.Feasible true
+              [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4wang, TuzaBound.LPCertificates.Row4depth,
+                TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6a,
+                TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+            (4071 / 1457) ∧
+          TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sixRows)
+            (81 / 29)) ∧
+  (TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows)
+        (81 / 29) ∧
+      ∀ (a m b c d hh h0 h1 : ℝ),
+        TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+          a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧ d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0) ∧
+    (TuzaBound.LPCertificates.IsLPMax
+          (TuzaBound.LPCertificates.Feasible false
+            [TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+              TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+          3 ∧
+        TuzaBound.LPCertificates.IsLPMax
+            (TuzaBound.LPCertificates.Feasible false
+              [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+                TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+            3 ∧
+          TuzaBound.LPCertificates.IsLPMax
+              (TuzaBound.LPCertificates.Feasible false
+                [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5dd,
+                  TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+              (37 / 13) ∧
+            TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.Feasible false
+                  [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                    TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                (699 / 250) ∧
+              TuzaBound.LPCertificates.IsLPMax
+                  (TuzaBound.LPCertificates.Feasible false
+                    [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                      TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                  (45 / 16) ∧
+                TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.Feasible false
+                      [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                        TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6a,
+                        TuzaBound.LPCertificates.Row6c])
+                    (81 / 29) ∧
+                  TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.Feasible false TuzaBound.LPCertificates.sixRows) (81 / 29)) ∧
+      ((TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d hh _h0 _h1 => hh = 0)
+              (282 / 101) ∧
+            TuzaBound.LPCertificates.Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0
+              15) ∧
+          (TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) ∧
+              TuzaBound.LPCertificates.Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0 0 3
+                0) ∧
+            (TuzaBound.LPCertificates.IsLPMax
+                  (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) ∧
+                TuzaBound.LPCertificates.Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2 1
+                  0) ∧
+              (TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) ∧
+                  TuzaBound.LPCertificates.Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5 2 0
+                    2 0 3 0) ∧
+                (TuzaBound.LPCertificates.IsLPMax
+                      (TuzaBound.LPCertificates.SevenOn fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) ∧
+                    TuzaBound.LPCertificates.Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3 0
+                      0) ∧
+                  (TuzaBound.LPCertificates.IsLPMax
+                        (TuzaBound.LPCertificates.SevenOn fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) ∧
+                      TuzaBound.LPCertificates.Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1 2 4
+                        0) ∧
+                    (TuzaBound.LPCertificates.IsLPMax
+                          (TuzaBound.LPCertificates.SevenOn fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)
+                          (21 / 8) ∧
+                        TuzaBound.LPCertificates.Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0) (21 / 8)
+                          0 2 0 3 2 1 0) ∧
+                      TuzaBound.LPCertificates.IsLPMax
+                          (TuzaBound.LPCertificates.SevenOn fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) ∧
+                        TuzaBound.LPCertificates.Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0 0 0
+                          0) ∧
+        (TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d _hh _h0 _h1 => d = 0)
+              (81 / 29) ∧
+            TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)
+                (81 / 29) ∧
+              TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d _hh _h0 h1 => h1 = 0) (81 / 29)) ∧
+          (∀ (t : ℝ), TuzaBound.LPCertificates.Row3 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+            ∀ (t : ℝ), TuzaBound.LPCertificates.Row5 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 141 / 59
+TuzaBound.TwoBookPartitions.rgsEquivSetoid : (n : ℕ) → { f // TuzaBound.TwoBookPartitions.IsRGS f } ≃ Setoid (Fin n)
+TuzaBound.TwoBookPartitions.card_setPartitions_ten : Nat.card (Setoid (Fin 10)) = 115975 ∧
+  Nat.card { C // Setoid.IsPartition C } = 115975
+TuzaBound.TwoBookPartitions.card_setPartitions_nine : Nat.card (Setoid (Fin 9)) = 21147 ∧
+  Nat.card { C // Setoid.IsPartition C } = 21147
+TuzaBound.TwoBookPartitions.card_nonPrivate_admissible : Nat.card
+    { r // TuzaBound.TwoBookPartitions.PartitionNonPrivateConfig r } =
+  28
+TuzaBound.TwoBookPartitions.card_root_admissible : Nat.card { r // TuzaBound.TwoBookPartitions.PartitionRootConfig r } =
+  12
+@TuzaBound.TwoBookPartitions.nonPrivate_exchange : ∀ {V : Type u_1} [inst : DecidableEq V] (g : Fin 10 → V),
+  TuzaBound.TwoBookPartitions.NonPrivateConfig g → TuzaBound.TwoBookPartitions.NonPrivateExchange g
+@TuzaBound.TwoBookPartitions.root_exchange : ∀ {V : Type u_1} [inst : DecidableEq V] (g : Fin 9 → V),
+  TuzaBound.TwoBookPartitions.RootConfig g → TuzaBound.TwoBookPartitions.RootExchange g
+TuzaBound.TwoBookPartitions.prop11_iii : (Nat.card (Setoid (Fin 10)) = 115975 ∧
+    Nat.card { C // Setoid.IsPartition C } = 115975 ∧
+      Nat.card { r // TuzaBound.TwoBookPartitions.PartitionNonPrivateConfig r } = 28 ∧
+        ∀ (r : Setoid (Fin 10)),
+          TuzaBound.TwoBookPartitions.PartitionNonPrivateConfig r →
+            TuzaBound.TwoBookPartitions.PartitionNonPrivateExchange r) ∧
+  Nat.card (Setoid (Fin 9)) = 21147 ∧
+    Nat.card { C // Setoid.IsPartition C } = 21147 ∧
+      Nat.card { r // TuzaBound.TwoBookPartitions.PartitionRootConfig r } = 12 ∧
+        ∀ (r : Setoid (Fin 9)),
+          TuzaBound.TwoBookPartitions.PartitionRootConfig r → TuzaBound.TwoBookPartitions.PartitionRootExchange r
+TuzaBound.prop_gadget : (Disjoint TuzaBound.Gadget.gadgetRed TuzaBound.Gadget.gadgetBlue ∧
+    TuzaBound.graphEdges TuzaBound.Gadget.gadgetGraph = TuzaBound.Gadget.gadgetRed ∪ TuzaBound.Gadget.gadgetBlue ∧
+      (∀ (v : Fin 32), ∃ w, TuzaBound.Gadget.gadgetGraph.Adj v w) ∧
+        TuzaBound.Gadget.gadgetRed.card = 14 ∧
+          TuzaBound.Gadget.gadgetBlue.card = 48 ∧
+            (TuzaBound.graphEdges TuzaBound.Gadget.gadgetGraph).card = 62 ∧
+              (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph).card = 32 ∧
+                (∀ T ∈ TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph,
+                    (T ∩ TuzaBound.Gadget.gadgetRed).card = 1) ∧
+                  (∃ P₀ P₁ P₂,
+                      TuzaBound.IsMaximumPacking (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph) P₀ ∧
+                        TuzaBound.IsMaximumPacking
+                            (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                              (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                            P₁ ∧
+                          TuzaBound.IsMaximumPacking
+                              (TuzaBound.residual
+                                (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                  (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₁))
+                              P₂ ∧
+                            P₀.card = 14 ∧
+                              P₁.card = 3 ∧
+                                P₂.card = 1 ∧
+                                  (TuzaBound.privateRedPages (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                          TuzaBound.Gadget.gadgetRed P₀).card =
+                                      0 ∧
+                                    (TuzaBound.privateRedPages
+                                            (TuzaBound.residual (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                              (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                            TuzaBound.Gadget.gadgetRed P₁).card =
+                                        0 ∧
+                                      (TuzaBound.privateRedPages
+                                              (TuzaBound.residual
+                                                (TuzaBound.residual
+                                                  (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                                  (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                                (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₁))
+                                              TuzaBound.Gadget.gadgetRed P₂).card =
+                                          1 ∧
+                                        3 * ↑P₀.card - 2 * ↑P₁.card +
+                                                ↑(TuzaBound.privateRedPages
+                                                      (TuzaBound.residual
+                                                        (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                                        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                                      TuzaBound.Gadget.gadgetRed P₁).card -
+                                              ↑(TuzaBound.privateRedPages
+                                                    (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                                    TuzaBound.Gadget.gadgetRed P₀).card =
+                                            36 ∧
+                                          2 * ↑P₀.card + 3 * ↑P₁.card - 2 * ↑P₂.card +
+                                                  ↑(TuzaBound.privateRedPages
+                                                        (TuzaBound.residual
+                                                          (TuzaBound.residual
+                                                            (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                                            (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                                          (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₁))
+                                                        TuzaBound.Gadget.gadgetRed P₂).card -
+                                                ↑(TuzaBound.privateRedPages
+                                                      (TuzaBound.residual
+                                                        (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                                        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                                      TuzaBound.Gadget.gadgetRed P₁).card =
+                                              36 ∧
+                                            2 * ↑P₀.card + 2 * ↑P₁.card + 3 * ↑P₂.card -
+                                                ↑(TuzaBound.privateRedPages
+                                                      (TuzaBound.residual
+                                                        (TuzaBound.residual
+                                                          (TuzaBound.graphTriangles TuzaBound.Gadget.gadgetGraph)
+                                                          (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₀))
+                                                        (TuzaBound.blueEdges TuzaBound.Gadget.gadgetRed P₁))
+                                                      TuzaBound.Gadget.gadgetRed P₂).card =
+                                              36) ∧
+                    TuzaBound.nu TuzaBound.Gadget.gadgetGraph = 14 ∧ TuzaBound.tau TuzaBound.Gadget.gadgetGraph = 14) ∧
+  ((TuzaBound.LPCertificates.IsLPMax
+          (TuzaBound.LPCertificates.Feasible true
+            [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+              TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+          (699 / 250) ∧
+        TuzaBound.LPCertificates.IsLPMax
+            (TuzaBound.LPCertificates.Feasible true
+              [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+                TuzaBound.LPCertificates.Row3h, TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+            (3687 / 1319) ∧
+          TuzaBound.LPCertificates.IsLPMax
+              (TuzaBound.LPCertificates.Feasible true
+                [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+                  TuzaBound.LPCertificates.Row2h, TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+              (109 / 39) ∧
+            TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.Feasible true
+                  [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4wang, TuzaBound.LPCertificates.Row4depth,
+                    TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6a,
+                    TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                (4071 / 1457) ∧
+              TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sixRows)
+                (81 / 29)) ∧
+      (TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows)
+            (81 / 29) ∧
+          ∀ (a m b c d hh h0 h1 : ℝ),
+            TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+              a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧ d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0) ∧
+        (TuzaBound.LPCertificates.IsLPMax
+              (TuzaBound.LPCertificates.Feasible false
+                [TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+                  TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+              3 ∧
+            TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.Feasible false
+                  [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+                    TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                3 ∧
+              TuzaBound.LPCertificates.IsLPMax
+                  (TuzaBound.LPCertificates.Feasible false
+                    [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5dd,
+                      TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                  (37 / 13) ∧
+                TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.Feasible false
+                      [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                        TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                    (699 / 250) ∧
+                  TuzaBound.LPCertificates.IsLPMax
+                      (TuzaBound.LPCertificates.Feasible false
+                        [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                          TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6b,
+                          TuzaBound.LPCertificates.Row6c])
+                      (45 / 16) ∧
+                    TuzaBound.LPCertificates.IsLPMax
+                        (TuzaBound.LPCertificates.Feasible false
+                          [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd,
+                            TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+                            TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+                        (81 / 29) ∧
+                      TuzaBound.LPCertificates.IsLPMax
+                        (TuzaBound.LPCertificates.Feasible false TuzaBound.LPCertificates.sixRows) (81 / 29)) ∧
+          ((TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d hh _h0 _h1 => hh = 0)
+                  (282 / 101) ∧
+                TuzaBound.LPCertificates.Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0
+                  15) ∧
+              (TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) ∧
+                  TuzaBound.LPCertificates.Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0
+                    0 3 0) ∧
+                (TuzaBound.LPCertificates.IsLPMax
+                      (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) ∧
+                    TuzaBound.LPCertificates.Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2
+                      1 0) ∧
+                  (TuzaBound.LPCertificates.IsLPMax
+                        (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) ∧
+                      TuzaBound.LPCertificates.Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5
+                        2 0 2 0 3 0) ∧
+                    (TuzaBound.LPCertificates.IsLPMax
+                          (TuzaBound.LPCertificates.SevenOn fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) ∧
+                        TuzaBound.LPCertificates.Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3
+                          0 0) ∧
+                      (TuzaBound.LPCertificates.IsLPMax
+                            (TuzaBound.LPCertificates.SevenOn fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) ∧
+                          TuzaBound.LPCertificates.Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1
+                            2 4 0) ∧
+                        (TuzaBound.LPCertificates.IsLPMax
+                              (TuzaBound.LPCertificates.SevenOn fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)
+                              (21 / 8) ∧
+                            TuzaBound.LPCertificates.Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)
+                              (21 / 8) 0 2 0 3 2 1 0) ∧
+                          TuzaBound.LPCertificates.IsLPMax
+                              (TuzaBound.LPCertificates.SevenOn fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) ∧
+                            TuzaBound.LPCertificates.Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0
+                              0 0 0) ∧
+            (TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d _hh _h0 _h1 => d = 0)
+                  (81 / 29) ∧
+                TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d _hh h0 _h1 => h0 = 0) (81 / 29) ∧
+                  TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d _hh _h0 h1 => h1 = 0) (81 / 29)) ∧
+              (∀ (t : ℝ),
+                  TuzaBound.LPCertificates.Row3 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+                ∀ (t : ℝ),
+                  TuzaBound.LPCertificates.Row5 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 141 / 59) ∧
+    (Nat.card (Setoid (Fin 10)) = 115975 ∧
+        Nat.card { C // Setoid.IsPartition C } = 115975 ∧
+          Nat.card { r // TuzaBound.TwoBookPartitions.PartitionNonPrivateConfig r } = 28 ∧
+            ∀ (r : Setoid (Fin 10)),
+              TuzaBound.TwoBookPartitions.PartitionNonPrivateConfig r →
+                TuzaBound.TwoBookPartitions.PartitionNonPrivateExchange r) ∧
+      Nat.card (Setoid (Fin 9)) = 21147 ∧
+        Nat.card { C // Setoid.IsPartition C } = 21147 ∧
+          Nat.card { r // TuzaBound.TwoBookPartitions.PartitionRootConfig r } = 12 ∧
+            ∀ (r : Setoid (Fin 9)),
+              TuzaBound.TwoBookPartitions.PartitionRootConfig r → TuzaBound.TwoBookPartitions.PartitionRootExchange r
+TuzaBound.prop_gadget_part_ii : (TuzaBound.LPCertificates.IsLPMax
+      (TuzaBound.LPCertificates.Feasible true
+        [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+          TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+      (699 / 250) ∧
+    TuzaBound.LPCertificates.IsLPMax
+        (TuzaBound.LPCertificates.Feasible true
+          [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+            TuzaBound.LPCertificates.Row3h, TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+        (3687 / 1319) ∧
+      TuzaBound.LPCertificates.IsLPMax
+          (TuzaBound.LPCertificates.Feasible true
+            [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4p, TuzaBound.LPCertificates.Row5,
+              TuzaBound.LPCertificates.Row2h, TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6c])
+          (109 / 39) ∧
+        TuzaBound.LPCertificates.IsLPMax
+            (TuzaBound.LPCertificates.Feasible true
+              [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4wang, TuzaBound.LPCertificates.Row4depth,
+                TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6a,
+                TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+            (4071 / 1457) ∧
+          TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sixRows)
+            (81 / 29)) ∧
+  (TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows)
+        (81 / 29) ∧
+      ∀ (a m b c d hh h0 h1 : ℝ),
+        TuzaBound.LPCertificates.Feasible true TuzaBound.LPCertificates.sevenRows a m b c d hh h0 h1 (81 / 29) ↔
+          a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧ d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0) ∧
+    (TuzaBound.LPCertificates.IsLPMax
+          (TuzaBound.LPCertificates.Feasible false
+            [TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+              TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+          3 ∧
+        TuzaBound.LPCertificates.IsLPMax
+            (TuzaBound.LPCertificates.Feasible false
+              [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row5, TuzaBound.LPCertificates.Row5dd,
+                TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+            3 ∧
+          TuzaBound.LPCertificates.IsLPMax
+              (TuzaBound.LPCertificates.Feasible false
+                [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5dd,
+                  TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+              (37 / 13) ∧
+            TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.Feasible false
+                  [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                    TuzaBound.LPCertificates.Row6a, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                (699 / 250) ∧
+              TuzaBound.LPCertificates.IsLPMax
+                  (TuzaBound.LPCertificates.Feasible false
+                    [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                      TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6b, TuzaBound.LPCertificates.Row6c])
+                  (45 / 16) ∧
+                TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.Feasible false
+                      [TuzaBound.LPCertificates.Row3, TuzaBound.LPCertificates.Row4dd, TuzaBound.LPCertificates.Row5,
+                        TuzaBound.LPCertificates.Row5dd, TuzaBound.LPCertificates.Row6a,
+                        TuzaBound.LPCertificates.Row6c])
+                    (81 / 29) ∧
+                  TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.Feasible false TuzaBound.LPCertificates.sixRows) (81 / 29)) ∧
+      ((TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d hh _h0 _h1 => hh = 0)
+              (282 / 101) ∧
+            TuzaBound.LPCertificates.Certifies (fun _a _m _b _c _d hh _h0 _h1 => hh = 0) (282 / 101) 35 14 28 3 6 0
+              15) ∧
+          (TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) ∧
+              TuzaBound.LPCertificates.Certifies (fun _a _m _b _c d hh _h0 _h1 => d = 0 ∧ hh = 0) (39 / 14) 5 2 4 0 0 3
+                0) ∧
+            (TuzaBound.LPCertificates.IsLPMax
+                  (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) ∧
+                TuzaBound.LPCertificates.Certifies (fun _a _m _b _c _d hh h0 _h1 => hh + h0 = 0) (36 / 13) 5 2 0 3 2 1
+                  0) ∧
+              (TuzaBound.LPCertificates.IsLPMax
+                    (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) ∧
+                  TuzaBound.LPCertificates.Certifies (fun _a _m _b _c d hh h0 _h1 => d = 0 ∧ hh + h0 = 0) (11 / 4) 5 2 0
+                    2 0 3 0) ∧
+                (TuzaBound.LPCertificates.IsLPMax
+                      (TuzaBound.LPCertificates.SevenOn fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) ∧
+                    TuzaBound.LPCertificates.Certifies (fun _a _m _b c _d _hh _h0 _h1 => c = 0) (27 / 10) 5 2 0 0 3 0
+                      0) ∧
+                  (TuzaBound.LPCertificates.IsLPMax
+                        (TuzaBound.LPCertificates.SevenOn fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) ∧
+                      TuzaBound.LPCertificates.Certifies (fun a _m _b _c _d _hh _h0 _h1 => a = 0) (51 / 19) 0 4 8 1 2 4
+                        0) ∧
+                    (TuzaBound.LPCertificates.IsLPMax
+                          (TuzaBound.LPCertificates.SevenOn fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0)
+                          (21 / 8) ∧
+                        TuzaBound.LPCertificates.Certifies (fun a _m _b _c _d hh h0 _h1 => a = 0 ∧ hh + h0 = 0) (21 / 8)
+                          0 2 0 3 2 1 0) ∧
+                      TuzaBound.LPCertificates.IsLPMax
+                          (TuzaBound.LPCertificates.SevenOn fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) ∧
+                        TuzaBound.LPCertificates.Certifies (fun _a _m b _c _d _hh _h0 _h1 => b = 0) (18 / 7) 5 2 0 0 0 0
+                          0) ∧
+        (TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c d _hh _h0 _h1 => d = 0)
+              (81 / 29) ∧
+            TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)
+                (81 / 29) ∧
+              TuzaBound.LPCertificates.IsLPMax
+                (TuzaBound.LPCertificates.SevenOn fun _a _m _b _c _d _hh _h0 h1 => h1 = 0) (81 / 29)) ∧
+          (∀ (t : ℝ), TuzaBound.LPCertificates.Row3 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+            ∀ (t : ℝ), TuzaBound.LPCertificates.Row5 (12 / 59) (39 / 59) (39 / 59) (12 / 59) 0 0 0 0 t ↔ t ≤ 141 / 59
+'TuzaBound.Gadget.gadgetGraph_no_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetGraph_prop11i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.Gadget.gadgetGraph_cover_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.ray_sevenRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.wang_point_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.lp_max_seven_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.Certifies.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.LPCertificates.prop11_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.rgsEquivSetoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.card_setPartitions_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.card_setPartitions_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.card_nonPrivate_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.card_root_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.nonPrivate_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.root_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.TwoBookPartitions.prop11_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.prop_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TuzaBound.prop_gadget_part_ii' depends on axioms: [propext, Classical.choice, Quot.sound]

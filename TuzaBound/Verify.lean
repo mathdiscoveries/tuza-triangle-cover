@@ -537,6 +537,7 @@ on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) 
 #check @TuzaBound.TwoBookPartitions.root_exchange
 #check @TuzaBound.TwoBookPartitions.prop11_iii
 #check @TuzaBound.prop_gadget
+#check @TuzaBound.prop_gadget_part_ii
 
 #print axioms TuzaBound.Gadget.gadgetGraph_no_isolated
 #print axioms TuzaBound.Gadget.gadgetGraph_prop11i
@@ -555,3 +556,4 @@ on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) 
 #print axioms TuzaBound.TwoBookPartitions.root_exchange
 #print axioms TuzaBound.TwoBookPartitions.prop11_iii
 #print axioms TuzaBound.prop_gadget
+#print axioms TuzaBound.prop_gadget_part_ii

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.Data.Real.Basic
 public import TuzaBound.ExtremalAndDuality
 
 /-!
@@ -11,6 +12,9 @@ public import TuzaBound.ExtremalAndDuality
 
 Pure-kernel Lean 4 formalization of every exact rational LP certificate checked in
 `recompute.py` (zero `sorry`, zero `native_decide`, standard axioms only):
+
+The coordinates `(a, m, b, c, d, hh, h0, h1)`, the value `t` and the multipliers of a certificate are
+real numbers. The data (row coefficients, optima, attaining points, multipliers) are rational.
 
 1. **Five-Step Ablation Ladder**:
    - Stage-1 `(3, 4', 5, 6a, 6c)` -> exact optimum `699 / 250`
@@ -40,9 +44,9 @@ namespace TuzaBound
 namespace LPCertificates
 
 /-- Base normalized (`n = 1`) linear-programming domain from `recompute.py`:
-nonnegative variables `(a, m, b, c, d, hh, h0, h1, t)` obeying packing, disjointness,
+nonnegative real variables `(a, m, b, c, d, hh, h0, h1, t)` obeying packing, disjointness,
 and blue-edge budget constraints (with optional `+ 2*d` deeper budget). -/
-structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop where
+structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop where
   nonneg_a : 0 ≤ a
   nonneg_m : 0 ≤ m
   nonneg_b : 0 ≤ b
@@ -60,34 +64,34 @@ structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop
   blue_budget : a + 3 * m - b + 2 * c + (if deeperBudget then 2 * d else 0) ≤ 3
 
 /-- Normalized (`n = 1`) cover inequalities matching `COVERS` in `recompute.py`. -/
-def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℚ) : Prop :=
+def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 - a
-def Row4dd (a _m b c _d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (1 / 4 : ℚ) * hh
-def Row5 (a m _b c d _hh _h0 _h1 t : ℚ) : Prop :=
+def Row4dd (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh
+def Row5 (a m _b c d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - c - d
-def Row5dd (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row5dd (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + hh + 2 * h0
-def Row6a (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def Row6a (a m b c d hh h0 h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - b + 3 * c - 2 * d - hh - h0 + h1
-def Row6b (a m b c d _hh _h0 h1 t : ℚ) : Prop :=
+def Row6b (a m b c d _hh _h0 h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - b + 2 * c + 3 * d - h1
-def Row6c (a m b c d _hh _h0 h1 t : ℚ) : Prop :=
-  t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℚ) * d - (2 / 3 : ℚ) * h1
-def Row4p (a _m b c _d hh h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (1 / 4 : ℚ) * hh + (1 / 4 : ℚ) * h0
-def Row3h (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row6c (a m b c d _hh _h0 h1 t : ℝ) : Prop :=
+  t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℝ) * d - (2 / 3 : ℝ) * h1
+def Row4p (a _m b c _d hh h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh + (1 / 4 : ℝ) * h0
+def Row3h (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + 3 * hh + 3 * h0
-def Row2h (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row2h (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + 2 * hh + 2 * h0
-def Row4wang (a _m b c _d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (3 / 8 : ℚ) * hh
-def Row4depth (a _m b c d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - (7 / 8 : ℚ) * c -
-    (1 / 8 : ℚ) * d + (1 / 8 : ℚ) * hh
+def Row4wang (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (3 / 8 : ℝ) * hh
+def Row4depth (a _m b c d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - (7 / 8 : ℝ) * c -
+    (1 / 8 : ℝ) * d + (1 / 8 : ℝ) * hh
 
 /-- Full seven-row finite LP `(3, 4'', 5, 5'', 6a, 6b, 6c)`. -/
-def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase deeperBudget a m b c d hh h0 h1 t ∧
   Row3 a m b c d hh h0 h1 t ∧
   Row4dd a m b c d hh h0 h1 t ∧
@@ -98,7 +102,7 @@ def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
   Row6c a m b c d hh h0 h1 t
 
 /-- Full six-row finite LP `(3, 4'', 5, 5'', 6a, 6b)`. -/
-def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase deeperBudget a m b c d hh h0 h1 t ∧
   Row3 a m b c d hh h0 h1 t ∧
   Row4dd a m b c d hh h0 h1 t ∧
@@ -516,7 +520,7 @@ theorem neutral_slices_81_29 :
 /-- Exact face-width uniqueness on the finite 7-row LP: any feasible point with `t ≥ 81/29`
 is forced to the unique optimal vertex `(6, 23, 18, 6, 0, 6, 0, 0, 81) / 29` (every coordinate
 has width `0` on the optimal face) and satisfies the hit-degree inequality `1 - a ≤ 3m - b - 2*hh`. -/
-theorem finite_primal_face_unique {a m b c d hh h0 h1 t : ℚ}
+theorem finite_primal_face_unique {a m b c d hh h0 h1 t : ℝ}
     (h : SevenRowLP true a m b c d hh h0 h1 t) (ht : 81 / 29 ≤ t) :
     a = 6 / 29 ∧ m = 23 / 29 ∧ b = 18 / 29 ∧ c = 6 / 29 ∧
     d = 0 ∧ hh = 6 / 29 ∧ h0 = 0 ∧ h1 = 0 ∧ t = 81 / 29 ∧
@@ -567,8 +571,8 @@ theorem wang_point_and_gaps :
 `165/59` and the right side of row (5) is `141/59`. -/
 theorem wang_point_rows :
     (∀ db, FiniteLPBase db (12/59) (39/59) (39/59) (12/59) 0 0 0 0 (141/59)) ∧
-    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) := by
+    (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) := by
   refine ⟨fun db => ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by cases db <;> norm_num⟩, fun t => ?_, fun t => ?_⟩
@@ -579,8 +583,8 @@ theorem wang_point_rows :
 
 /-- At the scale `n = 59` the two row bounds of `wang_point_rows` are `165` and `141`. -/
 theorem wang_point_rows_scaled :
-    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ 59 * t ≤ 165) ∧
-    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ 59 * t ≤ 141) := by
+    (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ 59 * t ≤ 165) ∧
+    (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ 59 * t ≤ 141) := by
   refine ⟨fun t => ?_, fun t => ?_⟩
   · rw [wang_point_rows.2.1 t]
     constructor <;> intro h <;> linarith
@@ -590,15 +594,15 @@ theorem wang_point_rows_scaled :
 /-! ### 6. Proposition 11(ii), assembled -/
 
 /-- A row, as a condition on a point `(a, m, b, c, d, hh, h0, h1)` and a value `t`. -/
-abbrev LPRow := ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop
+abbrev LPRow := ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
 
 /-- The point with value `t` lies in the domain (`P` for `db = false`, its part with the deeper
 blue budget for `db = true`) and satisfies every listed row. -/
-def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase db a m b c d hh h0 h1 t ∧ ∀ R ∈ rows, R a m b c d hh h0 h1 t
 
 /-- The largest value of `t` on the set `S` is `v`, and it is attained. -/
-def IsLPMax (S : LPRow) (v : ℚ) : Prop :=
+def IsLPMax (S : LPRow) (v : ℝ) : Prop :=
   (∀ a m b c d hh h0 h1 t, S a m b c d hh h0 h1 t → t ≤ v) ∧
   ∃ a m b c d hh h0 h1, S a m b c d hh h0 h1 v
 
@@ -609,7 +613,7 @@ def sixRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b]
 def sevenRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]
 
 /-- `Feasible` for the six rows is `SixRowLP`. -/
-theorem feasible_sixRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℚ} :
+theorem feasible_sixRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℝ} :
     Feasible db sixRows a m b c d hh h0 h1 t ↔ SixRowLP db a m b c d hh h0 h1 t := by
   constructor
   · rintro ⟨hB, hR⟩
@@ -629,7 +633,7 @@ theorem feasible_sixRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℚ} :
       ⟨r5, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩
 
 /-- `Feasible` for the seven rows is `SevenRowLP`. -/
-theorem feasible_sevenRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℚ} :
+theorem feasible_sevenRows_iff {db : Bool} {a m b c d hh h0 h1 t : ℝ} :
     Feasible db sevenRows a m b c d hh h0 h1 t ↔ SevenRowLP db a m b c d hh h0 h1 t := by
   constructor
   · rintro ⟨hB, hR⟩
@@ -897,7 +901,7 @@ theorem lp_max_drop_row6c : IsLPMax (Feasible false sixRows) (81 / 29) :=
       exact ⟨hB, r3, r4, r5, r5dd, r6a, r6b⟩)⟩
 
 /-- The points of `P` that satisfy the seven rows and the condition `Z`. -/
-def SevenOn (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) : LPRow :=
+def SevenOn (Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) : LPRow :=
   fun a m b c d hh h0 h1 t => Feasible false sevenRows a m b c d hh h0 h1 t ∧ Z a m b c d hh h0 h1
 
 /-- The maximum on `P` under the seven rows with `hh = 0` is `282 / 101`. -/
@@ -1030,8 +1034,8 @@ theorem lp_max_neutral_h1 :
 not all zero, and the combination of the right sides of the seven rows with these multipliers is
 at most `v` times their sum. Each `t`-variable is any value allowed by its row, so it may be the
 right side itself. -/
-def Certifies (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) (v : ℚ)
-    (w3 w4 w5 w5dd w6a w6b w6c : ℚ) : Prop :=
+def Certifies (Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (v : ℝ)
+    (w3 w4 w5 w5dd w6a w6b w6c : ℝ) : Prop :=
   (0 ≤ w3 ∧ 0 ≤ w4 ∧ 0 ≤ w5 ∧ 0 ≤ w5dd ∧ 0 ≤ w6a ∧ 0 ≤ w6b ∧ 0 ≤ w6c) ∧
   0 < w3 + w4 + w5 + w5dd + w6a + w6b + w6c ∧
   ∀ a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c,
@@ -1044,9 +1048,9 @@ def Certifies (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ �
 
 /-- A certificate gives the bound: every point of `P` with `Z` that satisfies the seven rows has
 `t ≤ v`. -/
-theorem Certifies.bound {Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop}
-    {v w3 w4 w5 w5dd w6a w6b w6c : ℚ} (hC : Certifies Z v w3 w4 w5 w5dd w6a w6b w6c)
-    {a m b c d hh h0 h1 t : ℚ} (h : SevenOn Z a m b c d hh h0 h1 t) : t ≤ v := by
+theorem Certifies.bound {Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
+    {v w3 w4 w5 w5dd w6a w6b w6c : ℝ} (hC : Certifies Z v w3 w4 w5 w5dd w6a w6b w6c)
+    {a m b c d hh h0 h1 t : ℝ} (h : SevenOn Z a m b c d hh h0 h1 t) : t ≤ v := by
   obtain ⟨_, hpos, hcomb⟩ := hC
   obtain ⟨hF, hZ⟩ := h
   obtain ⟨hB, r3, r4, r5, r5dd, r6a, r6b, r6c⟩ := feasible_sevenRows_iff.1 hF
@@ -1224,8 +1228,8 @@ theorem prop11_ii :
     (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
       IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
       IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
-    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) :=
+    (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) :=
   ⟨⟨lp_max_ladder_one, lp_max_ladder_two, lp_max_ladder_three, lp_max_ladder_four,
       lp_max_ladder_five⟩,
     lp_max_seven_unique,

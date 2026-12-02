@@ -10,6 +10,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Order.Setoid.Partition
 public import Mathlib.SetTheory.Cardinal.Finite
@@ -19,9 +20,8 @@ public import TuzaBound
 # Palomar Solution: Universal `81 / 29` Bound and Complete Companion Results for Tuza's Conjecture
 
 Bridges every pure-Mathlib definition and theorem in `TuzaChallenge` to the full
-`TuzaBound` proof library (the 10 main results + `K_4` non-vacuity checks,
-zero `sorry`, zero `native_decide`, standard axioms only). Proposition 11 is proved here with its
-linear programs over the rationals, so the paper counts 9 of the 10 main results as proved in Lean.
+`TuzaBound` proof library (all 10 of 10 main results + `K_4` non-vacuity checks,
+zero `sorry`, zero `native_decide`, standard axioms only).
 -/
 
 @[expose] public section
@@ -169,8 +169,8 @@ def disjointK4 (k : ℕ) : SimpleGraph (Fin k × Fin 4) :=
 def disjointK5 (k : ℕ) : SimpleGraph (Fin k × Fin 5) :=
   disjointCopy k (⊤ : SimpleGraph (Fin 5))
 
-/-- Base normalized (`n = 1`) finite LP domain for ablation, deletion, and slice checks. -/
-structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop where
+/-- Base normalized (`n = 1`) real finite LP domain for ablation, deletion, and slice checks. -/
+structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop where
   nonneg_a : 0 ≤ a
   nonneg_m : 0 ≤ m
   nonneg_b : 0 ≤ b
@@ -187,33 +187,33 @@ structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop
   pack_h1d : h1 ≤ d
   blue_budget : a + 3 * m - b + 2 * c + (if deeperBudget then 2 * d else 0) ≤ 3
 
-def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℚ) : Prop :=
+def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 - a
-def Row4dd (a _m b c _d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (1 / 4 : ℚ) * hh
-def Row5 (a m _b c d _hh _h0 _h1 t : ℚ) : Prop :=
+def Row4dd (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh
+def Row5 (a m _b c d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - c - d
-def Row5dd (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row5dd (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + hh + 2 * h0
-def Row6a (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def Row6a (a m b c d hh h0 h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - b + 3 * c - 2 * d - hh - h0 + h1
-def Row6b (a m b c d _hh _h0 h1 t : ℚ) : Prop :=
+def Row6b (a m b c d _hh _h0 h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - b + 2 * c + 3 * d - h1
-def Row6c (a m b c d _hh _h0 h1 t : ℚ) : Prop :=
-  t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℚ) * d - (2 / 3 : ℚ) * h1
-def Row4p (a _m b c _d hh h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (1 / 4 : ℚ) * hh + (1 / 4 : ℚ) * h0
-def Row3h (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row6c (a m b c d _hh _h0 h1 t : ℝ) : Prop :=
+  t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℝ) * d - (2 / 3 : ℝ) * h1
+def Row4p (a _m b c _d hh h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh + (1 / 4 : ℝ) * h0
+def Row3h (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + 3 * hh + 3 * h0
-def Row2h (a m _b c _d hh h0 _h1 t : ℚ) : Prop :=
+def Row2h (a m _b c _d hh h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 * a + 3 * m - 2 * c + 2 * hh + 2 * h0
-def Row4wang (a _m b c _d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - c + (3 / 8 : ℚ) * hh
-def Row4depth (a _m b c d hh _h0 _h1 t : ℚ) : Prop :=
-  t ≤ (3 / 2 : ℚ) + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - (7 / 8 : ℚ) * c -
-    (1 / 8 : ℚ) * d + (1 / 8 : ℚ) * hh
+def Row4wang (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (3 / 8 : ℝ) * hh
+def Row4depth (a _m b c d hh _h0 _h1 t : ℝ) : Prop :=
+  t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - (7 / 8 : ℝ) * c -
+    (1 / 8 : ℝ) * d + (1 / 8 : ℝ) * hh
 
-def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase deeperBudget a m b c d hh h0 h1 t ∧
   Row3 a m b c d hh h0 h1 t ∧
   Row4dd a m b c d hh h0 h1 t ∧
@@ -223,7 +223,7 @@ def SevenRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
   Row6b a m b c d hh h0 h1 t ∧
   Row6c a m b c d hh h0 h1 t
 
-def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def SixRowLP (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase deeperBudget a m b c d hh h0 h1 t ∧
   Row3 a m b c d hh h0 h1 t ∧
   Row4dd a m b c d hh h0 h1 t ∧
@@ -273,15 +273,15 @@ def gadgetGraph : SimpleGraph (Fin 32) :=
   SimpleGraph.fromEdgeSet ((gadgetRed ∪ gadgetBlue : Finset (Sym2 (Fin 32))) : Set (Sym2 (Fin 32)))
 
 /-- A row, as a condition on a point `(a, m, b, c, d, hh, h0, h1)` and a value `t`. -/
-abbrev LPRow := ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop
+abbrev LPRow := ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
 
 /-- The point with value `t` lies in the domain (`P` for `db = false`, its part with the deeper
 blue budget for `db = true`) and satisfies every listed row. -/
-def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℚ) : Prop :=
+def Feasible (db : Bool) (rows : List LPRow) (a m b c d hh h0 h1 t : ℝ) : Prop :=
   FiniteLPBase db a m b c d hh h0 h1 t ∧ ∀ R ∈ rows, R a m b c d hh h0 h1 t
 
 /-- The largest value of `t` on the set `S` is `v`, and it is attained. -/
-def IsLPMax (S : LPRow) (v : ℚ) : Prop :=
+def IsLPMax (S : LPRow) (v : ℝ) : Prop :=
   (∀ a m b c d hh h0 h1 t, S a m b c d hh h0 h1 t → t ≤ v) ∧
   ∃ a m b c d hh h0 h1, S a m b c d hh h0 h1 v
 
@@ -292,15 +292,15 @@ def sixRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b]
 def sevenRows : List LPRow := [Row3, Row4dd, Row5, Row5dd, Row6a, Row6b, Row6c]
 
 /-- The points of `P` that satisfy the seven rows and the condition `Z`. -/
-def SevenOn (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) : LPRow :=
+def SevenOn (Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) : LPRow :=
   fun a m b c d hh h0 h1 t => Feasible false sevenRows a m b c d hh h0 h1 t ∧ Z a m b c d hh h0 h1
 
 /-- The multipliers certify the bound `v` on the points of `P` with `Z`: they are nonnegative and
 not all zero, and the combination of the right sides of the seven rows with these multipliers is
 at most `v` times their sum. Each `t`-variable is any value allowed by its row, so it may be the
 right side itself. -/
-def Certifies (Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop) (v : ℚ)
-    (w3 w4 w5 w5dd w6a w6b w6c : ℚ) : Prop :=
+def Certifies (Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (v : ℝ)
+    (w3 w4 w5 w5dd w6a w6b w6c : ℝ) : Prop :=
   (0 ≤ w3 ∧ 0 ≤ w4 ∧ 0 ≤ w5 ∧ 0 ≤ w5dd ∧ 0 ≤ w6a ∧ 0 ≤ w6b ∧ 0 ≤ w6c) ∧
   0 < w3 + w4 + w5 + w5dd + w6a + w6b + w6c ∧
   ∀ a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c,
@@ -467,36 +467,36 @@ private theorem hier699_of_tuzaBound {n t a m b : ℚ} {p u : ℕ → ℚ}
    h.nonneg_p, h.nonneg_u, h.pack_am, h.pack_bm, h.pack_p0, h.disj_pu,
    h.bound_3, h.bound_4', h.bound_5, h.triv_r, h.col_r, h.book2_r, h.book3_r⟩
 
-private theorem lpBase_to_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℚ}
+private theorem lpBase_to_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℝ}
     (h : FiniteLPBase db a m b c d hh h0 h1 t) :
     TuzaBound.LPCertificates.FiniteLPBase db a m b c d hh h0 h1 t :=
   ⟨h.nonneg_a, h.nonneg_m, h.nonneg_b, h.nonneg_c, h.nonneg_d, h.nonneg_hh, h.nonneg_h0,
    h.nonneg_h1, h.nonneg_t, h.pack_am, h.pack_bm, h.pack_cb, h.pack_dhh, h.pack_h1d,
    h.blue_budget⟩
 
-private theorem lpBase_of_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℚ}
+private theorem lpBase_of_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℝ}
     (h : TuzaBound.LPCertificates.FiniteLPBase db a m b c d hh h0 h1 t) :
     FiniteLPBase db a m b c d hh h0 h1 t :=
   ⟨h.nonneg_a, h.nonneg_m, h.nonneg_b, h.nonneg_c, h.nonneg_d, h.nonneg_hh, h.nonneg_h0,
    h.nonneg_h1, h.nonneg_t, h.pack_am, h.pack_bm, h.pack_cb, h.pack_dhh, h.pack_h1d,
    h.blue_budget⟩
 
-private theorem sevenRow_to_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℚ}
+private theorem sevenRow_to_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℝ}
     (h : SevenRowLP db a m b c d hh h0 h1 t) :
     TuzaBound.LPCertificates.SevenRowLP db a m b c d hh h0 h1 t :=
   ⟨lpBase_to_tuzaBound h.1, h.2⟩
 
-private theorem sevenRow_of_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℚ}
+private theorem sevenRow_of_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℝ}
     (h : TuzaBound.LPCertificates.SevenRowLP db a m b c d hh h0 h1 t) :
     SevenRowLP db a m b c d hh h0 h1 t :=
   ⟨lpBase_of_tuzaBound h.1, h.2⟩
 
-private theorem sixRow_to_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℚ}
+private theorem sixRow_to_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℝ}
     (h : SixRowLP db a m b c d hh h0 h1 t) :
     TuzaBound.LPCertificates.SixRowLP db a m b c d hh h0 h1 t :=
   ⟨lpBase_to_tuzaBound h.1, h.2⟩
 
-private theorem sixRow_of_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℚ}
+private theorem sixRow_of_tuzaBound {db : Bool} {a m b c d hh h0 h1 t : ℝ}
     (h : TuzaBound.LPCertificates.SixRowLP db a m b c d hh h0 h1 t) :
     SixRowLP db a m b c d hh h0 h1 t :=
   ⟨lpBase_of_tuzaBound h.1, h.2⟩
@@ -511,19 +511,19 @@ private theorem gadgetGraph_eq : gadgetGraph = TuzaBound.Gadget.gadgetGraph := b
   rw [SimpleGraph.fromEdgeSet_adj, hmem]
   exact ⟨fun h => h.1, fun h => ⟨h, h.ne⟩⟩
 
-private theorem feasible_iff {db : Bool} {rows : List LPRow} {a m b c d hh h0 h1 t : ℚ} :
+private theorem feasible_iff {db : Bool} {rows : List LPRow} {a m b c d hh h0 h1 t : ℝ} :
     Feasible db rows a m b c d hh h0 h1 t ↔
       TuzaBound.LPCertificates.Feasible db rows a m b c d hh h0 h1 t :=
   ⟨fun h => ⟨lpBase_to_tuzaBound h.1, h.2⟩, fun h => ⟨lpBase_of_tuzaBound h.1, h.2⟩⟩
 
-private theorem isLPMax_feasible {db : Bool} {rows : List LPRow} {v : ℚ}
+private theorem isLPMax_feasible {db : Bool} {rows : List LPRow} {v : ℝ}
     (h : TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.Feasible db rows) v) :
     IsLPMax (Feasible db rows) v := by
   refine ⟨fun a m b c d hh h0 h1 t ht => h.1 a m b c d hh h0 h1 t (feasible_iff.1 ht), ?_⟩
   obtain ⟨a, m, b, c, d, hh, h0, h1, hv⟩ := h.2
   exact ⟨a, m, b, c, d, hh, h0, h1, feasible_iff.2 hv⟩
 
-private theorem isLPMax_sevenOn {Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop} {v : ℚ}
+private theorem isLPMax_sevenOn {Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop} {v : ℝ}
     (h : TuzaBound.LPCertificates.IsLPMax (TuzaBound.LPCertificates.SevenOn Z) v) :
     IsLPMax (SevenOn Z) v := by
   refine ⟨fun a m b c d hh h0 h1 t ht =>
@@ -531,8 +531,8 @@ private theorem isLPMax_sevenOn {Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
   obtain ⟨a, m, b, c, d, hh, h0, h1, hv⟩ := h.2
   exact ⟨a, m, b, c, d, hh, h0, h1, feasible_iff.2 hv.1, hv.2⟩
 
-private theorem certifies_of {Z : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Prop}
-    {v w3 w4 w5 w5dd w6a w6b w6c : ℚ}
+private theorem certifies_of {Z : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
+    {v w3 w4 w5 w5dd w6a w6b w6c : ℝ}
     (h : TuzaBound.LPCertificates.Certifies Z v w3 w4 w5 w5dd w6a w6b w6c) :
     Certifies Z v w3 w4 w5 w5dd w6a w6b w6c :=
   ⟨h.1, h.2.1, fun a m b c d hh h0 h1 t t3 t4 t5 t5dd t6a t6b t6c hB =>
@@ -755,8 +755,8 @@ theorem prop_gadget_part_ii :
     (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
       IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
       IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
-    (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-    (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) :=
+    (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+    (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59) :=
   ⟨⟨isLPMax_feasible TuzaBound.LPCertificates.lp_max_ladder_one,
       isLPMax_feasible TuzaBound.LPCertificates.lp_max_ladder_two,
       isLPMax_feasible TuzaBound.LPCertificates.lp_max_ladder_three,
@@ -865,8 +865,8 @@ theorem prop_gadget :
       (IsLPMax (SevenOn (fun _a _m _b _c d _hh _h0 _h1 => d = 0)) (81 / 29) ∧
         IsLPMax (SevenOn (fun _a _m _b _c _d _hh h0 _h1 => h0 = 0)) (81 / 29) ∧
         IsLPMax (SevenOn (fun _a _m _b _c _d _hh _h0 h1 => h1 = 0)) (81 / 29)) ∧
-      (∀ t : ℚ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
-      (∀ t : ℚ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
+      (∀ t : ℝ, Row3 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 165 / 59) ∧
+      (∀ t : ℝ, Row5 (12/59) (39/59) (39/59) (12/59) 0 0 0 0 t ↔ t ≤ 141 / 59)) ∧
     ((Nat.card (Setoid (Fin 10)) = 115975 ∧
         Nat.card {C : Set (Set (Fin 10)) // Setoid.IsPartition C} = 115975 ∧
         Nat.card {r : Setoid (Fin 10) // PartitionNonPrivateConfig r} = 28 ∧

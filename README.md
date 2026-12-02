@@ -14,21 +14,21 @@ pairwise edge-disjoint triangles in $G$ and $\tau(G)$ is the minimum number of
 edges meeting every triangle in $G$, together with strict finite-graph slack
 $29\,\tau(G) + q \le 81\,\nu(G)$ across $q$ triangle-bearing connected
 components, the companion infinite-depth LP and sharpness-family results of
-the manuscript, and its Proposition 11 with the linear programs over the rationals.
+the manuscript, and Proposition 11 (including its real-variable finite linear programs).
 
 The Lean code extends Sichen Wang's MIT-licensed
 [`sichen-wang/tuza-lean`](https://github.com/sichen-wang/tuza-lean)
 ($\frac{165}{59}\nu(G)$, `arXiv:2609.13831`) and formalizes the
 helper-arborescence coupling, unmerged colored-family covers, opposite-edge
 elimination, constant-coloring strictness, infinite-depth LP duality,
-disjoint-copy tightness families and, with the linear programs over the rationals, the $32$-vertex gadget,
-rational LP certificates and two-book partition checks (Proposition 11) of the
+disjoint-copy tightness families, and the $32$-vertex gadget,
+real-variable LP certificates, and two-book partition checks (Proposition 11) of the
 companion paper,
 [An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination](https://mathdiscoveries.org/results/tuza-triangle-cover).
 
 ## Coverage
 
-**9 of 10 main results in pure-kernel Lean 4; Proposition 11 certified in exact arithmetic.** The 25 theorems of `comparator.json` compare the 9 in full and Proposition 11 in part: its Lean statements take the linear programs over the rationals, while the paper's polytopes are not restricted to rational points, so it is counted by its exact-arithmetic certificate (`recompute.py` in the verification archive). Conjecture 1 (Tuza's conjecture) is open and not counted. Abstract claims: **8 of 9 in pure-kernel Lean 4 (89%)**. The $K_4$ values are non-vacuity checks, not main results. The library has 35 Lean files, and `TuzaBound/Verify.lean` prints the axioms of 240 declarations.
+**10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4.** The 25 theorems of `comparator.json` compare all 10 main results of the manuscript (Theorem 2, Corollary 3, Theorems 4–7, Propositions 8–11, including Proposition 11(ii)'s finite linear programs over $\mathbb{R}$) together with the $K_4$ non-vacuity checks. Conjecture 1 (Tuza's conjecture) is open and not counted. The $K_4$ values are non-vacuity checks, not main results. The library has 38 Lean files (36 under `TuzaBound/` plus `Challenge.lean` and `Solution.lean`), and `TuzaBound/Verify.lean` prints the axioms of 241 declarations.
 
 All proofs use only Lean's three standard axioms (`propext`, `Quot.sound`,
 `Classical.choice`), with zero `sorry` and zero `native_decide`.
@@ -59,9 +59,9 @@ All proofs use only Lean's three standard axioms (`propext`, `Quot.sound`,
   - `TuzaChallenge.nu_disjointK4`, `TuzaChallenge.tau_disjointK4`, `TuzaChallenge.tuza_tight_disjointK4`
 - **Proposition 10 (Infinite `k · K_5` sharpness family):**
   - `TuzaChallenge.nu_disjointK5`, `TuzaChallenge.tau_disjointK5`, `TuzaChallenge.tuza_tight_disjointK5`
-- **Proposition 11, with its linear programs over the rationals (companion `32`-vertex gadget, rational LP certificates, and two-book partition checks):**
+- **Proposition 11 (companion `32`-vertex gadget, real-variable LP certificates, and two-book partition checks):**
   - `TuzaChallenge.prop_gadget_part_i`: the graph $H_{14,3,1}$, given by its edge lists, has `32` vertices, none isolated, `62` edges (`14` red, `48` blue) and `32` triangles, each with one red edge, with 3-layer maximum packings `(14, 3, 1)`, private counts `(0, 0, 1)`, cover formulas `(36, 36, 36)`, and `ν = τ = 14`
-  - `TuzaChallenge.prop_gadget_part_ii`: 5-step ablation ladder (`699/250`, `3687/1319`, `109/39`, `4071/1457`, `81/29`), all 7 one-row deletions, all 8 conditional slices with the multipliers of Table 1 certifying them, 3 neutral coordinates, uniqueness of the seven-row maximizer, and the right sides `165/59` and `141/59` of rows (3) and (5) at Wang's point
+  - `TuzaChallenge.prop_gadget_part_ii`: over $\mathbb{R}$, the 5-step ablation ladder (`699/250`, `3687/1319`, `109/39`, `4071/1457`, `81/29`), all 7 one-row deletions, all 8 conditional slices with the multipliers of Table 1 certifying them, 3 neutral coordinates, uniqueness of the seven-row maximizer, and the right sides `165/59` and `141/59` of rows (3) and (5) at Wang's point
   - `TuzaChallenge.prop_gadget_part_iii`: the `115,975` set partitions of ten names (`28` admissible, each with the exchange) and the `21,147` of nine names (`12` admissible, each with the exchange)
   - `TuzaChallenge.prop_gadget`: combined statement of the parts above
 - **Non-vacuity checks (`K_4`):**

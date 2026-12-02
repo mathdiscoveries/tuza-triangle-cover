@@ -15,3 +15,4 @@ public import TuzaBound.LPCertificates
 public import TuzaBound.TwoBookPartitions
 public import TuzaBound.TwoBookModel
 public import TuzaBound.PropGadget
+public import TuzaBound.PropGadgetPartII
