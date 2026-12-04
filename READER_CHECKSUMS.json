@@ -1,0 +1,22 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "c847e2219953b3550776c29c6d511da01cbbb57e074833a4e59c9afc5873a5e5",
+      "source_lines": 92,
+      "reader_sha256": "2cdd7f3950a8af58526d1863aca1f4cf4d3a215b7add1aea0dcd7595db6ded88",
+      "reader_lines": 94,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "TuzaBound/receipt.json",
+      "source_sha256": "4446e898a5a2fe76ae031ddd5ee0952e446ad2ae7ca47a8300b1f602efea8277",
+      "source_lines": 4185,
+      "reader_sha256": "065efabf59fb07f29f130838aace4123b82708cd59c7c146e496939f73358612",
+      "reader_lines": 4175,
+      "summary": "10 internal workflow fields removed"
+    }
+  ]
+}

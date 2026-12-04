@@ -33,12 +33,12 @@ for **every finite simple graph `G : SimpleGraph V`** (Erdős Problem `#167` / T
 4. **Elementary & Unmerged Colored Covers (`(6a)`, `(6b)`, `(6c)`) (`Colored/Covers.lean`, `Construction/ColoredCover.lean`)**:
    - Exposes both elementary non-recursive Lemma 2.3 transversals `(6a)` (`unmerged_cover_6a`: $\tau + b + 2d + h \le 3n + 3c + h_1$) and `(6b)` (`unmerged_cover_6b`: $\tau + b + h_1 \le 3n + 2c + 3d$, `elementary_colored_covers`), alongside the recursive bound `(6c)` (`unmerged_cover_6c`, `unmerged_colored_covers`).
 
-5. **Theorem 2 (`29 τ(G) ≤ 81 ν(G)`), Stage-1 Theorem 4 (`250 τ(G) ≤ 699 ν(G)`), & Corollaries (`Basic/Arithmetic.lean`, `Main.lean`, `StrictBound.lean`)**:
+5. **Theorem 2 (`29 τ(G) ≤ 81 ν(G)`), Stage-1 Theorem 4 (`250 τ(G) ≤ 699 ν(G)`), & Corollaries (`Basic/Arithmetic.lean`, `Main.lean`, `Strictness.lean`)**:
    - Combines `(3), (4''), (5), (5''), (6a), (6b)` (`Construction.six_covers_81_29`) with weights `(10, 4, 8, 1, 2, 4)` (`six_bounds_arithmetic_29_81`), retaining residual slack `29 * τ(G) + 2 * h_1 ≤ 81 * ν(G)` (`Construction.bound_81_29_with_slack`) and proving:
      - `tuza_bound_81_29_nat (G : SimpleGraph V) : 29 * tau G ≤ 81 * nu G`
      - `tuza_bound_81_29 (G : SimpleGraph V) : (tau G : ℚ) ≤ (81 / 29 : ℚ) * nu G`
      - `exists_small_triangle_transversal_81_29 (G : SimpleGraph V)`
-     - `pod7_bound_from_81_29 (G : SimpleGraph V) : 250 * tau G ≤ 699 * nu G` (plus the direct 5-cover proof `tuza_bound_nat`, `tuza_bound`, `exists_small_triangle_transversal`, and `wang_bound_from_699_250 : 59 * tau G ≤ 165 * nu G`).
+     - `bound_699_250_from_81_29 (G : SimpleGraph V) : 250 * tau G ≤ 699 * nu G` (plus the direct 5-cover proof `tuza_bound_nat`, `tuza_bound`, `exists_small_triangle_transversal`, and `wang_bound_from_699_250 : 59 * tau G ≤ 165 * nu G`).
 
 6. **Theorem 2(a) — `(8/3, 2/3)` Fixed-Point Recurrence & Infinite-Depth LP Invariance (`FixedPoint.lean`)**:
    - Proves 2-page dominance over 3-page books (`book2_le_book3`), the exact `(8/3, 2/3)` fixed-point recurrence at $\lambda = 1/3$ (`fixed_point_recurrence`), and exact LP attainment on the `(3)+(4')+(5)+Lemma 2.3` infinite-depth hierarchy (`infinite_depth_lp_exact_699_250`).
@@ -69,8 +69,8 @@ for **every finite simple graph `G : SimpleGraph V`** (Erdős Problem `#167` / T
 | **Opposite-Edge Elimination (`(5'')`)**: $\tau(G) + 2c \le 3n + \hat{h} + 2h_0$ ($\hat{h} + h_0 = h$) | `Construction.opposite_elimination_cover`, `Construction.exists_opposite_elimination_cover` | `Construction/OppositeElimination.lean` |
 | Elementary `(6a)` & `(6b)` and recursive `(6c)` | `Construction.unmerged_cover_6a`, `unmerged_cover_6b`, `unmerged_cover_6c`, `elementary_colored_covers` | `Construction/ColoredCover.lean` |
 | **Theorem 2** ($29\,\tau(G) \le 81\,\nu(G)$, $\tau(G) \le \frac{81}{29}\nu(G)$) | `tuza_bound_81_29_nat`, `tuza_bound_81_29`, `exists_small_triangle_transversal_81_29` | `Main.lean` |
-| **Corollary 3** (strict finite-graph slack & component strengthening) | `tuza_bound_81_29_strict`, `tuza_bound_81_29_components`, `cor_strict` | `StrictBound.lean` |
-| **Theorem 4** ($250\,\tau(G) \le 699\,\nu(G)$) & Wang ($59\,\tau \le 165\,\nu$) | `tuza_bound_nat`, `tuza_bound`, `pod7_bound_from_81_29`, `wang_bound_from_699_250` | `Main.lean` |
+| **Corollary 3** (strict finite-graph slack & component strengthening) | `tuza_bound_81_29_strict`, `tuza_bound_81_29_components`, `cor_strict` | `Strictness.lean` |
+| **Theorem 4** ($250\,\tau(G) \le 699\,\nu(G)$) & Wang ($59\,\tau \le 165\,\nu$) | `tuza_bound_nat`, `tuza_bound`, `bound_699_250_from_81_29`, `wang_bound_from_699_250` | `Main.lean` |
 | **Proposition 8** (`(8/3, 2/3)` LP fixed point & Stage-1 infinite-depth LP barrier) | `book2_le_book3`, `fixed_point_recurrence`, `infinite_depth_lp_exact_699_250` | `FixedPoint.lean` |
 | **Theorems 5–7** (exact `81/29` infinite-depth LP barrier, primal & six-row dual uniqueness) | `infinite_depth_lp_81_29_exact`, `infinite_depth_lp_81_29_primal_unique`, `dual_certificate_81_29_unique`, `primal8129_satisfies_tuza_S` | `ExtremalAndDuality.lean` |
 | **Unrelaxed Full-Slack `81/29` Graph Bounds** (`45(n-a-m) + 2h_1`, `4d + 2h_1`) | `Construction.bound_81_29_full_slack`, `Construction.bound_81_29_with_d_slack` | `ExtremalAndDuality.lean` |

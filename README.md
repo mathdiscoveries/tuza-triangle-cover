@@ -90,3 +90,5 @@ lake build Challenge Solution TuzaBound TuzaBound.Verify
 lake env lean TuzaBound/Verify.lean
 lake comparator --paranoid --inadvisably-no-sandbox
 ```
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

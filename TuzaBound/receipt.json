@@ -1,7 +1,5 @@
 {
   "status": "PASS",
-  "mode": "full_kernel_build",
-  "pure_init_fast_path": false,
   "verify_file": "TuzaBound/Verify.lean",
   "declarations_verified": 241,
   "axioms_stdout_sha256": "1a0353ee7217059d92db9d840eee4753d6413eb003b1ab3f85fcd29746050f7f",
@@ -388,7 +386,6 @@
     }
   ],
   "fidelity": null,
-  "fidelity_evidence_sha256": "c0644ee8d2144552a0d2521201ad26a232c4b9b88a3ba839d20b23a401421fb4",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -825,8 +822,7 @@
     ],
     "custom_definition_count": 187,
     "spec_comparator_checked": 95,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
@@ -1232,13 +1228,10 @@
       }
     ],
     "orphan_instances": [],
-    "sanity_theorems": [],
-    "bridges": [],
-    "packet_sha256": "0316051c2d04fbcc436b0b32b40f659d7487dc2df382db462a07a718cd7e8442"
+    "sanity_theorems": []
   },
   "target": "TuzaBound",
   "spec_file": "Challenge.lean",
-  "blind_spec_file": null,
   "sanity_file": null,
   "source_doc": null,
   "source_files": 36,
@@ -4177,9 +4170,6 @@
     "lakefile.toml": "cf2eb6b9e43552153c166ba9075ac79ee0d02e95748a66eb4aee2d30cfd9a596"
   },
   "allow_native_decide": false,
-  "fidelity_mode": false,
-  "fidelity_graded": false,
   "audit": null,
-  "sanity": null,
-  "blind_spec": null
+  "sanity": null
 }
