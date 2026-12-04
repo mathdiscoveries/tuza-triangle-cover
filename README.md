@@ -70,6 +70,13 @@ All proofs use only Lean's three standard axioms (`propext`, `Quot.sound`,
 
 AI systems generated and checked this work. No human mathematician has yet refereed the proof.
 
+## Prior Work and Antecedents
+
+- **Sichen Wang**, *"A bound below 2.8 for Tuza's conjecture"* (`https://arxiv.org/abs/2609.13831`) — Read (per the companion paper). Proves tau(G) <= (165 / 59) * nu(G) and releases the MIT-licensed Lean 4 formalization sichen-wang/tuza-lean. The bound formalized here changes and extends this result: the companion paper keeps Wang's four-cover...
+- **L. Yi**, *"An improved upper bound for Tuza's conjecture via 2-colorable triangle families"* (`https://arxiv.org/abs/2608.23010`) — Read (per the companion paper). Proves tau(G) <= (63 / 22) * nu(G) and notes that improving its bound for 2-colorable triangle families, whose constant cannot be below 2, can lower the general constant in its argument to 54/19 at best.
+- **Penny E. Haxell**, *"Packing and covering triangles in graphs"* (`https://doi.org/10.1016/S0012-365X(98)00183-6`) — Read in full (published Discrete Mathematics 195 (1999), pp. 251-254, cached as UP-0002, 2026-11-29). Section 1 introduces the old-edge packing construction (maximum independent family B of size nu(G), maximum independent family B_1 of type-(B, 1)...
+- **Zsolt Tuza**, *"A conjecture on triangles of graphs"* (Graphs and Combinatorics 6 (1990), 373-380) — Poses Tuza's conjecture tau(G) <= 2 * nu(G).
+
 ## License
 
 Apache 2.0 (see `LICENSE`). The files whose header names Sichen Wang are
