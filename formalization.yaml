@@ -14,11 +14,11 @@ project:
     Proposition 8), infinite K_4 and K_5 sharpness families (Propositions
     9-10), and the 32-vertex gadget, real-variable finite LP certificates,
     and two-book partition checks (Proposition 11). Coverage: 10 of 10 main
-    results and 9 of 9 abstract claims in pure-kernel Lean 4 (zero sorry,
-    zero native_decide, standard axioms only). Conjecture 1 (Tuza's
-    conjecture) is open and not counted. AI systems generated and checked
-    this work. No human mathematician has yet refereed the proof. Companion
-    paper and verification archive:
+    results and 9 of 9 abstract claims in pure-kernel Lean 4 (zero sorry in
+    the proved theorems, zero native_decide, standard axioms only). Conjecture
+    1 (Tuza's conjecture) is open and not counted. AI systems generated and
+    checked this work. No human mathematician has yet refereed the proof.
+    Companion paper and verification archive:
     https://mathdiscoveries.org/results/tuza-triangle-cover
   authors:
     - "Tyler B. Hughes"
@@ -44,15 +44,18 @@ sources:
       Theorems 4-7, Propositions 8-11, including Proposition 11(ii)'s finite
       linear programs over the reals) and all 9 of its 9 abstract claims, together
       with the Section 1 non-vacuity checks nu(K_4) = 1 and tau(K_4) = 2, are
-      formalized in pure-kernel Lean 4 and compared in Challenge.lean /
-      Solution.lean / comparator.json (zero sorry, zero native_decide, standard
-      axioms only). Conjecture 1 (Tuza's conjecture) remains open and is not
-      counted. The proof extends Sichen Wang's 165/59 argument with
-      helper-arborescence coupling, unmerged colored-family covers,
-      opposite-edge elimination, and constant-coloring strictness, and the Lean
-      code extends Wang's MIT-licensed sichen-wang/tuza-lean. AI systems
-      generated and checked this work. No human mathematician has yet refereed the proof.
-      Companion page: https://mathdiscoveries.org/results/tuza-triangle-cover.
+      formalized in pure-kernel Lean 4 and specified in Challenge.lean /
+      proved in Solution.lean / listed in comparator.json (zero sorry in
+      Solution.lean and library proofs; Challenge.lean intentionally holds 25
+      specification sorry placeholders per Palomar convention; zero
+      native_decide; standard axioms only). Conjecture 1 (Tuza's conjecture)
+      remains open and is not counted. The proof extends Sichen Wang's 165/59
+      argument with helper-arborescence coupling, unmerged colored-family
+      covers, opposite-edge elimination, and constant-coloring strictness, and
+      the Lean code extends Wang's MIT-licensed sichen-wang/tuza-lean. AI
+      systems generated and checked this work. No human mathematician has yet
+      refereed the proof. Companion page:
+      https://mathdiscoveries.org/results/tuza-triangle-cover.
   - title: "A bound below 2.8 for Tuza's conjecture"
     authors:
       - "Sichen Wang"
@@ -88,8 +91,8 @@ sources:
     location: "Discrete Mathematics 195 (1999), 251-254"
     relationship: adapts
     note: >-
-      Read in full (published Discrete Mathematics 195 (1999), pp. 251-254,
-      cached as UP-0002, 2026-11-29). Section 1 introduces the old-edge packing
+      Read in full (published Discrete Mathematics 195 (1999), pp. 251-254).
+      Section 1 introduces the old-edge packing
       construction (maximum independent family B of size nu(G), maximum
       independent family B_1 of type-(B, 1) triangles with |B_1| = gamma * nu,
       deleted graph G' with all triangles of type (B, 2) or (B, 3), and
@@ -115,10 +118,12 @@ related_formalizations:
 
 status:
   scope: >-
-    All 10 of 10 main results of the companion paper (all 10 compared in full
-    in Challenge.lean / comparator.json) and all 9 of 9 abstract claims are
-    unconditionally proved in pure-kernel Lean 4 + Mathlib with standard
-    axioms only (zero sorry, zero native_decide): Theorem 2
+    All 10 of 10 main results of the companion paper (all 10 specified in
+    Challenge.lean and proved in Solution.lean / comparator.json) and all 9 of
+    9 abstract claims are unconditionally proved in pure-kernel Lean 4 +
+    Mathlib with standard axioms only (zero sorry in Solution.lean and
+    TuzaBound proofs — Challenge.lean intentionally holds 25 specification
+    sorry placeholders per Palomar convention — zero native_decide): Theorem 2
     (29 * tau(G) <= 81 * nu(G), rational form, and an edge transversal),
     Corollary 3 (29 * tau(G) + 1 <= 81 * nu(G) for nu(G) > 0 and -q over q
     triangle-bearing connected components), Theorem 4 (250 * tau(G) <= 699 * nu(G)),
@@ -142,11 +147,12 @@ automation:
       tool_setup: >-
         AI systems discovered the cover inequalities and formalized all 10 of 10
         main results in pure-kernel Lean 4 + Mathlib on top of Sichen Wang's
-        MIT-licensed tuza-lean library, mechanically checked with lake build,
-        the Lean 4.35 kernel, TuzaBound/Verify.lean axiom checks,
-        TuzaBound/Sanity.lean non-vacuity and definition checks, and Palomar
-        Comparator. Individual AI model identities and versions are unrecorded
-        in this archive (models: []).
+        MIT-licensed tuza-lean library, with local kernel checks via lake build,
+        the Lean 4.35 kernel, TuzaBound/Verify.lean (681 explicit #print axioms
+        queries and 261 #check type checks), and TuzaBound/Sanity.lean (133
+        public sanity theorems plus 9 private helper theorems), packaged for
+        Palomar Comparator verification. Individual AI model identities and
+        versions are unrecorded in this archive (models: []).
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -157,10 +163,12 @@ automation:
     The human author (Tyler B. Hughes) handled problem selection, workflow
     operation, and release curation; AI systems carried out mathematical
     discovery, Lean 4 formalization extending sichen-wang/tuza-lean, and
-    statement-fidelity checks; mechanical checking was performed by lake build,
-    the Lean 4.35 kernel, TuzaBound/Verify.lean, TuzaBound/Sanity.lean, and
-    Palomar Comparator. Specific AI model identities and versions are
-    unrecorded (models: []). No human mathematician has yet refereed the proof.
+    workflow-internal statement-fidelity mapping; local mechanical checking was
+    performed by lake build, the Lean 4.35 kernel, TuzaBound/Verify.lean, and
+    TuzaBound/Sanity.lean, while Palomar Comparator verification is performed
+    through the Palomar submission pipeline. Specific AI model identities and
+    versions are unrecorded (models: []). No human mathematician has yet
+    refereed the proof.
 
 fidelity:
   divergences: >-
@@ -178,20 +186,25 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Independent blind cross-family statement-fidelity auditor AI system"
+    - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    Independent automated statement-fidelity assessment pinned in
-    TuzaBound/fidelity.json: a separate locked blind back-translator rendered
-    all 25 compared theorem statements and 56 definitions directly from the
-    kernel fidelity packet, and an independent locked blind auditor examined
-    all 25 compared Challenge.lean theorem statements, their definitions,
-    the 17 non-vacuity witnesses and 55 definition tests in
-    TuzaBound/Sanity.lean, and all 27 arithmetic and domain footguns, mapping
-    and comparing every formal statement against the informal mathematical
-    statements of the companion manuscript (25 of 25 claims mapped exact, all
-    27 footgun signoffs recorded non-blocking), alongside mechanical checking by lake build, the Lean 4.35 kernel,
-    TuzaBound/Verify.lean (681 declarations, standard axioms only), and
-    Palomar Comparator. No human mathematician has yet refereed the proof.
+    Workflow-internal automated statement-fidelity assessment pinned in
+    TuzaBound/fidelity.json (25 of 25 compared Challenge.lean claims mapped
+    against the companion paper, with 27 non-blocking arithmetic and domain
+    footgun signoffs), paired with local Lean 4.35 kernel checks recorded in
+    TuzaBound/receipt.json, TuzaBound/Verify.lean (681 explicit #print axioms
+    queries and 261 #check type checks across TuzaBound, standard axioms
+    only), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
+    non-vacuity witnesses for binder-bearing compared theorems and 116
+    definition calibration tests covering 55 surface definitions plus
+    SevenRowLP and SixRowLP, alongside 9 private helper theorems). By Palomar
+    convention, Challenge.lean intentionally holds 25 specification sorry
+    placeholders, whereas Solution.lean and all TuzaBound library proofs are
+    sorry-free. No independent human review, external blind-audit transcript,
+    or completed Palomar Comparator execution report is pinned in this
+    repository; Palomar Comparator checking and automated editorial review are
+    performed through the Palomar submission pipeline. No human mathematician
+    has yet refereed the proof.
 
 alignment:
   namespace: "TuzaChallenge"

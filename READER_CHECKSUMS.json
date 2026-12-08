@@ -6,7 +6,7 @@
       "path": "README.md",
       "source_sha256": "9ada0902259c2b2fff835647683aaf265e0cee17324ce29bad338e0a434447ff",
       "source_lines": 92,
-      "reader_sha256": "c2b42c88e8fa7934441015cc62dbe994cf41cee62a68a893acb46c06c56bcbfe",
+      "reader_sha256": "0d8f09794bc2c7a0ba6231e8e9741c58c220cd8fa52d6700d648545f539cd305",
       "reader_lines": 94,
       "summary": "reader checksum note added"
     },
@@ -14,17 +14,17 @@
       "path": "TuzaBound/fidelity.json",
       "source_sha256": "c262184ab993f6114507ff28927be2165890502d88b98c3debd9c23139c8cba8",
       "source_lines": 472,
-      "reader_sha256": "abd86200d027932b3eb2138d039985fffd2bb6ab5a0a3d54ab1de2677ddf3f03",
+      "reader_sha256": "b1f2dfd637610c209b287187d684eebc5eed97490c622ec8bbdd488a84462527",
       "reader_lines": 424,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; shipped source digests updated"
     },
     {
       "path": "TuzaBound/receipt.json",
       "source_sha256": "21feaf7d8df3ddab6b0c18bcb736bcc9f7d9909336b5ea419bb0e96cf598cc1b",
       "source_lines": 7209,
-      "reader_sha256": "a4d37cec7bba57038698ab100b1fd8a0646bfa3d8be24e1f45d56200a016f965",
-      "reader_lines": 7191,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "0c4490e19ac3980a80773a2230e44094415465762e3a591ddd2508fd4e365948",
+      "reader_lines": 7189,
+      "summary": "standalone reader metadata export; shipped source and per-file digests updated"
     }
   ]
 }

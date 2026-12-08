@@ -28,10 +28,9 @@ companion paper,
 
 ## Coverage
 
-**10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4.** The 25 theorems of `comparator.json` compare all 10 main results of the manuscript (Theorem 2, Corollary 3, Theorems 4–7, Propositions 8–11, including Proposition 11(ii)'s finite linear programs over $\mathbb{R}$) together with the $K_4$ non-vacuity checks. Conjecture 1 (Tuza's conjecture) is open and not counted. The $K_4$ values are non-vacuity checks, not main results. The library has 39 Lean files (37 under `TuzaBound` — `TuzaBound.lean` plus 36 submodules including `Verify.lean` and `Sanity.lean` — plus `Challenge.lean` and `Solution.lean`), and `TuzaBound/Verify.lean` prints the axioms of all 681 public declarations in the `TuzaBound` closure.
+**10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4.** The 25 theorems of `comparator.json` specify all 10 main results of the manuscript (Theorem 2, Corollary 3, Theorems 4–7, Propositions 8–11, including Proposition 11(ii)'s finite linear programs over $\mathbb{R}$) together with the $K_4$ non-vacuity checks. Conjecture 1 (Tuza's conjecture) is open and not counted. The $K_4$ values are non-vacuity checks, not main results. The library has 39 Lean files (37 under `TuzaBound` — `TuzaBound.lean` plus 36 submodules including `Verify.lean` and `Sanity.lean` — plus `Challenge.lean` and `Solution.lean`), and `TuzaBound/Verify.lean` issues 681 explicit `#print axioms` queries (plus 261 `#check` type checks; 701 distinct declarations total) across `TuzaBound` (all main theorems, structural lemmas, and selected core definitions; some auxiliary public definitions such as `triangleEdges` and `support` are not individually queried).
 
-All proofs use only Lean's three standard axioms (`propext`, `Quot.sound`,
-`Classical.choice`), with zero `sorry` and zero `native_decide`.
+All proofs in `Solution.lean` and `TuzaBound` use only Lean's three standard axioms (`propext`, `Quot.sound`, `Classical.choice`), with zero `sorry` and zero `native_decide`. By Palomar Challenge/Solution convention, `Challenge.lean` intentionally holds 25 specification `sorry` placeholders for the compared theorem statements.
 
 ## Compared Theorems (`Challenge.lean` / `comparator.json`)
 
@@ -72,9 +71,9 @@ AI systems generated and checked this work. No human mathematician has yet refer
 
 ## Prior Work and Antecedents
 
-- **Sichen Wang**, *"A bound below 2.8 for Tuza's conjecture"* (`https://arxiv.org/abs/2609.13831`) — Read (per the companion paper). Proves tau(G) <= (165 / 59) * nu(G) and releases the MIT-licensed Lean 4 formalization sichen-wang/tuza-lean. The bound formalized here changes and extends this result: the companion paper keeps Wang's four-cover...
-- **L. Yi**, *"An improved upper bound for Tuza's conjecture via 2-colorable triangle families"* (`https://arxiv.org/abs/2608.23010`) — Read (per the companion paper). Proves tau(G) <= (63 / 22) * nu(G) and notes that improving its bound for 2-colorable triangle families, whose constant cannot be below 2, can lower the general constant in its argument to 54/19 at best.
-- **Penny E. Haxell**, *"Packing and covering triangles in graphs"* (`https://doi.org/10.1016/S0012-365X(98)00183-6`) — Read in full (published Discrete Mathematics 195 (1999), pp. 251-254, cached as UP-0002, 2026-11-29). Section 1 introduces the old-edge packing construction (maximum independent family B of size nu(G), maximum independent family B_1 of type-(B, 1)...
+- **Sichen Wang**, *"A bound below 2.8 for Tuza's conjecture"* (`https://arxiv.org/abs/2609.13831`) — Read (per the companion paper). Proves `tau(G) <= (165 / 59) * nu(G)` and releases the MIT-licensed Lean 4 formalization `sichen-wang/tuza-lean`. The bound formalized here extends this architecture by keeping Wang's four-cover setup, book lemma, and Lemma 2.3 covers while adding helper-arborescence coupling and opposite-edge elimination to reach `81/29`.
+- **L. Yi**, *"An improved upper bound for Tuza's conjecture via 2-colorable triangle families"* (`https://arxiv.org/abs/2608.23010`) — Read (per the companion paper). Proves `tau(G) <= (63 / 22) * nu(G)` and notes that improving its bound for 2-colorable triangle families, whose constant cannot be below 2, can lower the general constant in its argument to `54/19` at best.
+- **Penny E. Haxell**, *"Packing and covering triangles in graphs"* (`https://doi.org/10.1016/S0012-365X(98)00183-6`) — Read in full (Discrete Mathematics 195 (1999), pp. 251–254). Section 1 introduces the old-edge packing construction (maximum packing `B` of size `nu(G)`, maximum type-`(B, 1)` family `B_1`, deleted graph `G'`, and residual packings `B_2` and `B'`) and proves Lemma 1 (`tau(G) <= (3 - gamma) * nu(G)`) and Theorem 5 (`tau(G) <= (66 / 23) * nu(G)`), which the Haxell–Wang packing setup adapts.
 - **Zsolt Tuza**, *"A conjecture on triangles of graphs"* (Graphs and Combinatorics 6 (1990), 373-380) — Poses Tuza's conjecture tau(G) <= 2 * nu(G).
 
 ## License
@@ -88,7 +87,8 @@ reproduced in `LICENSE` and his copyright lines are kept in each file.
 ```bash
 lake build Challenge Solution TuzaBound TuzaBound.Verify
 lake env lean TuzaBound/Verify.lean
-lake comparator --paranoid --inadvisably-no-sandbox
 ```
+
+Palomar Comparator verification against `comparator.json` is run externally through the Palomar submission pipeline (or with an external Palomar Comparator installation; `lakefile.toml` does not bundle Comparator).
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.

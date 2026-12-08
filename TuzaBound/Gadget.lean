@@ -16,8 +16,10 @@ Constructs the 32-vertex, 62-edge (14 red, 48 blue), 32-triangle colored graph
 standard axioms only) and verifies every invariant of Proposition 11(i):
 
 - `32` vertices (`Fin 32`), `14` red edges, `48` blue edges, `62` total edges;
-- Both the red subgraph and the blue subgraph are bipartite, forcing every triangle
-  in `H_{14,3,1}` to have exactly one red edge and two blue edges (`32` triangles total);
+- Every red edge stays within a part of the blue bipartition (`blueSide_eq_of_red`) while every
+  blue edge crosses it (`blueSide_ne_of_blue`), ruling out all-blue and two-red-one-blue
+  triangles, and the red subgraph is bipartite, ruling out all-red triangles — forcing every
+  triangle in `H_{14,3,1}` to have exactly one red edge and two blue edges (`32` triangles total);
 - Three-layer maximum packing sequence `(P₀, P₁, P₂)` with sizes `(14, 3, 1)` and
   private red-page counts `(0, 0, 1)`;
 - All three local Lemma 2.3 cover formulas evaluate to `(36, 36, 36)`:

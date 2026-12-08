@@ -10,8 +10,9 @@ public import TuzaBound.ExtremalAndDuality
 /-!
 # Proposition 11(ii): Exact Rational LP Ablation Ladder, One-Row Deletions, Conditional Slices, Face-Width Uniqueness, and Wang's Point
 
-Pure-kernel Lean 4 formalization of every exact rational LP certificate checked in
-`recompute.py` (zero `sorry`, zero `native_decide`, standard axioms only):
+Pure-kernel Lean 4 formalization of the real-variable finite LP ablation, deletion, slice,
+uniqueness, and Wang-point certificates of Proposition 11(ii) (zero `sorry`, zero `native_decide`,
+standard axioms only):
 
 The coordinates `(a, m, b, c, d, hh, h0, h1)`, the value `t` and the multipliers of a certificate are
 real numbers. The data (row coefficients, optima, attaining points, multipliers) are rational.
@@ -43,7 +44,7 @@ namespace TuzaBound
 
 namespace LPCertificates
 
-/-- Base normalized (`n = 1`) linear-programming domain from `recompute.py`:
+/-- Base normalized (`n = 1`) real linear-programming domain for Proposition 11(ii):
 nonnegative real variables `(a, m, b, c, d, hh, h0, h1, t)` obeying packing, disjointness,
 and blue-edge budget constraints (with optional `+ 2*d` deeper budget). -/
 structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop where
@@ -63,7 +64,7 @@ structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop
   pack_h1d : h1 ≤ d
   blue_budget : a + 3 * m - b + 2 * c + (if deeperBudget then 2 * d else 0) ≤ 3
 
-/-- Normalized (`n = 1`) cover inequalities matching `COVERS` in `recompute.py`. -/
+/-- Normalized (`n = 1`) cover inequalities for the Proposition 11(ii) finite linear programs. -/
 def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 - a
 def Row4dd (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=

@@ -20,7 +20,7 @@ Improves Sichen Wang's random-bipartition cover bound from `+ (3/8) h` to `+ (1/
     (privateRedPages c.specialFamily c.newEdges Q).card
 ```
 
-## Proof Structure (`m1-report.md` §2.2)
+## Proof Structure
 
 1. **Helper functional digraph (`helperNext`)**: On `I := {T // T ∈ c.typeTwo}`, place a directed
    arc `j → i` (`helperNext c hQ j = some i`) iff `(book c hQ j).opposite = some (book c hQ i).spine`.

@@ -10,7 +10,7 @@ doi: "10.5281/zenodo.24490771"
 version: "v1.0.0"
 date-released: "2026-11-24"
 license: "Apache-2.0"
-abstract: "Lean 4 formalization of 29 * tau(G) <= 81 * nu(G) for every finite simple graph G. Coverage: 9 of 10 main results in pure-kernel Lean 4; Proposition 11 certified in exact arithmetic."
+abstract: "Lean 4 formalization of 29 * tau(G) <= 81 * nu(G) for every finite simple graph G. Coverage: 10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4 (including the 32-vertex gadget, real-variable finite linear programs, and exhaustive two-book partition checks of Proposition 11; Conjecture 1 remains open and is not counted)."
 repository-code: "https://github.com/mathdiscoveries/tuza-triangle-cover"
 url: "https://mathdiscoveries.org/results/tuza-triangle-cover"
 identifiers:

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "TuzaBound",
   "spec_module": "Challenge",
-  "sources_sha256": "0705d601890764a0a4efc0f6bcbf163e41d786ab0beda16363809ab2afb9cae8",
-  "scope": "The ten main and fifteen supporting compared theorems of the claims ledger, interpreted against draft 7 and the 56 packet definitions.",
+  "sources_sha256": "640c5a36bae0175a2e0a4dba85117ac9cc729e9fad70301e450ba660d983f686",
+  "scope": "The ten main and fifteen supporting compared theorems of the companion paper (25 Challenge.lean claims), mapped against the 56 core definitions.",
   "out_of_scope_note": "Conjecture 1 (conj_tuza), the universal bound τ(G) ≤ 2ν(G), is open and excluded from main-result denominators. The LP optima and the two sharpness families make no assertion of a universal factor of two.",
   "claims": [
     {

@@ -10,11 +10,14 @@ public import TuzaBound
 /-!
 # Kernel Type and Axiom Verification Audit for `TuzaBound`
 
-Verifies via `#check` and `#print axioms` that every public definition, structural lemma,
-intermediate cover bound, main theorem (`29 * tau G ≤ 81 * nu G`), non-vacuity witness
-on `K_4`, and Theorem 2(a) fixed-point recurrence in `TuzaBound` compiles cleanly and depends ONLY
-on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
-`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+Issues 681 explicit `#print axioms` queries (matching `TuzaBound/axioms.out`) and 261 explicit
+`#check` type checks (701 distinct declarations total; 241 receive both) across `TuzaBound` (core
+graph definitions, structural lemmas, intermediate cover bounds, main theorems including
+`29 * tau G ≤ 81 * nu G`, non-vacuity witnesses on `K_4`, fixed-point and LP duality theorems,
+and Proposition 11 results; not an exhaustive list of every auxiliary public definition) to confirm
+they compile cleanly and depend ONLY on Lean 4's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`,
+or any custom axiom.
 -/
 
 -- 1. Graph Definitions, Equivalence Lemmas, and Non-Vacuity Witnesses on K_4 (Graph.lean, Main.lean)
