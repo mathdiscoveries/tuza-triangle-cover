@@ -4,19 +4,27 @@
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "c847e2219953b3550776c29c6d511da01cbbb57e074833a4e59c9afc5873a5e5",
+      "source_sha256": "9ada0902259c2b2fff835647683aaf265e0cee17324ce29bad338e0a434447ff",
       "source_lines": 92,
-      "reader_sha256": "2cdd7f3950a8af58526d1863aca1f4cf4d3a215b7add1aea0dcd7595db6ded88",
+      "reader_sha256": "c2b42c88e8fa7934441015cc62dbe994cf41cee62a68a893acb46c06c56bcbfe",
       "reader_lines": 94,
       "summary": "reader checksum note added"
     },
     {
+      "path": "TuzaBound/fidelity.json",
+      "source_sha256": "c262184ab993f6114507ff28927be2165890502d88b98c3debd9c23139c8cba8",
+      "source_lines": 472,
+      "reader_sha256": "abd86200d027932b3eb2138d039985fffd2bb6ab5a0a3d54ab1de2677ddf3f03",
+      "reader_lines": 424,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "TuzaBound/receipt.json",
-      "source_sha256": "4446e898a5a2fe76ae031ddd5ee0952e446ad2ae7ca47a8300b1f602efea8277",
-      "source_lines": 4185,
-      "reader_sha256": "065efabf59fb07f29f130838aace4123b82708cd59c7c146e496939f73358612",
-      "reader_lines": 4175,
-      "summary": "10 internal workflow fields removed"
+      "source_sha256": "21feaf7d8df3ddab6b0c18bcb736bcc9f7d9909336b5ea419bb0e96cf598cc1b",
+      "source_lines": 7209,
+      "reader_sha256": "a4d37cec7bba57038698ab100b1fd8a0646bfa3d8be24e1f45d56200a016f965",
+      "reader_lines": 7191,
+      "summary": "standalone reader metadata export"
     }
   ]
 }

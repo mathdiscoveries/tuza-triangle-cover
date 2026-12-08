@@ -28,7 +28,7 @@ companion paper,
 
 ## Coverage
 
-**10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4.** The 25 theorems of `comparator.json` compare all 10 main results of the manuscript (Theorem 2, Corollary 3, Theorems 4–7, Propositions 8–11, including Proposition 11(ii)'s finite linear programs over $\mathbb{R}$) together with the $K_4$ non-vacuity checks. Conjecture 1 (Tuza's conjecture) is open and not counted. The $K_4$ values are non-vacuity checks, not main results. The library has 38 Lean files (36 under `TuzaBound/` plus `Challenge.lean` and `Solution.lean`), and `TuzaBound/Verify.lean` prints the axioms of 241 declarations.
+**10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4.** The 25 theorems of `comparator.json` compare all 10 main results of the manuscript (Theorem 2, Corollary 3, Theorems 4–7, Propositions 8–11, including Proposition 11(ii)'s finite linear programs over $\mathbb{R}$) together with the $K_4$ non-vacuity checks. Conjecture 1 (Tuza's conjecture) is open and not counted. The $K_4$ values are non-vacuity checks, not main results. The library has 39 Lean files (37 under `TuzaBound` — `TuzaBound.lean` plus 36 submodules including `Verify.lean` and `Sanity.lean` — plus `Challenge.lean` and `Solution.lean`), and `TuzaBound/Verify.lean` prints the axioms of all 681 public declarations in the `TuzaBound` closure.
 
 All proofs use only Lean's three standard axioms (`propext`, `Quot.sound`,
 `Classical.choice`), with zero `sorry` and zero `native_decide`.

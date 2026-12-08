@@ -1,0 +1,424 @@
+{
+  "schema_version": 2,
+  "target": "TuzaBound",
+  "spec_module": "Challenge",
+  "sources_sha256": "0705d601890764a0a4efc0f6bcbf163e41d786ab0beda16363809ab2afb9cae8",
+  "scope": "The ten main and fifteen supporting compared theorems of the claims ledger, interpreted against draft 7 and the 56 packet definitions.",
+  "out_of_scope_note": "Conjecture 1 (conj_tuza), the universal bound τ(G) ≤ 2ν(G), is open and excluded from main-result denominators. The LP optima and the two sharpness families make no assertion of a universal factor of two.",
+  "claims": [
+    {
+      "id": "thm_main",
+      "informal_statement": "Every finite simple graph $G$ satisfies \\[ 29\\,\\tau(G) \\le 81\\,\\nu(G). \\]",
+      "lean_theorem": "TuzaChallenge.tuza_bound_81_29_nat",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "3caeebe6dc1898f8cf0746e4f06779d2308afd12176bc7173a863ad56a4832ad",
+      "nonvacuous_witness": "TuzaSanity.tuza_bound_81_29_nat_nonvacuous"
+    },
+    {
+      "id": "cor_strict",
+      "informal_statement": "If $G$ is a finite simple graph with $\\nu(G) > 0$, then $29\\,\\tau(G) \\le 81\\,\\nu(G) - 1$. More generally, if $q$ connected components of $G$ contain a triangle, then $29\\,\\tau(G) \\le 81\\,\\nu(G) - q$.",
+      "lean_theorem": "TuzaChallenge.cor_strict",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "dec09bb6aaf0a23e677664ba0dd6d36cfa1f7e3abbdd27f7b9322ed1461077ff",
+      "nonvacuous_witness": "TuzaSanity.cor_strict_nonvacuous"
+    },
+    {
+      "id": "thm_stage1",
+      "informal_statement": "Every finite simple graph $G$ satisfies $250\\,\\tau(G) \\le 699\\,\\nu(G)$",
+      "lean_theorem": "TuzaChallenge.tuza_bound_nat",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "27f70d854d3812215ff0eed2517909adab0e1c2e9f00d83e45f260ab7fa54b99",
+      "nonvacuous_witness": "TuzaSanity.tuza_bound_nat_nonvacuous"
+    },
+    {
+      "id": "thm_relax",
+      "informal_statement": "Every feasible point of the infinite-depth $81/29$ hierarchy satisfies $t \\le (81/29)n$, and there exists a positive-scale feasible point attaining $t = (81/29)n$.",
+      "lean_theorem": "TuzaChallenge.infinite_depth_lp_81_29_exact",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "10aacc64dca739c9919594ab5e0b061e828d597249bfcae8ab97fb8a791eaf0f",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "thm_primal_unique",
+      "informal_statement": "Every feasible point of the infinite-depth $81/29$ hierarchy attaining $t = (81/29)n$ satisfies \\[ (a, m, b, p_0, \\HH, h_0, u_0) = (6, 23, 18, 6, 6, 0, 6)\\,\\frac{n}{29} \\] and $p_{k+1} = u_{k+1} = 0$ for every $k \\ge 0$.",
+      "lean_theorem": "TuzaChallenge.infinite_depth_lp_81_29_primal_unique",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "5bfca32a29f2155442d50b4a33c0bfe02d7e798655f7edc738deaef49a1c9cd6",
+      "nonvacuous_witness": "TuzaSanity.infinite_depth_lp_81_29_primal_unique_nonvacuous"
+    },
+    {
+      "id": "thm_dual_unique",
+      "informal_statement": "Any rational vector $(y_3, y_4, y_5, y_{5''}, y_{6\\mathrm{a}}, y_{6\\mathrm{b}})$ with sum~$1$, satisfying the five elimination inequalities for $a, b, c, d, h_0$ on normalized rows `row:initial`-- `row:colorb` and objective $3 - \\tfrac{3}{2}y_4 \\le 81/29$, equals $(10, 4, 8, 1, 2, 4)/29$.",
+      "lean_theorem": "TuzaChallenge.dual_certificate_81_29_unique",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "e9d31db418e7bed697fef0e8d1f9fcf12d33050de4ed90c067c008ff1117aecf",
+      "nonvacuous_witness": "TuzaSanity.dual_certificate_81_29_unique_nonvacuous"
+    },
+    {
+      "id": "prop_lp_699",
+      "informal_statement": "Every feasible point of the pre-elimination infinite-depth hierarchy satisfies $t \\le (699/250)n$, and some positive-scale feasible point attains $t = (699/250)n$.",
+      "lean_theorem": "TuzaChallenge.infinite_depth_lp_exact_699_250",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "304d24ba95c82ffcbd0469280932a5c10864bce6290270138d06345bb73d18ab",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "prop_tight_k4",
+      "informal_statement": "For every $k \\in \\mathbb{N}$, the disjoint union $k \\cdot K_4$ satisfies $\\tau(k \\cdot K_4) = 2\\,\\nu(k \\cdot K_4)$.",
+      "lean_theorem": "TuzaChallenge.tuza_tight_disjointK4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "368bc7928b96f2be647321f1cd4313e07cef7061640c18905e93abe5695e3924",
+      "nonvacuous_witness": "TuzaSanity.tuza_tight_disjointK4_nonvacuous"
+    },
+    {
+      "id": "prop_tight_k5",
+      "informal_statement": "For every $k \\in \\mathbb{N}$, the disjoint union $k \\cdot K_5$ satisfies $\\tau(k \\cdot K_5) = 2\\,\\nu(k \\cdot K_5)$.",
+      "lean_theorem": "TuzaChallenge.tuza_tight_disjointK5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "e0564d487ce4637ee8e40ba3a92cf0c28046d3d852397c7aaa347d21184cffa2",
+      "nonvacuous_witness": "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
+    },
+    {
+      "id": "prop_gadget",
+      "informal_statement": "The following finite statements hold. (i) Let $H_{14,3,1}$ be the colored graph with red edges $ab$, $qv_1$, $qv_2$, $qr$ and $pv_i$ ($4 \\le i \\le 13$), with tips $p, q, r$ for $ab$, tips $x_i, y_i$ for $qv_i$ ($i = 1, 2$), tip $s$ for $qr$ and tip $x_i$ for $pv_i$, with each tip joined in blue to both ends of its red edge, and with blue edges $av_i$ ($i = 1, 2, 4, \\dots, 13$). It has $32$ vertices, $62$ edges ($14$ red, $48$ blue) and $32$ triangles, each with exactly one red edge. It admits maximum packings of sizes $14, 3, 1$ in its triangle family and in the two residual families left by successively deleting the blue edges of the previous packing; these have private counts $0, 0, 1$. With $(p_0, p_1, p_2) = (14, 3, 1)$ and $(u_0, u_1, u_2) = (0, 0, 1)$, the formulas $3p_0 - 2p_1 + u_1 - u_0$, $2p_0 + 3p_1 - 2p_2 + u_2 - u_1$ and $2p_0 + 2p_1 + 3p_2 - u_2$ all equal $36$, whereas $\\nu = \\tau = 14$. (ii) On $\\mathcal{P}^{+}$ the maximum of $t$ is $699/250$ under rows $(3, 4', 5, 6\\mathrm{a}, 6\\mathrm{c})$, $3687/1319$ with $(5_3)$ added, $109/39$ with $(5_2)$ added instead, $4071/1457$ under $(3, 4\\mathrm{w}, 4\\mathrm{d}, 5, 5'', 6\\mathrm{a}, 6\\mathrm{b}, 6\\mathrm{c})$ and $81/29$ under the six rows `row:initial`-- `row:colorb`. Under all seven rows on $\\mathcal{P}^{+}$ it is $81/29$, attained only at $(a, m, b, c, d, \\HH, h_0, h_1) = (6, 23, 18, 6, 0, 6, 0, 0)/29$. On $\\mathcal{P}$, dropping one of the seven rows $(3, 4'', 5, 5'', 6\\mathrm{a}, 6\\mathrm{b}, 6\\mathrm{c})$, in this order, gives the maxima $3$, $3$, $37/13$, $699/250$, $45/16$, $81/29$, $81/29$; with all seven rows, each hypothesis of Table `tab:slices` gives exactly its listed bound, which the listed multipliers certify; and $d = 0$, $h_0 = 0$ or $h_1 = 0$ alone leaves $81/29$. At $(a, m, b, c) = (12, 39, 39, 12)/59$ with $d = \\HH = h_0 = h_1 = 0$, the right sides of `row:initial` and `row:book` are $165/59$ and $141/59$. (iii) Model Case~1 of Section `sec:opposite` by the set partitions of the ten names $u_j, v_j, x_j, y_j, z_j$ ($j = i, k$), where names in one block are the same vertex. Call a partition admissible if the five names of each book are distinct, $e_i \\ne e_k$, the eight blue edges of $T_i, T_k, Q_i^*, Q_k^*$ are distinct, $B(Z_i)$ and $B(Z_k)$ avoid $B(T_i) \\cup B(T_k)$, neither $e_i$ nor $e_k$ is a blue edge of these six pages, and $f_i \\in B(T_k)$. Of the $115{,}975$ partitions, $28$ are admissible, and in each of them some $U_i^\\alpha$ ($\\alpha \\in \\{u_i, v_i\\}$), $Z_i$ and one of $Q_k^*, Z_k$ are pairwise edge-disjoint. Model Case~2 by the nine names without $z_k$, requiring five and four distinct names in books $i$ and $k$, distinct $e_i, e_k, f_k$, eight distinct blue edges as before, $B(Z_i)$ avoiding $B(T_i) \\cup B(T_k)$, none of $e_i, e_k, f_k$ among the blue edges of $T_i, T_k, Q_i^*, Q_k^*, Z_i$, and $f_i \\in B(T_k)$. Of the $21{,}147$ partitions, $12$ are admissible, and in each of them some $U_i^\\alpha$, $Z_i$ and one of $Q_k^*$, $u_k x_k y_k$, $v_k x_k y_k$ are pairwise edge-disjoint.",
+      "lean_theorem": "TuzaChallenge.prop_gadget",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "3f0c3260359d05f7af67679172b4a00a13a0edac4771d755cb0efebd890d73fd",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "thm_main_rat",
+      "informal_statement": "Equivalently, $\\tau(G) \\le (81/29)\\nu(G)$",
+      "lean_theorem": "TuzaChallenge.tuza_bound_81_29",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "1506376bcb38d06b18e2a8af4261d5fd4141a86f5d7670007ea121b7369e4ff5",
+      "nonvacuous_witness": "TuzaSanity.tuza_bound_81_29_nonvacuous"
+    },
+    {
+      "id": "thm_main_witness",
+      "informal_statement": "every $G$ admits an edge transversal $C \\subseteq E(G)$ with $29\\,|C| \\le 81\\,\\nu(G)$",
+      "lean_theorem": "TuzaChallenge.exists_small_triangle_transversal_81_29",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "84d9222ce2a9dc9869840f4b51ac56f6a90267d754c0be8f4d982c26265bfeb5",
+      "nonvacuous_witness": "TuzaSanity.exists_small_triangle_transversal_81_29_nonvacuous"
+    },
+    {
+      "id": "nv_k4_nu",
+      "informal_statement": "For the complete graph $K_4$, the triangle packing number is $\\nu(K_4) = 1$.",
+      "lean_theorem": "TuzaChallenge.nu_complete4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "d53f2929dc491f87afa6913504054757f5f0ffc99a557e6a3ea04af1800157a9",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "nv_k4_tau",
+      "informal_statement": "For the complete graph $K_4$, the triangle transversal number is $\\tau(K_4) = 2$.",
+      "lean_theorem": "TuzaChallenge.tau_complete4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "ac954522f5e46dcbf9d7c52aecad1002916c5b86879994d04974870e1682f938",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "cor_strict_pos",
+      "informal_statement": "If $G$ is a finite simple graph with $\\nu(G) > 0$, then $29\\,\\tau(G) \\le 81\\,\\nu(G) - 1$.",
+      "lean_theorem": "TuzaChallenge.tuza_bound_81_29_strict",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "a05b09e9cec43b9ffaa5874bded511cb31091fdf1db9814949d373093dea427e",
+      "nonvacuous_witness": "TuzaSanity.tuza_bound_81_29_strict_nonvacuous"
+    },
+    {
+      "id": "cor_strict_comp",
+      "informal_statement": "More generally, if $q$ connected components of $G$ contain a triangle, then $29\\,\\tau(G) \\le 81\\,\\nu(G) - q$.",
+      "lean_theorem": "TuzaChallenge.tuza_bound_81_29_components",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "fcb9e0fb26eaf908997f3c5b973bf2cc7ef06868326ff4a039409cc6d5e75f87",
+      "nonvacuous_witness": "TuzaSanity.tuza_bound_81_29_components_nonvacuous"
+    },
+    {
+      "id": "thm_stage1_rat",
+      "informal_statement": "For every finite simple graph $G$, $\\tau(G) \\le (699/250)\\nu(G)$.",
+      "lean_theorem": "TuzaChallenge.tuza_bound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "5bfddaf3bb660dd1333fae98d559c0d56f1b73153a2ec8ffcf5aca512eade9d0",
+      "nonvacuous_witness": "TuzaSanity.tuza_bound_nonvacuous"
+    },
+    {
+      "id": "thm_stage1_witness",
+      "informal_statement": "Every finite simple graph $G$ admits an edge transversal $C \\subseteq E(G)$ hitting every triangle with $250\\,|C| \\le 699\\,\\nu(G)$.",
+      "lean_theorem": "TuzaChallenge.exists_small_triangle_transversal",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "06564936135c1ce1e9360a81310b97121d44d8d709ee17aee05d9751d2118983",
+      "nonvacuous_witness": "TuzaSanity.exists_small_triangle_transversal_nonvacuous"
+    },
+    {
+      "id": "prop_tight_k4_nu",
+      "informal_statement": "Here $\\nu(k \\cdot K_4) = k$",
+      "lean_theorem": "TuzaChallenge.nu_disjointK4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "9f6f9ac0c95997b281626b524b951731aa6a22c28d6de6a0956170e7e032cc8e",
+      "nonvacuous_witness": "TuzaSanity.nu_disjointK4_nonvacuous"
+    },
+    {
+      "id": "prop_tight_k4_tau",
+      "informal_statement": "$\\tau(k \\cdot K_4) = 2k$",
+      "lean_theorem": "TuzaChallenge.tau_disjointK4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "d7f30643f0f4e41845c0db05853088b43837d42a46169dabb31972a93802026d",
+      "nonvacuous_witness": "TuzaSanity.tau_disjointK4_nonvacuous"
+    },
+    {
+      "id": "prop_tight_k5_nu",
+      "informal_statement": "Here $\\nu(k \\cdot K_5) = 2k$",
+      "lean_theorem": "TuzaChallenge.nu_disjointK5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "45360be82d56da45215636943acb4d78d9350a1030997b587d1bba95bb2aad29",
+      "nonvacuous_witness": "TuzaSanity.nu_disjointK5_nonvacuous"
+    },
+    {
+      "id": "prop_tight_k5_tau",
+      "informal_statement": "$\\tau(k \\cdot K_5) = 4k$",
+      "lean_theorem": "TuzaChallenge.tau_disjointK5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "5951f8391801886db331aa593edebdae55654b06139f14d99bf6fa1de2ad6a52",
+      "nonvacuous_witness": "TuzaSanity.tau_disjointK5_nonvacuous"
+    },
+    {
+      "id": "prop_gadget_i",
+      "informal_statement": "Let $H_{14,3,1}$ be the colored graph with red edges $ab$, $qv_1$, $qv_2$, $qr$ and $pv_i$ ($4 \\le i \\le 13$), with tips $p, q, r$ for $ab$, tips $x_i, y_i$ for $qv_i$ ($i = 1, 2$), tip $s$ for $qr$ and tip $x_i$ for $pv_i$, with each tip joined in blue to both ends of its red edge, and with blue edges $av_i$ ($i = 1, 2, 4, \\dots, 13$). It has $32$ vertices, $62$ edges ($14$ red, $48$ blue) and $32$ triangles, each with exactly one red edge. It admits maximum packings of sizes $14, 3, 1$ in its triangle family and in the two residual families left by successively deleting the blue edges of the previous packing; these have private counts $0, 0, 1$. With $(p_0, p_1, p_2) = (14, 3, 1)$ and $(u_0, u_1, u_2) = (0, 0, 1)$, the formulas $3p_0 - 2p_1 + u_1 - u_0$, $2p_0 + 3p_1 - 2p_2 + u_2 - u_1$ and $2p_0 + 2p_1 + 3p_2 - u_2$ all equal $36$, whereas $\\nu = \\tau = 14$.",
+      "lean_theorem": "TuzaChallenge.prop_gadget_part_i",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "b885ff050caceecf2457657e90722b3fdfbb79006d200f3b594f2fff0b038385",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "prop_gadget_ii",
+      "informal_statement": "On $\\mathcal{P}^{+}$ the maximum of $t$ is $699/250$ under rows $(3, 4', 5, 6\\mathrm{a}, 6\\mathrm{c})$, $3687/1319$ with $(5_3)$ added, $109/39$ with $(5_2)$ added instead, $4071/1457$ under $(3, 4\\mathrm{w}, 4\\mathrm{d}, 5, 5'', 6\\mathrm{a}, 6\\mathrm{b}, 6\\mathrm{c})$ and $81/29$ under the six rows `row:initial`-- `row:colorb`. Under all seven rows on $\\mathcal{P}^{+}$ it is $81/29$, attained only at $(a, m, b, c, d, \\HH, h_0, h_1) = (6, 23, 18, 6, 0, 6, 0, 0)/29$. On $\\mathcal{P}$, dropping one of the seven rows $(3, 4'', 5, 5'', 6\\mathrm{a}, 6\\mathrm{b}, 6\\mathrm{c})$, in this order, gives the maxima $3$, $3$, $37/13$, $699/250$, $45/16$, $81/29$, $81/29$; with all seven rows, each hypothesis of Table `tab:slices` gives exactly its listed bound, which the listed multipliers certify; and $d = 0$, $h_0 = 0$ or $h_1 = 0$ alone leaves $81/29$. At $(a, m, b, c) = (12, 39, 39, 12)/59$ with $d = \\HH = h_0 = h_1 = 0$, the right sides of `row:initial` and `row:book` are $165/59$ and $141/59$.",
+      "lean_theorem": "TuzaChallenge.prop_gadget_part_ii",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "d6069f6ffb5ef5ee141f5553b7fb602521e7ce1eca5c1f4aaaf9f9ab96f27fcf",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "prop_gadget_iii",
+      "informal_statement": "Model Case~1 of Section `sec:opposite` by the set partitions of the ten names $u_j, v_j, x_j, y_j, z_j$ ($j = i, k$), where names in one block are the same vertex. Call a partition admissible if the five names of each book are distinct, $e_i \\ne e_k$, the eight blue edges of $T_i, T_k, Q_i^*, Q_k^*$ are distinct, $B(Z_i)$ and $B(Z_k)$ avoid $B(T_i) \\cup B(T_k)$, neither $e_i$ nor $e_k$ is a blue edge of these six pages, and $f_i \\in B(T_k)$. Of the $115{,}975$ partitions, $28$ are admissible, and in each of them some $U_i^\\alpha$ ($\\alpha \\in \\{u_i, v_i\\}$), $Z_i$ and one of $Q_k^*, Z_k$ are pairwise edge-disjoint. Model Case~2 by the nine names without $z_k$, requiring five and four distinct names in books $i$ and $k$, distinct $e_i, e_k, f_k$, eight distinct blue edges as before, $B(Z_i)$ avoiding $B(T_i) \\cup B(T_k)$, none of $e_i, e_k, f_k$ among the blue edges of $T_i, T_k, Q_i^*, Q_k^*, Z_i$, and $f_i \\in B(T_k)$. Of the $21{,}147$ partitions, $12$ are admissible, and in each of them some $U_i^\\alpha$, $Z_i$ and one of $Q_k^*$, $u_k x_k y_k$, $v_k x_k y_k$ are pairwise edge-disjoint.",
+      "lean_theorem": "TuzaChallenge.prop_gadget_part_iii",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "ad1dc561e1bf2a7e8d47c1b1d2616bb73d2505bbfb6a957b426dfea95bf7c99f",
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint",
+      "justification": "The coefficients 3/2, 5/2, 1/4, 8/3 and 2/3 are exact in ℚ. Their fixed denominators 2, 4 and 3 are positive.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint",
+      "justification": "The operands of every difference are ℚ. Natural indices only select p or u, and the depth offsets add 1 or 2. No order guard is required for signed subtraction.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint.mk",
+      "justification": "The coefficients 3/2, 5/2, 1/4, 8/3 and 2/3 are exact in ℚ. Their fixed denominators 2, 4 and 3 are positive. The constructor inherits these fractions from the structure fields.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint.rec",
+      "justification": "The coefficients 3/2, 5/2, 1/4, 8/3 and 2/3 are exact in ℚ. Their fixed denominators 2, 4 and 3 are positive. The recursor inherits these fractions from the structure fields.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint8129",
+      "justification": "The coefficients 3/2, 5/2, 1/4, 8/3 and 2/3 are exact in ℚ. Their fixed denominators 2, 4 and 3 are positive.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint8129",
+      "justification": "The operands of every difference are ℚ. Natural indices only select p or u, and the depth offsets add 1 or 2. No order guard is required for signed subtraction.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint8129.mk",
+      "justification": "The coefficients 3/2, 5/2, 1/4, 8/3 and 2/3 are exact in ℚ. Their fixed denominators 2, 4 and 3 are positive. The constructor inherits these fractions from the structure fields.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint8129.rec",
+      "justification": "The coefficients 3/2, 5/2, 1/4, 8/3 and 2/3 are exact in ℚ. Their fixed denominators 2, 4 and 3 are positive. The recursor inherits these fractions from the structure fields.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.Row4dd",
+      "justification": "(4″) divided by 4 has RHS 3/2+5a/2+3b/2−c+hh/4. All fractions are in ℝ with fixed positive denominators.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.Row4depth",
+      "justification": "(4d) has RHS 3/2+5a/2+3b/2−7c/8−d/8+hh/8. All fractions are in ℝ with fixed positive denominators.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.Row4p",
+      "justification": "(4′) adds (hh+h0)/4 to 3/2+5a/2+3b/2−c. All fractions are in ℝ with fixed positive denominators.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.Row4wang",
+      "justification": "(4w) adds 3hh/8 to 3/2+5a/2+3b/2−c. All fractions are in ℝ with fixed positive denominators.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.Row6c",
+      "justification": "(6c) divided by 3 has RHS L+2c+8d/3−2h1/3. All fractions are in ℝ with fixed positive denominators.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.dual_certificate_81_29_unique",
+      "justification": "Normalization uses rational coefficients with denominators 2 and 29 throughout.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.infinite_depth_lp_81_29_exact",
+      "justification": "The coefficient is 81/29 in ℚ. The denominator is a positive numeral independent of the graph or scale.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.infinite_depth_lp_81_29_primal_unique",
+      "justification": "The ray coordinates and objective divide only by 29 in ℚ. They multiply n, including at n=0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.infinite_depth_lp_exact_699_250",
+      "justification": "The coefficient is 699/250 in ℚ. The denominator is a positive numeral independent of the graph or scale.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "TuzaChallenge.nu",
+      "justification": "The empty packing contributes 0. Every P⊆graphTriangles G has size bounded by the finite family size, so sSup is an attained maximum. On a triangle-free graph the size set is {0}.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.prop_gadget",
+      "justification": "Every division in the finite LP statement is in ℝ, including the optimum, equality coordinates, slice certificates and the Wang point. Denominators are fixed positive numerals (4, 7, 8, 10, 13, 14, 16, 19, 29, 39, 59, 101, 250, 1319 or 1457 as used). The certificate uses multiplication by its positive weight sum.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "TuzaChallenge.prop_gadget",
+      "justification": "Setoids are equivalence relations on a finite set and inject into its finite binary-relation powerset. Block systems lie in a finite double powerset. Admissible setoids are subtypes of finite types. Nat.card therefore returns ordinary finite cardinalities.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "TuzaChallenge.prop_gadget",
+      "justification": "All cardinalities entering the three differences coerce to ℤ before subtraction, so their signed values are 42−6, 28+9−2+1 and 28+6+3−1, each 36.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "TuzaChallenge.prop_gadget_part_i",
+      "justification": "All cardinalities entering the three differences coerce to ℤ before subtraction, so their signed values are 42−6, 28+9−2+1 and 28+6+3−1, each 36.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.prop_gadget_part_ii",
+      "justification": "Every division in the finite LP statement is in ℝ, including the optimum, equality coordinates, slice certificates and the Wang point. Denominators are fixed positive numerals (4, 7, 8, 10, 13, 14, 16, 19, 29, 39, 59, 101, 250, 1319 or 1457 as used). The certificate uses multiplication by its positive weight sum.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "TuzaChallenge.prop_gadget_part_iii",
+      "justification": "Setoids are equivalence relations on a finite set and inject into its finite binary-relation powerset. Block systems lie in a finite double powerset. Admissible setoids are subtypes of finite types. Nat.card therefore returns ordinary finite cardinalities.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "TuzaChallenge.tau",
+      "justification": "Every triangle is nonempty and contained in E(G), so E(G) witnesses a cover. The nonempty natural size set has a least element. On a triangle-free graph ∅ attains 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.tuza_bound",
+      "justification": "The coefficient is 699/250 in ℚ. The denominator is a positive numeral independent of the graph or scale.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "TuzaChallenge.tuza_bound_81_29",
+      "justification": "The coefficient is 81/29 in ℚ. The denominator is a positive numeral independent of the graph or scale.",
+      "blocking": false
+    }
+  ]
+}

@@ -138,11 +138,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research pipeline"
+      framework: "AI systems"
       tool_setup: >-
-        Builder, adversarial falsifier, and reviewer AI systems discovered the
-        cover inequalities and formalized all 10 of 10 main results in pure-kernel
-        Lean 4 + Mathlib on top of Sichen Wang's MIT-licensed tuza-lean library.
+        AI systems discovered the cover inequalities and formalized all 10 of 10
+        main results in pure-kernel Lean 4 + Mathlib on top of Sichen Wang's
+        MIT-licensed tuza-lean library, mechanically checked with lake build,
+        the Lean 4.35 kernel, TuzaBound/Verify.lean axiom checks,
+        TuzaBound/Sanity.lean non-vacuity and definition checks, and Palomar
+        Comparator. Individual AI model identities and versions are unrecorded
+        in this archive (models: []).
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -150,8 +154,13 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    The cover inequalities and their Lean 4 formalization extending
-    sichen-wang/tuza-lean were produced by AI systems. No human mathematician has yet refereed the proof.
+    The human author (Tyler B. Hughes) handled problem selection, workflow
+    operation, and release curation; AI systems carried out mathematical
+    discovery, Lean 4 formalization extending sichen-wang/tuza-lean, and
+    statement-fidelity checks; mechanical checking was performed by lake build,
+    the Lean 4.35 kernel, TuzaBound/Verify.lean, TuzaBound/Sanity.lean, and
+    Palomar Comparator. Specific AI model identities and versions are
+    unrecorded (models: []). No human mathematician has yet refereed the proof.
 
 fidelity:
   divergences: >-
@@ -169,11 +178,20 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "Internal adversarial falsifier and reviewer AI systems"
+    - "Independent blind cross-family statement-fidelity auditor AI system"
   notes: >-
-    Checked by separate internal falsifier and reviewer AI systems and audited for
-    standard axioms only via TuzaBound/Verify.lean and Challenge/Solution
-    comparison. Not yet refereed by a human mathematician.
+    Independent automated statement-fidelity assessment pinned in
+    TuzaBound/fidelity.json: a separate locked blind back-translator rendered
+    all 25 compared theorem statements and 56 definitions directly from the
+    kernel fidelity packet, and an independent locked blind auditor examined
+    all 25 compared Challenge.lean theorem statements, their definitions,
+    the 17 non-vacuity witnesses and 55 definition tests in
+    TuzaBound/Sanity.lean, and all 27 arithmetic and domain footguns, mapping
+    and comparing every formal statement against the informal mathematical
+    statements of the companion manuscript (25 of 25 claims mapped exact, all
+    27 footgun signoffs recorded non-blocking), alongside mechanical checking by lake build, the Lean 4.35 kernel,
+    TuzaBound/Verify.lean (681 declarations, standard axioms only), and
+    Palomar Comparator. No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "TuzaChallenge"
