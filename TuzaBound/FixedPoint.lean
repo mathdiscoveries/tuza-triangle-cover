@@ -14,7 +14,7 @@ public import Mathlib.Tactic
 
 Formalizes the algebraic mechanism explaining why adding arbitrarily many residual Lemma 2.3
 packing layers `Q_2, Q_3, ..., Q_K` (`K ≥ 1`) leaves the linear-programming upper bound locked at
-`699 / 250 = 2.796` (strictly scoped to the LP hierarchy):
+`699 / 250 = 2.796` (`m1-report.md` §3.2, strictly scoped to the LP hierarchy):
 
 1. **2-Page Dominance over 3-Page Books (`book2_le_book3`)**:
    Whenever `p_{r+2} + u_{r+1} ≤ p_{r+1}`, the 2-page book bound `3 p_r - 2 p_{r+1} + u_{r+1} - u_r`

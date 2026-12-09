@@ -91,4 +91,4 @@ lake env lean TuzaBound/Verify.lean
 
 Palomar Comparator verification against `comparator.json` is run externally through the Palomar submission pipeline (or with an external Palomar Comparator installation; `lakefile.toml` does not bundle Comparator).
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files; `READER_CHECKSUMS.json` maps each modified file to the reader copy supplied here.
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `source_sha256` records reader-copy edits, and `dossier_sha256` records Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.

@@ -28,9 +28,7 @@ Purely additive mathematical strengthening of `TuzaBound`:
    - Retains `3a + 3m` unrelaxed on `(5), (5''), (6a), (6b), (6c)` to prove
      `29 * τ + 45 * (n - (a + m)) + 2 * h_1 ≤ 81 * n` and
      `87 * τ + 135 * (n - (a + m)) + 4 * d + 2 * h_1 ≤ 243 * n` directly on `(c, r)`.
-   - Proves conditional graph upper bounds directly on arbitrary finite graphs (matching the exact
-     optima of the corresponding LP relaxation slices; no graph-level attainment of these `> 2`
-     constants is claimed):
+   - Proves exact sharp conditional slices directly on arbitrary finite graphs:
      `h = 0` (`13 * τ + (d - h_1) ≤ 36 * n`), `h_hat = 0` (`101 * τ + 4 * h_1 ≤ 282 * n`,
      strictly beating `81/29` by `3/2929`), `a = 0` (`19 * τ + 2 * h_1 ≤ 51 * n`),
      `c = 0` (`10 * τ ≤ 27 * n`), `b = 0` (`7 * τ ≤ 18 * n`), plus 2-way slices

@@ -13,8 +13,8 @@ public import Mathlib.Tactic
 /-!
 # Proposition 11(iii): Exhaustive Two-Book Set-Partition Verification (`Bell_10 = 115,975`, `Bell_9 = 21,147`)
 
-Pure-kernel Lean 4 formalization of the exhaustive two-book set-partition checks of
-Proposition 11(iii) (zero `sorry`, zero `native_decide`, standard axioms only):
+Pure-kernel Lean 4 formalization of the exhaustive set-partition checks from `recompute.py`
+(zero `sorry`, zero `native_decide`, standard axioms only):
 
 - Every canonical set partition (restricted-growth string) of `Fin n` is characterized by
   `IsRGS f := ∀ i : Fin n, ∀ k : ℕ, k < (f i).val → ∃ j : Fin n, j < i ∧ (f j).val = k`.
@@ -46,7 +46,8 @@ def IsRGS {n : ℕ} (f : Fin n → Fin n) : Prop :=
 instance {n : ℕ} : DecidablePred (IsRGS (n := n)) :=
   fun _ => inferInstanceAs (Decidable (∀ _ : Fin n, ∀ _ : ℕ, _ → _))
 
-/-- Admissibility predicate for 10-role non-private two-book configurations (Case 1). -/
+/-- Admissibility predicate for 10-role non-private two-book configurations (Case 1),
+matching `recompute.py` verbatim. -/
 def IsAdmissibleNonPrivate10 (f : Fin 10 → Fin 10) : Prop :=
   let ui := f 0; let vi := f 1; let wi := f 2; let xi := f 3; let zi := f 4
   let uk := f 5; let vk := f 6; let wk := f 7; let xk := f 8; let zk := f 9
@@ -86,7 +87,8 @@ def HasNonPrivateExchange10 (f : Fin 10 → Fin 10) : Prop :=
   (Disjoint uv zi_t ∧ Disjoint uv qk_t ∧ Disjoint zi_t qk_t) ∨
   (Disjoint uv zi_t ∧ Disjoint uv zk_t ∧ Disjoint zi_t zk_t)
 
-/-- Admissibility predicate for 9-role root two-book configurations (Case 2). -/
+/-- Admissibility predicate for 9-role root two-book configurations (Case 2),
+matching `recompute.py` verbatim. -/
 def IsAdmissibleRoot9 (f : Fin 9 → Fin 9) : Prop :=
   let ui := f 0; let vi := f 1; let wi := f 2; let xi := f 3; let zi := f 4
   let uk := f 5; let vk := f 6; let wk := f 7; let xk := f 8
