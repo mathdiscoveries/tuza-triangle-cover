@@ -10,14 +10,18 @@ public import TuzaBound
 /-!
 # Kernel Type and Axiom Verification Audit for `TuzaBound`
 
-Issues `681` explicit `#print axioms` queries and `261` `#check` type checks covering `701`
-distinct selected declarations across `TuzaBound` (all main theorems, structural lemmas,
-intermediate cover bounds, the `29 * tau G ≤ 81 * nu G` bound, non-vacuity witnesses on `K_4`,
-the Theorem 2(a) fixed-point recurrence, and selected core definitions; some auxiliary public
-definitions such as `TuzaBound.triangleEdges` and `TuzaBound.support` are not individually
-queried here) — checking that every queried declaration compiles cleanly and depends ONLY on
-Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), NEVER `sorryAx`,
-`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+Issues `681` explicit `#print axioms` queries and `261` `#check` type checks (`241` declarations
+receive both; `20` receive `#check` type checks only without an individual `#print axioms` query,
+including `TuzaBound.IsValidInfiniteHierarchyPoint8129` and `TuzaBound.triangleBearingComponents`),
+covering `701` distinct selected declarations across `TuzaBound` (all main theorems, structural
+lemmas, intermediate cover bounds, the `29 * tau G ≤ 81 * nu G` bound, non-vacuity witnesses on
+`K_4`, the Theorem 2(a) fixed-point recurrence, and selected core definitions; some auxiliary
+public definitions such as `TuzaBound.triangleEdges` and `TuzaBound.support` are not individually
+queried here). Every `#check`-queried declaration type-checks cleanly, and the recorded
+per-declaration axiom guarantee applies specifically to the `681` declarations queried with
+`#print axioms`, verifying that each depends ONLY on Lean 4's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`), NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or
+any custom axiom.
 -/
 
 -- 1. Graph Definitions, Equivalence Lemmas, and Non-Vacuity Witnesses on K_4 (Graph.lean, Main.lean)

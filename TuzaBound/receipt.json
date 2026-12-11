@@ -405,7 +405,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "TuzaBound/Sanity.lean",
   "source_files": 37,
-  "sources_sha256": "e152e65ee40823a5f13da86d632dc7bccc1c0ea79dbceb42c0ea77beaec44307",
+  "sources_sha256": "e49177fa9ce85d58f6c917c685a7c009614a25a0b5c434c014a01396ed324493",
   "per_file_sha256": {
     "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
     "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
@@ -443,10 +443,10 @@
     "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
     "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
     "TuzaBound/TwoBookPartitions.lean": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
-    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4"
+    "TuzaBound/Verify.lean": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee"
   },
   "inputs_sha256": {
-    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
+    "TuzaBound/Verify.lean": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee",
     "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
     "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
     "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",

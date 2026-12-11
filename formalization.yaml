@@ -103,13 +103,21 @@ sources:
       Haxell-Wang packing setup and row (3), used by Theorem 2 and formalized
       in TuzaBound/Construction/Setup.lean (ported from Wang), adapt this
       construction.
+  - title: "Conjecture (in Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, p. 888)"
+    authors:
+      - "Zsolt Tuza"
+    id: "https://old.renyi.hu/bolyai_archivum/37-2.PDF#page=451"
+    type: paper
+    location: "A. Hajnal, L. Lovász, and V. T. Sós (eds.), Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, North-Holland (1984), p. 888 (1981 Eger colloquium)"
+    relationship: background
+    note: "Read in full (p. 888, scan p. 451, per the companion paper): original statement of Tuza's conjecture tau(G) <= 2 * nu(G), posed at the 1981 Eger meeting."
   - title: "A conjecture on triangles of graphs"
     authors:
       - "Zsolt Tuza"
     type: paper
     location: "Graphs and Combinatorics 6 (1990), 373-380"
     relationship: background
-    note: "Poses Tuza's conjecture tau(G) <= 2 * nu(G)."
+    note: "Follow-up article on Tuza's conjecture (originally posed at the 1981 Eger meeting and published in 1984, p. 888); bibliographic reference only (full text not read)."
   - title: "Tuza's conjecture is asymptotically tight for dense graphs"
     authors:
       - "J. D. Baron"
@@ -163,10 +171,14 @@ automation:
         lake build (TuzaBound, Challenge, Solution) together with separate
         explicit checks lake build TuzaBound.Verify / lake env lean
         TuzaBound/Verify.lean (681 explicit #print axioms queries and 261 #check
-        type checks covering 701 distinct selected declarations across
-        TuzaBound; some auxiliary public definitions such as
-        TuzaBound.triangleEdges and TuzaBound.support are not individually
-        queried) and lake build TuzaBound.Sanity / lake env lean
+        type checks — 241 overlapping and 20 type-checked only without an
+        individual #print axioms query, including
+        TuzaBound.IsValidInfiniteHierarchyPoint8129 and
+        TuzaBound.triangleBearingComponents — covering 701 distinct selected
+        declarations across TuzaBound, where the recorded per-declaration
+        standard-axiom guarantee applies to the 681 axiom-queried declarations
+        and some auxiliary public definitions such as TuzaBound.triangleEdges
+        and TuzaBound.support are not individually queried) and lake build TuzaBound.Sanity / lake env lean
         TuzaBound/Sanity.lean (133 public sanity theorems plus 9 private helper
         theorems), packaged for Palomar Comparator verification. Individual AI
         model identities and versions are unrecorded in this archive (models:
@@ -214,10 +226,14 @@ review:
     against the companion paper, with 27 non-blocking arithmetic and domain
     footgun signoffs), paired with local Lean 4.35 kernel checks recorded in
     TuzaBound/receipt.json, TuzaBound/Verify.lean (681 explicit #print axioms
-    queries and 261 #check type checks covering 701 distinct selected
-    declarations across TuzaBound — all main theorems, structural lemmas, and
-    selected core definitions, excluding some auxiliary public definitions such
-    as TuzaBound.triangleEdges and TuzaBound.support — standard axioms only), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
+    queries and 261 #check type checks — 241 overlapping and 20 checked for
+    type only without an individual #print axioms query, including
+    TuzaBound.IsValidInfiniteHierarchyPoint8129 and
+    TuzaBound.triangleBearingComponents — covering 701 distinct selected
+    declarations across TuzaBound, excluding some auxiliary public definitions
+    such as TuzaBound.triangleEdges and TuzaBound.support; the recorded
+    per-declaration standard-axiom guarantee applies specifically to the 681
+    axiom-queried declarations), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
     non-vacuity witnesses for binder-bearing compared theorems and 116
     definition calibration tests covering 55 surface definitions plus
     SevenRowLP and SixRowLP, alongside 9 private helper theorems). By Palomar
