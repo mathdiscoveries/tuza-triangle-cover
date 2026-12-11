@@ -1336,7 +1336,7 @@
       "TuzaBound.typeFamily (TuzaBound.Construction.Types)"
     ],
     "custom_definition_count": 246,
-    "spec_comparator_checked": 95,
+    "spec_comparator_checked": 84,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1637,6 +1637,64 @@
       "TuzaChallenge.Row3",
       "TuzaChallenge.FiniteLPBase",
       "TuzaChallenge.FiniteLPBase.mk",
+      "TuzaChallenge.SevenOn",
+      "TuzaChallenge.sevenRows",
+      "TuzaChallenge.LPRow",
+      "TuzaChallenge.Feasible",
+      "TuzaChallenge.sixRows",
+      "TuzaChallenge.Row4depth",
+      "TuzaChallenge.Row4wang",
+      "TuzaChallenge.Row2h",
+      "TuzaChallenge.Row3h",
+      "TuzaChallenge.Row4p",
+      "TuzaChallenge.IsLPMax",
+      "TuzaChallenge.PartitionRootExchange",
+      "TuzaChallenge.partitionMap",
+      "TuzaChallenge.RootExchange",
+      "TuzaChallenge.PartitionRootConfig",
+      "TuzaChallenge.RootConfig",
+      "TuzaChallenge.pageEdges",
+      "TuzaChallenge.PartitionNonPrivateExchange",
+      "TuzaChallenge.NonPrivateExchange",
+      "TuzaChallenge.PartitionNonPrivateConfig",
+      "TuzaChallenge.NonPrivateConfig"
+    ],
+    "domain_model_surface": [
+      "TuzaChallenge.nu",
+      "TuzaChallenge.graphTriangles",
+      "TuzaChallenge.graphEdges",
+      "TuzaChallenge.trianglesOn",
+      "TuzaChallenge.IsTriangle",
+      "TuzaChallenge.triangleEdges",
+      "TuzaChallenge.IsPacking",
+      "TuzaChallenge.tau",
+      "TuzaChallenge.IsCover",
+      "TuzaChallenge.triangleBearingComponents",
+      "TuzaChallenge.IsValidInfiniteHierarchyPoint8129",
+      "TuzaChallenge.bluePrefix",
+      "TuzaChallenge.IsValidInfiniteHierarchyPoint",
+      "TuzaChallenge.disjointK4",
+      "TuzaChallenge.disjointCopy",
+      "TuzaChallenge.disjointK5",
+      "TuzaChallenge.privateRedPages",
+      "TuzaChallenge.blueEdges",
+      "TuzaChallenge.support",
+      "TuzaChallenge.residual",
+      "TuzaChallenge.IsMaximumPacking",
+      "TuzaChallenge.gadgetGraph",
+      "TuzaChallenge.gadgetBlue",
+      "TuzaChallenge.bluePairs",
+      "TuzaChallenge.gadgetRed",
+      "TuzaChallenge.redPairs",
+      "TuzaChallenge.Certifies",
+      "TuzaChallenge.Row6c",
+      "TuzaChallenge.Row6b",
+      "TuzaChallenge.Row6a",
+      "TuzaChallenge.Row5dd",
+      "TuzaChallenge.Row5",
+      "TuzaChallenge.Row4dd",
+      "TuzaChallenge.Row3",
+      "TuzaChallenge.FiniteLPBase",
       "TuzaChallenge.SevenOn",
       "TuzaChallenge.sevenRows",
       "TuzaChallenge.LPRow",
@@ -1992,22 +2050,6 @@
       {
         "axioms": [
           "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.RootConfig",
-          "TuzaChallenge.RootConfig._proof_1",
-          "TuzaChallenge.pageEdges"
-        ],
-        "name": "TuzaChallenge.RootConfig.eq_1",
-        "statement": "∀ {V : Type u_2} [inst : DecidableEq V] (g : Fin 9 → V), TuzaChallenge.RootConfig g = ({g 0, g 1, g 2, g 3, g 4}.card = 5 ∧ {g 5, g 6, g 7, g 8}.card = 4 ∧ {s(g 0, g 1), s(g 5, g 6), s(g 7, g 8)}.card = 3 ∧ (TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 3) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 8)).card = 8 ∧ Disjoint (TuzaChallenge.pageEdges (g 0) (g 1) (g 4)) (TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7)) ∧ Disjoint {s(g 0, g 1), s(g 5, g 6), s(g 7, g 8)} (TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 3) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 8) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 4)) ∧ s(g 2, g 3) ∈ TuzaChallenge.pageEdges (g 5) (g 6) (g 7))"
-      },
-      {
-        "axioms": [
-          "propext",
           "Quot.sound"
         ],
         "bad_axioms": [],
@@ -2126,20 +2168,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "TuzaChallenge.triangleBearingComponents"
-        ],
-        "name": "TuzaChallenge.triangleBearingComponents.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V), TuzaChallenge.triangleBearingComponents G = {C ∈ Finset.image G.connectedComponentMk Finset.univ | ∃ (u : V) (v : V) (w : V), G.Adj u v ∧ G.Adj u w ∧ G.Adj v w ∧ G.connectedComponentMk u = C}"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "TuzaChallenge.tau"
         ],
         "name": "TuzaSanity.sanity_tau_bot",
@@ -2152,33 +2180,6 @@
         "constants": [],
         "name": "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
         "statement": "∃ (_k : ℕ), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.bluePrefix"
-        ],
-        "name": "TuzaChallenge.bluePrefix.eq_1",
-        "statement": "∀ (p : ℕ → ℚ) (r : ℕ), TuzaChallenge.bluePrefix p r = ∑ j ∈ Finset.range r, 2 * p j"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.pageEdges"
-        ],
-        "name": "TuzaChallenge.pageEdges.eq_1",
-        "statement": "∀ {V : Type u_2} [inst : DecidableEq V] (u v x : V), TuzaChallenge.pageEdges u v x = {s(u, x), s(v, x)}"
       },
       {
         "axioms": [
@@ -2276,19 +2277,6 @@
       {
         "axioms": [
           "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaSanity.p8129"
-        ],
-        "name": "TuzaSanity.p8129.eq_1",
-        "statement": "TuzaSanity.p8129 0 = 6"
-      },
-      {
-        "axioms": [
-          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -2313,20 +2301,6 @@
         ],
         "name": "TuzaSanity.infinite_depth_lp_81_29_primal_unique_nonvacuous",
         "statement": "∃ (n : ℚ) (t : ℚ) (a : ℚ) (m : ℚ) (b : ℚ) (h_hat : ℚ) (h0 : ℚ) (p : ℕ → ℚ) (u : ℕ → ℚ) (_ : TuzaChallenge.IsValidInfiniteHierarchyPoint8129 n t a m b h_hat h0 p u) (_ : t = 81 / 29 * n), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.support"
-        ],
-        "name": "TuzaChallenge.support.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (P : Finset (Finset (Sym2 V))), TuzaChallenge.support P = P.biUnion id"
       },
       {
         "axioms": [
@@ -2502,22 +2476,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.RootExchange",
-          "TuzaChallenge.triangleEdges",
-          "TuzaChallenge.RootConfig._proof_1"
-        ],
-        "name": "TuzaChallenge.RootExchange.eq_1",
-        "statement": "∀ {V : Type u_2} [inst : DecidableEq V] (g : Fin 9 → V), TuzaChallenge.RootExchange g = (Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 7) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 7) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 6) (g 7) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 6) (g 7) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 7) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 7) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 6) (g 7) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 6) (g 7) (g 8)))"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "TuzaChallenge.gadgetBlue"
@@ -2598,35 +2556,6 @@
       {
         "axioms": [
           "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaSanity.u8129"
-        ],
-        "name": "TuzaSanity.u8129.eq_2",
-        "statement": "∀ (n : ℕ), TuzaSanity.u8129 n.succ = 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.graphTriangles",
-          "TuzaChallenge.trianglesOn",
-          "TuzaChallenge.graphEdges"
-        ],
-        "name": "TuzaChallenge.graphTriangles.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V), TuzaChallenge.graphTriangles G = TuzaChallenge.trianglesOn (TuzaChallenge.graphEdges G)"
-      },
-      {
-        "axioms": [
-          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -2678,46 +2607,9 @@
         ],
         "bad_axioms": [],
         "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.LPRow",
-          "TuzaChallenge.sevenRows",
-          "TuzaChallenge.Row3",
-          "TuzaChallenge.Row4dd",
-          "TuzaChallenge.Row5",
-          "TuzaChallenge.Row5dd",
-          "TuzaChallenge.Row6a",
-          "TuzaChallenge.Row6b",
-          "TuzaChallenge.Row6c"
-        ],
-        "name": "TuzaChallenge.sevenRows.eq_1",
-        "statement": "TuzaChallenge.sevenRows = [TuzaChallenge.Row3, TuzaChallenge.Row4dd, TuzaChallenge.Row5, TuzaChallenge.Row5dd, TuzaChallenge.Row6a, TuzaChallenge.Row6b, TuzaChallenge.Row6c]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
         "constants": [],
         "name": "TuzaSanity.tuza_bound_nonvacuous",
         "statement": "∃ (V : Type) (x : Fintype V) (x : DecidableEq V) (x : SimpleGraph V), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.trianglesOn",
-          "TuzaChallenge.IsTriangle"
-        ],
-        "name": "TuzaChallenge.trianglesOn.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (A : Finset (Sym2 V)), TuzaChallenge.trianglesOn A = {T : Finset (Sym2 V) | TuzaChallenge.IsTriangle T ∧ T ⊆ A}"
       },
       {
         "axioms": [
@@ -3232,19 +3124,6 @@
       {
         "axioms": [
           "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaSanity.p8129"
-        ],
-        "name": "TuzaSanity.p8129.eq_2",
-        "statement": "∀ (n : ℕ), TuzaSanity.p8129 n.succ = 0"
-      },
-      {
-        "axioms": [
-          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -3315,20 +3194,6 @@
       {
         "axioms": [
           "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.residual"
-        ],
-        "name": "TuzaChallenge.residual.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (F : Finset (Finset (Sym2 V))) (C : Finset (Sym2 V)), TuzaChallenge.residual F C = {T ∈ F | Disjoint T C}"
-      },
-      {
-        "axioms": [
-          "propext",
           "Quot.sound"
         ],
         "bad_axioms": [],
@@ -3366,20 +3231,6 @@
         ],
         "name": "TuzaSanity.sanity_disjointCopy_pos",
         "statement": "(TuzaChallenge.disjointCopy 2 ⊤).Adj (0, 0) (0, 1)"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.privateRedPages"
-        ],
-        "name": "TuzaChallenge.privateRedPages.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (F : Finset (Finset (Sym2 V))) (R : Finset (Sym2 V)) (P : Finset (Finset (Sym2 V))), TuzaChallenge.privateRedPages F R P = {T ∈ P | ∀ U ∈ F, U ∩ R = T ∩ R → U = T}"
       },
       {
         "axioms": [
@@ -3492,19 +3343,6 @@
       {
         "axioms": [
           "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.triangleEdges"
-        ],
-        "name": "TuzaChallenge.triangleEdges.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : DecidableEq V] (u v w : V), TuzaChallenge.triangleEdges u v w = {s(u, v), s(u, w), s(v, w)}"
-      },
-      {
-        "axioms": [
-          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -3573,19 +3411,6 @@
       {
         "axioms": [
           "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaSanity.u8129"
-        ],
-        "name": "TuzaSanity.u8129.eq_1",
-        "statement": "TuzaSanity.u8129 0 = 6"
-      },
-      {
-        "axioms": [
-          "propext",
           "Classical.choice",
           "Quot.sound"
         ],
@@ -3596,22 +3421,6 @@
         ],
         "name": "TuzaSanity.sanity_bluePrefix_neg",
         "statement": "TuzaChallenge.bluePrefix (fun (x : ℕ) => 3) 2 ≠ 6"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.NonPrivateExchange",
-          "TuzaChallenge.triangleEdges",
-          "TuzaChallenge.NonPrivateConfig._proof_1"
-        ],
-        "name": "TuzaChallenge.NonPrivateExchange.eq_1",
-        "statement": "∀ {V : Type u_2} [inst : DecidableEq V] (g : Fin 10 → V), TuzaChallenge.NonPrivateExchange g = (Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 9)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 9)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 8)) ∨ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 1) (g 2) (g 3)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 9)) ∧ Disjoint (TuzaChallenge.triangleEdges (g 0) (g 1) (g 4)) (TuzaChallenge.triangleEdges (g 5) (g 6) (g 9)))"
       },
       {
         "axioms": [
@@ -3718,22 +3527,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.NonPrivateConfig",
-          "TuzaChallenge.NonPrivateConfig._proof_1",
-          "TuzaChallenge.pageEdges"
-        ],
-        "name": "TuzaChallenge.NonPrivateConfig.eq_1",
-        "statement": "∀ {V : Type u_2} [inst : DecidableEq V] (g : Fin 10 → V), TuzaChallenge.NonPrivateConfig g = ({g 0, g 1, g 2, g 3, g 4}.card = 5 ∧ {g 5, g 6, g 7, g 8, g 9}.card = 5 ∧ s(g 0, g 1) ≠ s(g 5, g 6) ∧ (TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 3) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 8)).card = 8 ∧ Disjoint (TuzaChallenge.pageEdges (g 0) (g 1) (g 4)) (TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7)) ∧ Disjoint (TuzaChallenge.pageEdges (g 5) (g 6) (g 9)) (TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7)) ∧ s(g 0, g 1) ∉ TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 3) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 8) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 4) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 9) ∧ s(g 5, g 6) ∉ TuzaChallenge.pageEdges (g 0) (g 1) (g 2) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 7) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 3) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 8) ∪ TuzaChallenge.pageEdges (g 0) (g 1) (g 4) ∪ TuzaChallenge.pageEdges (g 5) (g 6) (g 9) ∧ s(g 2, g 3) ∈ TuzaChallenge.pageEdges (g 5) (g 6) (g 7))"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "TuzaChallenge.nu"
@@ -3750,38 +3543,11 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "TuzaChallenge.graphEdges"
-        ],
-        "name": "TuzaChallenge.graphEdges.eq_1",
-        "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V), TuzaChallenge.graphEdges G = G.edgeSet.toFinset"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "TuzaChallenge.RootConfig",
           "TuzaSanity.g9"
         ],
         "name": "TuzaSanity.sanity_RootConfig_pos",
         "statement": "TuzaChallenge.RootConfig TuzaSanity.g9"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "TuzaChallenge.IsTriangle"
-        ],
-        "name": "TuzaChallenge.IsTriangle.congr_simp",
-        "statement": "∀ {V : Type u_1} {inst : DecidableEq V} [inst_1 : DecidableEq V] (T T_1 : Finset (Sym2 V)), T = T_1 → TuzaChallenge.IsTriangle T = TuzaChallenge.IsTriangle T_1"
       },
       {
         "axioms": [
@@ -4031,13 +3797,131 @@
         "name": "TuzaSanity.sanity_NonPrivateConfig_neg",
         "statement": "¬TuzaChallenge.NonPrivateConfig fun (x : Fin 10) => 0"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "TuzaSanity.sanity_Certifies_pos",
+        "TuzaSanity.sanity_Feasible_pos",
+        "TuzaSanity.sanity_FiniteLPBase_pos",
+        "TuzaSanity.sanity_IsCover_pos",
+        "TuzaSanity.sanity_IsLPMax_pos",
+        "TuzaSanity.sanity_IsMaximumPacking_pos",
+        "TuzaSanity.sanity_IsPacking_pos",
+        "TuzaSanity.sanity_IsTriangle_pos",
+        "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_pos",
+        "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_pos",
+        "TuzaSanity.sanity_NonPrivateConfig_pos",
+        "TuzaSanity.sanity_NonPrivateExchange_pos",
+        "TuzaSanity.sanity_PartitionNonPrivateConfig_pos",
+        "TuzaSanity.sanity_PartitionNonPrivateExchange_pos",
+        "TuzaSanity.sanity_PartitionRootConfig_pos",
+        "TuzaSanity.sanity_PartitionRootExchange_pos",
+        "TuzaSanity.sanity_RootConfig_pos",
+        "TuzaSanity.sanity_RootExchange_pos",
+        "TuzaSanity.sanity_Row2h_pos",
+        "TuzaSanity.sanity_Row3_pos",
+        "TuzaSanity.sanity_Row3h_pos",
+        "TuzaSanity.sanity_Row4dd_pos",
+        "TuzaSanity.sanity_Row4depth_pos",
+        "TuzaSanity.sanity_Row4p_pos",
+        "TuzaSanity.sanity_Row4wang_pos",
+        "TuzaSanity.sanity_Row5_pos",
+        "TuzaSanity.sanity_Row5dd_pos",
+        "TuzaSanity.sanity_Row6a_pos",
+        "TuzaSanity.sanity_Row6b_pos",
+        "TuzaSanity.sanity_Row6c_pos",
+        "TuzaSanity.sanity_SevenOn_pos",
+        "TuzaSanity.sanity_blueEdges_pos",
+        "TuzaSanity.sanity_bluePairs_pos",
+        "TuzaSanity.sanity_bluePrefix_pos",
+        "TuzaSanity.sanity_disjointCopy_pos",
+        "TuzaSanity.sanity_disjointK4_pos",
+        "TuzaSanity.sanity_disjointK5_pos",
+        "TuzaSanity.sanity_gadgetBlue_pos",
+        "TuzaSanity.sanity_gadgetGraph_pos",
+        "TuzaSanity.sanity_gadgetRed_pos",
+        "TuzaSanity.sanity_graphEdges_pos",
+        "TuzaSanity.sanity_graphTriangles_pos",
+        "TuzaSanity.sanity_nu_bot",
+        "TuzaSanity.sanity_nu_pos",
+        "TuzaSanity.sanity_pageEdges_pos",
+        "TuzaSanity.sanity_partitionMap_pos",
+        "TuzaSanity.sanity_privateRedPages_pos",
+        "TuzaSanity.sanity_redPairs_pos",
+        "TuzaSanity.sanity_residual_pos",
+        "TuzaSanity.sanity_sevenRows_pos",
+        "TuzaSanity.sanity_sixRows_pos",
+        "TuzaSanity.sanity_support_pos",
+        "TuzaSanity.sanity_tau_bot",
+        "TuzaSanity.sanity_tau_pos",
+        "TuzaSanity.sanity_triangleBearingComponents_pos",
+        "TuzaSanity.sanity_triangleEdges_pos",
+        "TuzaSanity.sanity_trianglesOn_pos"
+      ],
+      "negative": [
+        "TuzaSanity.sanity_Certifies_neg",
+        "TuzaSanity.sanity_Feasible_neg",
+        "TuzaSanity.sanity_FiniteLPBase_neg",
+        "TuzaSanity.sanity_IsCover_neg",
+        "TuzaSanity.sanity_IsLPMax_neg",
+        "TuzaSanity.sanity_IsMaximumPacking_neg",
+        "TuzaSanity.sanity_IsPacking_neg",
+        "TuzaSanity.sanity_IsTriangle_neg",
+        "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_neg",
+        "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_neg",
+        "TuzaSanity.sanity_NonPrivateConfig_neg",
+        "TuzaSanity.sanity_NonPrivateExchange_neg",
+        "TuzaSanity.sanity_PartitionNonPrivateConfig_neg",
+        "TuzaSanity.sanity_PartitionNonPrivateExchange_neg",
+        "TuzaSanity.sanity_PartitionRootConfig_neg",
+        "TuzaSanity.sanity_PartitionRootExchange_neg",
+        "TuzaSanity.sanity_RootConfig_neg",
+        "TuzaSanity.sanity_RootExchange_neg",
+        "TuzaSanity.sanity_Row2h_neg",
+        "TuzaSanity.sanity_Row3_neg",
+        "TuzaSanity.sanity_Row3h_neg",
+        "TuzaSanity.sanity_Row4dd_neg",
+        "TuzaSanity.sanity_Row4depth_neg",
+        "TuzaSanity.sanity_Row4p_neg",
+        "TuzaSanity.sanity_Row4wang_neg",
+        "TuzaSanity.sanity_Row5_neg",
+        "TuzaSanity.sanity_Row5dd_neg",
+        "TuzaSanity.sanity_Row6a_neg",
+        "TuzaSanity.sanity_Row6b_neg",
+        "TuzaSanity.sanity_Row6c_neg",
+        "TuzaSanity.sanity_SevenOn_neg",
+        "TuzaSanity.sanity_blueEdges_neg",
+        "TuzaSanity.sanity_bluePairs_neg",
+        "TuzaSanity.sanity_bluePrefix_neg",
+        "TuzaSanity.sanity_disjointCopy_neg",
+        "TuzaSanity.sanity_disjointK4_neg",
+        "TuzaSanity.sanity_disjointK5_neg",
+        "TuzaSanity.sanity_gadgetBlue_neg",
+        "TuzaSanity.sanity_gadgetGraph_neg",
+        "TuzaSanity.sanity_gadgetRed_neg",
+        "TuzaSanity.sanity_graphEdges_neg",
+        "TuzaSanity.sanity_graphTriangles_neg",
+        "TuzaSanity.sanity_nu_neg",
+        "TuzaSanity.sanity_pageEdges_neg",
+        "TuzaSanity.sanity_partitionMap_neg",
+        "TuzaSanity.sanity_privateRedPages_neg",
+        "TuzaSanity.sanity_redPairs_neg",
+        "TuzaSanity.sanity_residual_neg",
+        "TuzaSanity.sanity_sevenRows_neg",
+        "TuzaSanity.sanity_sixRows_neg",
+        "TuzaSanity.sanity_support_neg",
+        "TuzaSanity.sanity_tau_neg",
+        "TuzaSanity.sanity_triangleBearingComponents_neg",
+        "TuzaSanity.sanity_triangleEdges_neg",
+        "TuzaSanity.sanity_trianglesOn_neg"
+      ]
+    }
   },
   "target": "TuzaBound",
   "spec_file": "Challenge.lean",
   "sanity_file": "TuzaBound/Sanity.lean",
   "source_files": 37,
-  "sources_sha256": "0705d601890764a0a4efc0f6bcbf163e41d786ab0beda16363809ab2afb9cae8",
+  "sources_sha256": "b9a5e4269e9664d73518b05ae006b89ee621c74d9c2bcaebaab60ff4997dbf28",
   "per_file_sha256": {
     "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
     "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
@@ -4075,10 +3959,10 @@
     "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
     "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
     "TuzaBound/TwoBookPartitions.lean": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44",
-    "TuzaBound/Verify.lean": "7d8a958820a5bcef7817e45e18c82ba3ff6191aa6d29d77ef9fee6983f366682"
+    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4"
   },
   "inputs_sha256": {
-    "TuzaBound/Verify.lean": "7d8a958820a5bcef7817e45e18c82ba3ff6191aa6d29d77ef9fee6983f366682",
+    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
     "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
     "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
     "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
@@ -7040,152 +6924,143 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "TuzaSanity.graphTriangles_K3",
-      "TuzaSanity.graphTriangles_bot3",
-      "TuzaSanity.bluePrefix_p8129_succ",
-      "TuzaSanity.sanity_triangleEdges_pos",
-      "TuzaSanity.sanity_triangleEdges_neg",
-      "TuzaSanity.sanity_IsTriangle_pos",
-      "TuzaSanity.sanity_IsTriangle_neg",
-      "TuzaSanity.sanity_trianglesOn_pos",
-      "TuzaSanity.sanity_trianglesOn_neg",
-      "TuzaSanity.sanity_graphEdges_pos",
-      "TuzaSanity.sanity_graphEdges_neg",
-      "TuzaSanity.sanity_graphTriangles_pos",
-      "TuzaSanity.sanity_graphTriangles_neg",
-      "TuzaSanity.sanity_IsPacking_pos",
-      "TuzaSanity.sanity_IsPacking_neg",
-      "TuzaSanity.sanity_IsCover_pos",
-      "TuzaSanity.sanity_IsCover_neg",
-      "TuzaSanity.sanity_nu_pos",
-      "TuzaSanity.sanity_nu_neg",
+      "TuzaSanity.sanity_Row4wang_pos",
+      "TuzaSanity.sanity_Row2h_neg",
       "TuzaSanity.sanity_nu_bot",
-      "TuzaSanity.sanity_tau_pos",
-      "TuzaSanity.sanity_tau_neg",
+      "TuzaSanity.sanity_IsPacking_neg",
+      "TuzaSanity.sanity_Row6c_neg",
+      "TuzaSanity.sanity_Row5dd_neg",
+      "TuzaSanity.sanity_Row4wang_neg",
+      "TuzaSanity.sanity_partitionMap_neg",
+      "TuzaSanity.sanity_IsCover_pos",
+      "TuzaSanity.sanity_PartitionRootExchange_pos",
+      "TuzaSanity.sanity_triangleEdges_neg",
+      "TuzaSanity.sanity_FiniteLPBase_pos",
+      "TuzaSanity.cor_strict_nonvacuous",
+      "TuzaSanity.sanity_PartitionNonPrivateConfig_pos",
+      "TuzaSanity.sanity_Row6c_pos",
       "TuzaSanity.sanity_tau_bot",
-      "TuzaSanity.sanity_triangleBearingComponents_pos",
-      "TuzaSanity.sanity_triangleBearingComponents_neg",
-      "TuzaSanity.sanity_support_pos",
-      "TuzaSanity.sanity_support_neg",
-      "TuzaSanity.sanity_IsMaximumPacking_pos",
-      "TuzaSanity.sanity_IsMaximumPacking_neg",
-      "TuzaSanity.sanity_residual_pos",
-      "TuzaSanity.sanity_residual_neg",
-      "TuzaSanity.sanity_blueEdges_pos",
+      "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
+      "TuzaSanity.sanity_Row6b_neg",
+      "TuzaSanity.sanity_Row4depth_neg",
+      "TuzaSanity.sanity_Row6a_pos",
+      "TuzaSanity.sanity_Certifies_neg",
+      "TuzaSanity.sanity_PartitionRootConfig_pos",
+      "TuzaSanity.sanity_Row4p_pos",
+      "TuzaSanity.nu_disjointK4_nonvacuous",
+      "TuzaSanity.sanity_Row3_neg",
+      "TuzaSanity.infinite_depth_lp_81_29_primal_unique_nonvacuous",
+      "TuzaSanity.sanity_redPairs_neg",
+      "TuzaSanity.sanity_pageEdges_pos",
+      "TuzaSanity.sanity_graphTriangles_neg",
+      "TuzaSanity.sanity_Row6a_neg",
+      "TuzaSanity.tau_disjointK5_nonvacuous",
+      "TuzaSanity.tuza_tight_disjointK5_nonvacuous",
+      "TuzaSanity.sanity_PartitionRootExchange_neg",
+      "TuzaSanity.sanity_gadgetRed_pos",
+      "TuzaSanity.tau_disjointK4_nonvacuous",
       "TuzaSanity.sanity_blueEdges_neg",
+      "TuzaSanity.sanity_SevenRowLP_neg",
+      "TuzaSanity.sanity_trianglesOn_neg",
+      "TuzaSanity.sanity_gadgetGraph_neg",
+      "TuzaSanity.sanity_gadgetBlue_neg",
+      "TuzaSanity.sanity_residual_neg",
+      "TuzaSanity.exists_small_triangle_transversal_81_29_nonvacuous",
+      "TuzaSanity.sanity_IsMaximumPacking_pos",
+      "TuzaSanity.sanity_Row4depth_pos",
+      "TuzaSanity.exists_small_triangle_transversal_nonvacuous",
+      "TuzaSanity.sanity_IsLPMax_pos",
+      "TuzaSanity.sanity_SevenOn_neg",
+      "TuzaSanity.sanity_blueEdges_pos",
+      "TuzaSanity.tuza_bound_nonvacuous",
+      "TuzaSanity.sanity_triangleBearingComponents_neg",
+      "TuzaSanity.sanity_Row4dd_pos",
+      "TuzaSanity.sanity_Row2h_pos",
+      "TuzaSanity.sanity_bluePairs_neg",
+      "TuzaSanity.sanity_NonPrivateConfig_pos",
+      "TuzaSanity.sanity_sevenRows_neg",
+      "TuzaSanity.sanity_IsCover_neg",
+      "TuzaSanity.sanity_NonPrivateExchange_neg",
+      "TuzaSanity.sanity_IsPacking_pos",
+      "TuzaSanity.sanity_bluePairs_pos",
+      "TuzaSanity.sanity_gadgetGraph_pos",
+      "TuzaSanity.sanity_support_pos",
+      "TuzaSanity.sanity_Row5_neg",
+      "TuzaSanity.sanity_triangleEdges_pos",
+      "TuzaSanity.sanity_Certifies_pos",
+      "TuzaSanity.tuza_bound_nat_nonvacuous",
+      "TuzaSanity.sanity_disjointK5_neg",
+      "TuzaSanity.sanity_Row6b_pos",
+      "TuzaSanity.sanity_PartitionNonPrivateExchange_pos",
+      "TuzaSanity.sanity_gadgetBlue_pos",
+      "TuzaSanity.sanity_Row5dd_pos",
+      "TuzaSanity.sanity_sixRows_neg",
+      "TuzaSanity.sanity_residual_pos",
+      "TuzaSanity.sanity_disjointCopy_neg",
+      "TuzaSanity.sanity_RootExchange_neg",
       "TuzaSanity.sanity_privateRedPages_pos",
-      "TuzaSanity.sanity_privateRedPages_neg",
-      "TuzaSanity.sanity_bluePrefix_pos",
-      "TuzaSanity.sanity_bluePrefix_neg",
-      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_pos",
+      "TuzaSanity.nu_disjointK5_nonvacuous",
+      "TuzaSanity.sanity_SixRowLP_pos",
+      "TuzaSanity.sanity_RootConfig_neg",
+      "TuzaSanity.sanity_Feasible_pos",
+      "TuzaSanity.sanity_tau_pos",
+      "TuzaSanity.sanity_Row4dd_neg",
+      "TuzaSanity.sanity_graphTriangles_pos",
+      "TuzaSanity.sanity_Row3h_pos",
+      "TuzaSanity.sanity_disjointK5_pos",
+      "TuzaSanity.sanity_trianglesOn_pos",
+      "TuzaSanity.sanity_PartitionNonPrivateConfig_neg",
+      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_neg",
       "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_neg",
       "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_pos",
-      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_neg",
+      "TuzaSanity.sanity_support_neg",
+      "TuzaSanity.sanity_partitionMap_pos",
+      "TuzaSanity.sanity_SevenOn_pos",
       "TuzaSanity.sanity_disjointCopy_pos",
-      "TuzaSanity.sanity_disjointCopy_neg",
+      "TuzaSanity.dual_certificate_81_29_unique_nonvacuous",
+      "TuzaSanity.sanity_graphEdges_neg",
+      "TuzaSanity.sanity_SevenRowLP_pos",
+      "TuzaSanity.sanity_gadgetRed_neg",
+      "TuzaSanity.sanity_bluePrefix_pos",
+      "TuzaSanity.tuza_bound_81_29_components_nonvacuous",
+      "TuzaSanity.sanity_Row3h_neg",
+      "TuzaSanity.sanity_redPairs_pos",
       "TuzaSanity.sanity_disjointK4_pos",
-      "TuzaSanity.sanity_disjointK4_neg",
-      "TuzaSanity.sanity_disjointK5_pos",
-      "TuzaSanity.sanity_disjointK5_neg",
-      "TuzaSanity.sanity_FiniteLPBase_pos",
+      "TuzaSanity.tuza_bound_81_29_nat_nonvacuous",
+      "TuzaSanity.sanity_pageEdges_neg",
       "TuzaSanity.sanity_FiniteLPBase_neg",
       "TuzaSanity.sanity_Row3_pos",
-      "TuzaSanity.sanity_Row3_neg",
-      "TuzaSanity.sanity_Row4dd_pos",
-      "TuzaSanity.sanity_Row4dd_neg",
-      "TuzaSanity.sanity_Row5_pos",
-      "TuzaSanity.sanity_Row5_neg",
-      "TuzaSanity.sanity_Row5dd_pos",
-      "TuzaSanity.sanity_Row5dd_neg",
-      "TuzaSanity.sanity_Row6a_pos",
-      "TuzaSanity.sanity_Row6a_neg",
-      "TuzaSanity.sanity_Row6b_pos",
-      "TuzaSanity.sanity_Row6b_neg",
-      "TuzaSanity.sanity_Row6c_pos",
-      "TuzaSanity.sanity_Row6c_neg",
-      "TuzaSanity.sanity_Row4p_pos",
-      "TuzaSanity.sanity_Row4p_neg",
-      "TuzaSanity.sanity_Row3h_pos",
-      "TuzaSanity.sanity_Row3h_neg",
-      "TuzaSanity.sanity_Row2h_pos",
-      "TuzaSanity.sanity_Row2h_neg",
-      "TuzaSanity.sanity_Row4wang_pos",
-      "TuzaSanity.sanity_Row4wang_neg",
-      "TuzaSanity.sanity_Row4depth_pos",
-      "TuzaSanity.sanity_Row4depth_neg",
-      "TuzaSanity.sanity_SevenRowLP_pos",
-      "TuzaSanity.sanity_SevenRowLP_neg",
-      "TuzaSanity.sanity_SixRowLP_pos",
-      "TuzaSanity.sanity_SixRowLP_neg",
-      "TuzaSanity.sanity_sixRows_pos",
-      "TuzaSanity.sanity_sixRows_neg",
-      "TuzaSanity.sanity_sevenRows_pos",
-      "TuzaSanity.sanity_sevenRows_neg",
-      "TuzaSanity.sanity_Feasible_pos",
-      "TuzaSanity.sanity_Feasible_neg",
-      "TuzaSanity.sanity_IsLPMax_pos",
-      "TuzaSanity.sanity_IsLPMax_neg",
-      "TuzaSanity.sanity_SevenOn_pos",
-      "TuzaSanity.sanity_SevenOn_neg",
-      "TuzaSanity.sanity_Certifies_pos",
-      "TuzaSanity.sanity_Certifies_neg",
-      "TuzaSanity.sanity_redPairs_pos",
-      "TuzaSanity.sanity_redPairs_neg",
-      "TuzaSanity.sanity_bluePairs_pos",
-      "TuzaSanity.sanity_bluePairs_neg",
-      "TuzaSanity.sanity_gadgetRed_pos",
-      "TuzaSanity.sanity_gadgetRed_neg",
-      "TuzaSanity.sanity_gadgetBlue_pos",
-      "TuzaSanity.sanity_gadgetBlue_neg",
-      "TuzaSanity.sanity_gadgetGraph_pos",
-      "TuzaSanity.sanity_gadgetGraph_neg",
-      "TuzaSanity.sanity_pageEdges_pos",
-      "TuzaSanity.sanity_pageEdges_neg",
-      "TuzaSanity.sanity_NonPrivateConfig_pos",
-      "TuzaSanity.sanity_NonPrivateConfig_neg",
-      "TuzaSanity.sanity_NonPrivateExchange_pos",
-      "TuzaSanity.sanity_NonPrivateExchange_neg",
-      "TuzaSanity.sanity_RootConfig_pos",
-      "TuzaSanity.sanity_RootConfig_neg",
-      "TuzaSanity.sanity_RootExchange_pos",
-      "TuzaSanity.sanity_RootExchange_neg",
-      "TuzaSanity.sanity_partitionMap_pos",
-      "TuzaSanity.sanity_partitionMap_neg",
-      "TuzaSanity.pageEdges_map_sanity",
-      "TuzaSanity.triangleEdges_map_sanity",
-      "TuzaSanity.nonPrivateConfig_comp_iff_sanity",
-      "TuzaSanity.nonPrivateExchange_comp_iff_sanity",
-      "TuzaSanity.rootConfig_comp_iff_sanity",
-      "TuzaSanity.rootExchange_comp_iff_sanity",
-      "TuzaSanity.sanity_PartitionNonPrivateConfig_pos",
-      "TuzaSanity.sanity_PartitionNonPrivateConfig_neg",
-      "TuzaSanity.sanity_PartitionNonPrivateExchange_pos",
+      "TuzaSanity.sanity_bluePrefix_neg",
+      "TuzaSanity.sanity_IsMaximumPacking_neg",
       "TuzaSanity.sanity_PartitionNonPrivateExchange_neg",
-      "TuzaSanity.sanity_PartitionRootConfig_pos",
-      "TuzaSanity.sanity_PartitionRootConfig_neg",
-      "TuzaSanity.sanity_PartitionRootExchange_pos",
-      "TuzaSanity.sanity_PartitionRootExchange_neg",
-      "TuzaSanity.tuza_bound_81_29_nat_nonvacuous",
+      "TuzaSanity.sanity_NonPrivateExchange_pos",
+      "TuzaSanity.sanity_tau_neg",
       "TuzaSanity.tuza_bound_81_29_nonvacuous",
-      "TuzaSanity.exists_small_triangle_transversal_81_29_nonvacuous",
+      "TuzaSanity.sanity_IsTriangle_pos",
+      "TuzaSanity.sanity_nu_pos",
+      "TuzaSanity.sanity_nu_neg",
+      "TuzaSanity.sanity_RootConfig_pos",
+      "TuzaSanity.sanity_triangleBearingComponents_pos",
+      "TuzaSanity.sanity_SixRowLP_neg",
+      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_pos",
+      "TuzaSanity.sanity_IsLPMax_neg",
+      "TuzaSanity.sanity_PartitionRootConfig_neg",
       "TuzaSanity.tuza_bound_81_29_strict_nonvacuous",
-      "TuzaSanity.tuza_bound_81_29_components_nonvacuous",
-      "TuzaSanity.cor_strict_nonvacuous",
-      "TuzaSanity.tuza_bound_nat_nonvacuous",
-      "TuzaSanity.tuza_bound_nonvacuous",
-      "TuzaSanity.exists_small_triangle_transversal_nonvacuous",
-      "TuzaSanity.infinite_depth_lp_81_29_primal_unique_nonvacuous",
-      "TuzaSanity.dual_certificate_81_29_unique_nonvacuous",
-      "TuzaSanity.nu_disjointK4_nonvacuous",
-      "TuzaSanity.tau_disjointK4_nonvacuous",
-      "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-      "TuzaSanity.nu_disjointK5_nonvacuous",
-      "TuzaSanity.tau_disjointK5_nonvacuous",
-      "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
+      "TuzaSanity.sanity_RootExchange_pos",
+      "TuzaSanity.sanity_Row4p_neg",
+      "TuzaSanity.sanity_Row5_pos",
+      "TuzaSanity.sanity_sevenRows_pos",
+      "TuzaSanity.sanity_sixRows_pos",
+      "TuzaSanity.sanity_IsTriangle_neg",
+      "TuzaSanity.sanity_Feasible_neg",
+      "TuzaSanity.sanity_privateRedPages_neg",
+      "TuzaSanity.sanity_disjointK4_neg",
+      "TuzaSanity.sanity_graphEdges_pos",
+      "TuzaSanity.sanity_NonPrivateConfig_neg"
     ],
     "nonvacuous_witnesses": 17,
-    "positive_tests": 82,
-    "negative_tests": 43,
+    "positive_tests": 57,
+    "negative_tests": 55,
     "errors": []
   }
 }

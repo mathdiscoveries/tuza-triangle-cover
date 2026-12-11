@@ -40,6 +40,11 @@
       "identifier": "https://doi.org/10.1016/S0012-365X(98)00183-6",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0963548316000067",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

@@ -4,26 +4,35 @@
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "e68009ac05c459e84be2353a1ff20a2aa1c53a20cc60abaa3aa6ae38c5ec7972",
-      "source_lines": 92,
-      "reader_sha256": "4da8f68a8ea80c4b6e19e90dad97532cc44d0f3a226cdd66e15569b0091f791b",
-      "reader_lines": 94,
+      "source_sha256": "443994d26f4f37c52619067ea201dc1a1ef9bc604c9e805e9292b21a45caebe0",
+      "source_lines": 96,
+      "reader_sha256": "7003569ef9a66de61201e0c25b6e6a062e640221ac4c15063e081ae8c7577844",
+      "reader_lines": 98,
       "summary": "reader checksum note added"
     },
     {
+      "path": "TuzaBound/Verify.lean",
+      "source_sha256": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
+      "source_lines": 1004,
+      "reader_sha256": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
+      "reader_lines": 1004,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7d8a958820a5bcef7817e45e18c82ba3ff6191aa6d29d77ef9fee6983f366682"
+    },
+    {
       "path": "TuzaBound/fidelity.json",
-      "source_sha256": "c262184ab993f6114507ff28927be2165890502d88b98c3debd9c23139c8cba8",
+      "source_sha256": "f3209655e79569db21b3d0655900a5e367fc68a6f17ad805538e7fc01621f974",
       "source_lines": 472,
-      "reader_sha256": "abd86200d027932b3eb2138d039985fffd2bb6ab5a0a3d54ab1de2677ddf3f03",
+      "reader_sha256": "94fb63f4573d4c9a3955f8c2a3820a76e5d2142ac603a808497f901be36eba28",
       "reader_lines": 424,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "TuzaBound/receipt.json",
-      "source_sha256": "21feaf7d8df3ddab6b0c18bcb736bcc9f7d9909336b5ea419bb0e96cf598cc1b",
-      "source_lines": 7209,
-      "reader_sha256": "a4d37cec7bba57038698ab100b1fd8a0646bfa3d8be24e1f45d56200a016f965",
-      "reader_lines": 7191,
+      "source_sha256": "ded367f8c218ada784dcddd11cd240b373be73bb1fa4c67550b90e6090eb0506",
+      "source_lines": 7086,
+      "reader_sha256": "446dd2cc0e967447961639a7ed5973bd3d2ef0b31bc5419d1a3b76f5b16cf034",
+      "reader_lines": 7066,
       "summary": "standalone reader metadata export"
     }
   ]

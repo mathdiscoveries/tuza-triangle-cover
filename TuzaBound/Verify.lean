@@ -10,10 +10,13 @@ public import TuzaBound
 /-!
 # Kernel Type and Axiom Verification Audit for `TuzaBound`
 
-Verifies via `#check` and `#print axioms` that every public definition, structural lemma,
-intermediate cover bound, main theorem (`29 * tau G ≤ 81 * nu G`), non-vacuity witness
-on `K_4`, and Theorem 2(a) fixed-point recurrence in `TuzaBound` compiles cleanly and depends ONLY
-on Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
+Issues `681` explicit `#print axioms` queries and `261` `#check` type checks covering `701`
+distinct selected declarations across `TuzaBound` (all main theorems, structural lemmas,
+intermediate cover bounds, the `29 * tau G ≤ 81 * nu G` bound, non-vacuity witnesses on `K_4`,
+the Theorem 2(a) fixed-point recurrence, and selected core definitions; some auxiliary public
+definitions such as `TuzaBound.triangleEdges` and `TuzaBound.support` are not individually
+queried here) — checking that every queried declaration compiles cleanly and depends ONLY on
+Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), NEVER `sorryAx`,
 `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 

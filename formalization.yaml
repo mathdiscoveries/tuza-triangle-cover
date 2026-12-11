@@ -110,6 +110,18 @@ sources:
     location: "Graphs and Combinatorics 6 (1990), 373-380"
     relationship: background
     note: "Poses Tuza's conjecture tau(G) <= 2 * nu(G)."
+  - title: "Tuza's conjecture is asymptotically tight for dense graphs"
+    authors:
+      - "J. D. Baron"
+      - "Jeff Kahn"
+    id: "https://doi.org/10.1017/S0963548316000067"
+    type: paper
+    location: "Combinatorics, Probability and Computing 25 (2016), 645-667"
+    relationship: background
+    note: >-
+      Read in part (Introduction and Theorem 1.3 per the companion paper):
+      shows that for every alpha > 0, arbitrarily large dense graphs satisfy
+      tau > (1 - o(1)) |E| / 2 and nu < (1 + alpha) |E| / 4.
 
 related_formalizations:
   - id: "https://github.com/sichen-wang/tuza-lean"
@@ -147,12 +159,18 @@ automation:
       tool_setup: >-
         AI systems discovered the cover inequalities and formalized all 10 of 10
         main results in pure-kernel Lean 4 + Mathlib on top of Sichen Wang's
-        MIT-licensed tuza-lean library, with local kernel checks via lake build,
-        the Lean 4.35 kernel, TuzaBound/Verify.lean (681 explicit #print axioms
-        queries and 261 #check type checks), and TuzaBound/Sanity.lean (133
-        public sanity theorems plus 9 private helper theorems), packaged for
-        Palomar Comparator verification. Individual AI model identities and
-        versions are unrecorded in this archive (models: []).
+        MIT-licensed tuza-lean library, with local kernel checks via the default
+        lake build (TuzaBound, Challenge, Solution) together with separate
+        explicit checks lake build TuzaBound.Verify / lake env lean
+        TuzaBound/Verify.lean (681 explicit #print axioms queries and 261 #check
+        type checks covering 701 distinct selected declarations across
+        TuzaBound; some auxiliary public definitions such as
+        TuzaBound.triangleEdges and TuzaBound.support are not individually
+        queried) and lake build TuzaBound.Sanity / lake env lean
+        TuzaBound/Sanity.lean (133 public sanity theorems plus 9 private helper
+        theorems), packaged for Palomar Comparator verification. Individual AI
+        model identities and versions are unrecorded in this archive (models:
+        []).
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -164,8 +182,11 @@ automation:
     operation, and release curation; AI systems carried out mathematical
     discovery, Lean 4 formalization extending sichen-wang/tuza-lean, and
     workflow-internal statement-fidelity mapping; local mechanical checking was
-    performed by lake build, the Lean 4.35 kernel, TuzaBound/Verify.lean, and
-    TuzaBound/Sanity.lean, while Palomar Comparator verification is performed
+    performed by the default lake build (TuzaBound, Challenge, Solution), the
+    Lean 4.35 kernel, and the separate explicit checks lake build
+    TuzaBound.Verify / lake env lean TuzaBound/Verify.lean and lake build
+    TuzaBound.Sanity / lake env lean TuzaBound/Sanity.lean, while Palomar
+    Comparator verification is performed
     through the Palomar submission pipeline. Specific AI model identities and
     versions are unrecorded (models: []). No human mathematician has yet
     refereed the proof.
@@ -193,8 +214,10 @@ review:
     against the companion paper, with 27 non-blocking arithmetic and domain
     footgun signoffs), paired with local Lean 4.35 kernel checks recorded in
     TuzaBound/receipt.json, TuzaBound/Verify.lean (681 explicit #print axioms
-    queries and 261 #check type checks across TuzaBound, standard axioms
-    only), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
+    queries and 261 #check type checks covering 701 distinct selected
+    declarations across TuzaBound — all main theorems, structural lemmas, and
+    selected core definitions, excluding some auxiliary public definitions such
+    as TuzaBound.triangleEdges and TuzaBound.support — standard axioms only), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
     non-vacuity witnesses for binder-bearing compared theorems and 116
     definition calibration tests covering 55 surface definitions plus
     SevenRowLP and SixRowLP, alongside 9 private helper theorems). By Palomar
