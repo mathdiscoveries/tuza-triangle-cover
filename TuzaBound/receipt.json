@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "TuzaBound/Verify.lean",
-  "declarations_verified": 681,
-  "axioms_stdout_sha256": "56a3f45c8265209763681f22a5c7829e623b0a0158d432637b6d280d699dee63",
+  "print_axioms_statements": 681,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -402,6 +401,3154 @@
     },
     "errors": []
   },
+  "target": "TuzaBound",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "TuzaBound/Sanity.lean",
+  "source_files": 37,
+  "sources_sha256": "e152e65ee40823a5f13da86d632dc7bccc1c0ea79dbceb42c0ea77beaec44307",
+  "per_file_sha256": {
+    "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
+    "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
+    "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
+    "TuzaBound/Basic/Geometry.lean": "6688628f962c01d20d8e71c193a52f248c89d309cec4bc58eca31d366097bb9d",
+    "TuzaBound/Basic/Graph.lean": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
+    "TuzaBound/Basic/Packing.lean": "6ed7dd873f637b1004ec84288365e35dd31fb7773369c1831b1bf17b96809b86",
+    "TuzaBound/Books/Cover.lean": "5bd9c1ec875aeb9322ad2d75baff722bbf7ff272894aebfa21281782f1be45e5",
+    "TuzaBound/Books/Families.lean": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
+    "TuzaBound/Books/Layered.lean": "be8d8d56f08bc584d2b530c973752db6c1c5fc888b14f6d3cbe683e89d62e86f",
+    "TuzaBound/Colored/Covers.lean": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+    "TuzaBound/Colored/Exchange.lean": "71eccd061d370932a13ab27ec4501f166ca2bd9c2a5688a22132bb46f94be7d9",
+    "TuzaBound/Colored/Family.lean": "7bc33b056934d3d87a544810d9de8d41cbf82868b27ee891ca57b8408a59c449",
+    "TuzaBound/Construction/BookCover.lean": "276cd647450aa979257be92a1a0fa28ad7c50607ddd0a733fdd0fc2a6baaf7b5",
+    "TuzaBound/Construction/ColoredCover.lean": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
+    "TuzaBound/Construction/FirstCover.lean": "48e99f6068468d51bcf2410482c64051d6e1ffd72d202b3b23a3f2a59f33c1f4",
+    "TuzaBound/Construction/HelperArborescence.lean": "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693",
+    "TuzaBound/Construction/OppositeEdges.lean": "64c6acfb1e5b46e4052c1fdf0d90b6d3d1d8c1da299a00c818ed788fb2f21dbd",
+    "TuzaBound/Construction/OppositeElimination.lean": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
+    "TuzaBound/Construction/RandomCover.lean": "1437bcbbfe7169fd4a4d214c3ea77ba84d7562502bc1c651c7b659384e5fbaca",
+    "TuzaBound/Construction/Setup.lean": "d839b4df8ab1626d3038b623c6168e5d4e4b86ea208d99a12050b490325e2792",
+    "TuzaBound/Construction/Types.lean": "7d64314080969cb86e5622071ecd964c95971240ce4e5589a03967219c75ad73",
+    "TuzaBound/ExtremalAndDuality.lean": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
+    "TuzaBound/FixedPoint.lean": "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
+    "TuzaBound/Gadget.lean": "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915",
+    "TuzaBound/LPCertificates.lean": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
+    "TuzaBound/Main.lean": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
+    "TuzaBound/Probability/Arborescence.lean": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
+    "TuzaBound/Probability/Average.lean": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
+    "TuzaBound/Probability/Books.lean": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
+    "TuzaBound/Probability/Cut.lean": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
+    "TuzaBound/PropGadget.lean": "be46f9971d424818db8184f9b0abbcdaf15e2228cba184b7058dba3a90b25429",
+    "TuzaBound/PropGadgetPartII.lean": "98f88b023bb5a39ea6db4ce271cd95c708ddbf1926b9b8dcde505a74ce37fb3e",
+    "TuzaBound/Sanity.lean": "a61d8d747be80729c0f1db040651ad0723a466734a86045a4dec261a6b1e562c",
+    "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
+    "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
+    "TuzaBound/TwoBookPartitions.lean": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
+    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4"
+  },
+  "inputs_sha256": {
+    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
+    "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
+    "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
+    "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
+    "TuzaBound/Basic/Geometry.lean": "6688628f962c01d20d8e71c193a52f248c89d309cec4bc58eca31d366097bb9d",
+    "TuzaBound/Basic/Graph.lean": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
+    "TuzaBound/Basic/Packing.lean": "6ed7dd873f637b1004ec84288365e35dd31fb7773369c1831b1bf17b96809b86",
+    "TuzaBound/Books/Cover.lean": "5bd9c1ec875aeb9322ad2d75baff722bbf7ff272894aebfa21281782f1be45e5",
+    "TuzaBound/Books/Families.lean": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
+    "TuzaBound/Books/Layered.lean": "be8d8d56f08bc584d2b530c973752db6c1c5fc888b14f6d3cbe683e89d62e86f",
+    "TuzaBound/Colored/Covers.lean": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+    "TuzaBound/Colored/Exchange.lean": "71eccd061d370932a13ab27ec4501f166ca2bd9c2a5688a22132bb46f94be7d9",
+    "TuzaBound/Colored/Family.lean": "7bc33b056934d3d87a544810d9de8d41cbf82868b27ee891ca57b8408a59c449",
+    "TuzaBound/Construction/BookCover.lean": "276cd647450aa979257be92a1a0fa28ad7c50607ddd0a733fdd0fc2a6baaf7b5",
+    "TuzaBound/Construction/ColoredCover.lean": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
+    "TuzaBound/Construction/FirstCover.lean": "48e99f6068468d51bcf2410482c64051d6e1ffd72d202b3b23a3f2a59f33c1f4",
+    "TuzaBound/Construction/HelperArborescence.lean": "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693",
+    "TuzaBound/Construction/OppositeEdges.lean": "64c6acfb1e5b46e4052c1fdf0d90b6d3d1d8c1da299a00c818ed788fb2f21dbd",
+    "TuzaBound/Construction/OppositeElimination.lean": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
+    "TuzaBound/Construction/RandomCover.lean": "1437bcbbfe7169fd4a4d214c3ea77ba84d7562502bc1c651c7b659384e5fbaca",
+    "TuzaBound/Construction/Setup.lean": "d839b4df8ab1626d3038b623c6168e5d4e4b86ea208d99a12050b490325e2792",
+    "TuzaBound/Construction/Types.lean": "7d64314080969cb86e5622071ecd964c95971240ce4e5589a03967219c75ad73",
+    "TuzaBound/ExtremalAndDuality.lean": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
+    "TuzaBound/FixedPoint.lean": "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
+    "TuzaBound/Gadget.lean": "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915",
+    "TuzaBound/LPCertificates.lean": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
+    "TuzaBound/Main.lean": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
+    "TuzaBound/Probability/Arborescence.lean": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
+    "TuzaBound/Probability/Average.lean": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
+    "TuzaBound/Probability/Books.lean": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
+    "TuzaBound/Probability/Cut.lean": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
+    "TuzaBound/PropGadget.lean": "be46f9971d424818db8184f9b0abbcdaf15e2228cba184b7058dba3a90b25429",
+    "TuzaBound/PropGadgetPartII.lean": "98f88b023bb5a39ea6db4ce271cd95c708ddbf1926b9b8dcde505a74ce37fb3e",
+    "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
+    "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
+    "TuzaBound/TwoBookPartitions.lean": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ba7c5612a93df34ce29d0c4657d80e8f7c5793be5036a8884d27635e02a47db6"
+  },
+  "per_file_code_signatures": {
+    "TuzaBound.lean": {
+      "code_sha256": "74991f4c85838534ec9a544825c98a00e410d3e8c2593c0723f116f91ddd684d",
+      "code_lines": 11,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Basic/Arithmetic.lean": {
+      "code_sha256": "daf892e110d897c98aaca0a1ec3db35198beafee6ca5f0b007dc9a3c8d393189",
+      "code_lines": 60,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Basic/Coloring.lean": {
+      "code_sha256": "e1cd4d570329d8a89faa1b15be0128f7f96e51e58b0d0b92d38ff79dba2fe6d0",
+      "code_lines": 243,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Basic/Geometry.lean": {
+      "code_sha256": "93c84cf4243edac17c877bc3493589fe1e2a946b477fd185da898a778b2da5af",
+      "code_lines": 178,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Basic/Graph.lean": {
+      "code_sha256": "6cfbbc8396ce919d1f7e2a657477b194f810cbf4294c85ae5ba17da71dddc510",
+      "code_lines": 127,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Basic/Packing.lean": {
+      "code_sha256": "71de76f1fc14ae6b1ae0f8a6290d91e62e45da78a2171e8c5985086c8833eeff",
+      "code_lines": 313,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Books/Cover.lean": {
+      "code_sha256": "223038dd9ac140fc5e6afede2822600685434cf1455c7b391651c6bb1c6f0983",
+      "code_lines": 205,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Books/Families.lean": {
+      "code_sha256": "a3d95fdb342c0b348a71f434edd7e302729656490ace299dad67dda52005b0d8",
+      "code_lines": 110,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Books/Layered.lean": {
+      "code_sha256": "35df32c8bdedd160136a0d37c4f25490b61269c44f1693490e77f7dfd3c1e586",
+      "code_lines": 236,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Colored/Covers.lean": {
+      "code_sha256": "a81a306e568e3436fc8ca50c200708f1a1b058dcb7581b358e52310ef796e14b",
+      "code_lines": 258,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Colored/Exchange.lean": {
+      "code_sha256": "b4376e9166b9ed0e6aa1c8b77cc0290d41f4aaa0446baad6303a913585cdabe4",
+      "code_lines": 113,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Colored/Family.lean": {
+      "code_sha256": "d791e40b1964eb38035e94affd4514c65240f52373bdf1f4cad1d2360ebf75ca",
+      "code_lines": 31,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/BookCover.lean": {
+      "code_sha256": "c9d7bf9829a4a6fe8348998882b12f98e050f8fb33fcfe569f4a64f5b97f8dfe",
+      "code_lines": 352,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/ColoredCover.lean": {
+      "code_sha256": "b5a7f5476688c5b64f620fe91f8dbf6e393f3c38d2b6ab69b7bd233e3033c2cc",
+      "code_lines": 178,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/FirstCover.lean": {
+      "code_sha256": "206ec3c5b20c3fd6766df0792756608249178430728b04209b3a6d4a1837f5e9",
+      "code_lines": 238,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/HelperArborescence.lean": {
+      "code_sha256": "8e19ce40131eb2c12a8de002063346b4829c243bbea424db394e69e8581b3386",
+      "code_lines": 960,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          685,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ],
+        [
+          889,
+          false,
+          "decl_doc"
+        ],
+        [
+          912,
+          false,
+          "decl_doc"
+        ],
+        [
+          920,
+          false,
+          "decl_doc"
+        ],
+        [
+          935,
+          false,
+          "decl_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          953,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/OppositeEdges.lean": {
+      "code_sha256": "bc9c4b07f3844b43777344764382ce9b9ba56e739be05aad2aa46c3646f162a1",
+      "code_lines": 135,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/OppositeElimination.lean": {
+      "code_sha256": "4fdf2eccb1589e964cf7d0c420eb99553b1c66da463be927f5b40545516501b6",
+      "code_lines": 1363,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          406,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ],
+        [
+          683,
+          false,
+          "decl_doc"
+        ],
+        [
+          952,
+          false,
+          "decl_doc"
+        ],
+        [
+          1146,
+          false,
+          "decl_doc"
+        ],
+        [
+          1326,
+          false,
+          "decl_doc"
+        ],
+        [
+          1331,
+          false,
+          "decl_doc"
+        ],
+        [
+          1353,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/RandomCover.lean": {
+      "code_sha256": "27942ba7dec4e576be5fcd8c1b3e40c20c86d0e01eb0b69ba93954fb654cded0",
+      "code_lines": 199,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/Setup.lean": {
+      "code_sha256": "1d0d86571d25da788ed27cd8b7916b174cfae22e2b961ea899ba3d75e691dee3",
+      "code_lines": 228,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Construction/Types.lean": {
+      "code_sha256": "58f53ceb09037b6c7a04ee8fc22650c62c6b96aa408c6d97e5abcbf54fe3184e",
+      "code_lines": 118,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/ExtremalAndDuality.lean": {
+      "code_sha256": "6c3d13778952fc2f97520ebd3e43230156cd2845c2825fe81f2c71c73417757b",
+      "code_lines": 1048,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          385,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          430,
+          false,
+          "decl_doc"
+        ],
+        [
+          439,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          477,
+          false,
+          "decl_doc"
+        ],
+        [
+          494,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "mod_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          527,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          719,
+          false,
+          "mod_doc"
+        ],
+        [
+          719,
+          false,
+          "decl_doc"
+        ],
+        [
+          721,
+          false,
+          "decl_doc"
+        ],
+        [
+          723,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          728,
+          false,
+          "mod_doc"
+        ],
+        [
+          728,
+          false,
+          "decl_doc"
+        ],
+        [
+          806,
+          false,
+          "decl_doc"
+        ],
+        [
+          904,
+          false,
+          "decl_doc"
+        ],
+        [
+          999,
+          false,
+          "decl_doc"
+        ],
+        [
+          1034,
+          false,
+          "decl_doc"
+        ],
+        [
+          1037,
+          false,
+          "decl_doc"
+        ],
+        [
+          1039,
+          false,
+          "decl_doc"
+        ],
+        [
+          1041,
+          false,
+          "decl_doc"
+        ],
+        [
+          1043,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/FixedPoint.lean": {
+      "code_sha256": "6a5c5aa3bcf754d8601d1045e5676d1c90b939ff6961d0a04eb3516f1a25f084",
+      "code_lines": 141,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Gadget.lean": {
+      "code_sha256": "0b2753874596670ea4d528d1078a79f1ff20601e400a4ee825c2b11c1753f9dc",
+      "code_lines": 870,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          313,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          540,
+          false,
+          "decl_doc"
+        ],
+        [
+          597,
+          false,
+          "decl_doc"
+        ],
+        [
+          768,
+          false,
+          "decl_doc"
+        ],
+        [
+          812,
+          false,
+          "decl_doc"
+        ],
+        [
+          823,
+          false,
+          "decl_doc"
+        ],
+        [
+          851,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/LPCertificates.lean": {
+      "code_sha256": "b78a08e231f0988b8de5eaf95b98ff5f24ebf54a8a0a78170a3a430f01f8813c",
+      "code_lines": 1037,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "mod_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "mod_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "mod_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          415,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "mod_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "mod_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "decl_doc"
+        ],
+        [
+          471,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "mod_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          482,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          505,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          561,
+          false,
+          "decl_doc"
+        ],
+        [
+          580,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          643,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "decl_doc"
+        ],
+        [
+          719,
+          false,
+          "decl_doc"
+        ],
+        [
+          738,
+          false,
+          "decl_doc"
+        ],
+        [
+          744,
+          false,
+          "decl_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          766,
+          false,
+          "decl_doc"
+        ],
+        [
+          778,
+          false,
+          "decl_doc"
+        ],
+        [
+          790,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          810,
+          false,
+          "decl_doc"
+        ],
+        [
+          822,
+          false,
+          "decl_doc"
+        ],
+        [
+          832,
+          false,
+          "decl_doc"
+        ],
+        [
+          838,
+          false,
+          "decl_doc"
+        ],
+        [
+          844,
+          false,
+          "decl_doc"
+        ],
+        [
+          850,
+          false,
+          "decl_doc"
+        ],
+        [
+          861,
+          false,
+          "decl_doc"
+        ],
+        [
+          870,
+          false,
+          "decl_doc"
+        ],
+        [
+          884,
+          false,
+          "decl_doc"
+        ],
+        [
+          898,
+          false,
+          "decl_doc"
+        ],
+        [
+          912,
+          false,
+          "decl_doc"
+        ],
+        [
+          926,
+          false,
+          "decl_doc"
+        ],
+        [
+          940,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          968,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Main.lean": {
+      "code_sha256": "afa0a2c4b453868d86ad3288a9b1de3ab6838a3bcb3f1369b5a0eda5704540bc",
+      "code_lines": 231,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Probability/Arborescence.lean": {
+      "code_sha256": "18f2b038a38bdec7f5a4f359b95021f6576ecdd01e52a6c316324ed0f2beec74",
+      "code_lines": 261,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Probability/Average.lean": {
+      "code_sha256": "aa4a4205c8006b48cb83c57b244ab3d00d6248a778481c7b5f0edeb41ae91bb4",
+      "code_lines": 267,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Probability/Books.lean": {
+      "code_sha256": "280ff78ad1f273b452c1075ebc4fb9011e840432ee69dfcb0d4ce92cec1c90fa",
+      "code_lines": 205,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Probability/Cut.lean": {
+      "code_sha256": "c61169f56342c2fcf4069e597a0c9c06fd00f9a5831ec25a0d11d87a2b2613f6",
+      "code_lines": 191,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/PropGadget.lean": {
+      "code_sha256": "b73f86f16e75e39b5596566ef4ae5bcd5e62ca7e0ceee6edc7938e8f41f44a00",
+      "code_lines": 96,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/PropGadgetPartII.lean": {
+      "code_sha256": "c94cc17a8ed0357df212bccb637d51ff23e1378a5581d0925d6d8afba74a712a",
+      "code_lines": 6,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Sanity.lean": {
+      "code_sha256": "3bd01eb491e4483b7cbe0567d3fbb2fa2c6e04200bc21ecfabc109c64263793c",
+      "code_lines": 829,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          49,
+          false,
+          "mod_doc"
+        ],
+        [
+          179,
+          false,
+          "mod_doc"
+        ],
+        [
+          243,
+          false,
+          "mod_doc"
+        ],
+        [
+          322,
+          false,
+          "mod_doc"
+        ],
+        [
+          346,
+          false,
+          "mod_doc"
+        ],
+        [
+          568,
+          false,
+          "mod_doc"
+        ],
+        [
+          588,
+          false,
+          "mod_doc"
+        ],
+        [
+          777,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Strictness.lean": {
+      "code_sha256": "575980ace66a5de3ae99d9b639674e31918b9b311fec10d15f221e739881a64f",
+      "code_lines": 304,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/TwoBookModel.lean": {
+      "code_sha256": "7c2464f8a3de9b806dce6c261e59d7ce324b4e8370bd0d99b0376af597817a1e",
+      "code_lines": 415,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "mod_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "mod_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          334,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          394,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/TwoBookPartitions.lean": {
+      "code_sha256": "b13b6efcd175efcf7c558ef97ec75d24d83be2d3f991742a6949fb3b693dead2",
+      "code_lines": 889,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          338,
+          false,
+          "mod_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          524,
+          false,
+          "mod_doc"
+        ],
+        [
+          524,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          699,
+          false,
+          "decl_doc"
+        ],
+        [
+          719,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "mod_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          727,
+          false,
+          "decl_doc"
+        ],
+        [
+          763,
+          false,
+          "decl_doc"
+        ],
+        [
+          853,
+          false,
+          "decl_doc"
+        ],
+        [
+          872,
+          false,
+          "decl_doc"
+        ],
+        [
+          878,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "TuzaBound/Verify.lean": {
+      "code_sha256": "e278634a9885fca0ffe74c8196222627e380561a885f7be6b493464ac0aae7af",
+      "code_lines": 944,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "ba7c5612a93df34ce29d0c4657d80e8f7c5793be5036a8884d27635e02a47db6",
+    "lakefile.toml": "cf2eb6b9e43552153c166ba9075ac79ee0d02e95748a66eb4aee2d30cfd9a596"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "TuzaSanity.sanity_Row4wang_pos",
+      "TuzaSanity.sanity_Row2h_neg",
+      "TuzaSanity.sanity_nu_bot",
+      "TuzaSanity.sanity_IsPacking_neg",
+      "TuzaSanity.sanity_Row6c_neg",
+      "TuzaSanity.sanity_Row5dd_neg",
+      "TuzaSanity.sanity_Row4wang_neg",
+      "TuzaSanity.sanity_partitionMap_neg",
+      "TuzaSanity.sanity_IsCover_pos",
+      "TuzaSanity.sanity_PartitionRootExchange_pos",
+      "TuzaSanity.sanity_triangleEdges_neg",
+      "TuzaSanity.sanity_FiniteLPBase_pos",
+      "TuzaSanity.cor_strict_nonvacuous",
+      "TuzaSanity.sanity_PartitionNonPrivateConfig_pos",
+      "TuzaSanity.sanity_Row6c_pos",
+      "TuzaSanity.sanity_tau_bot",
+      "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
+      "TuzaSanity.sanity_Row6b_neg",
+      "TuzaSanity.sanity_Row4depth_neg",
+      "TuzaSanity.sanity_Row6a_pos",
+      "TuzaSanity.sanity_Certifies_neg",
+      "TuzaSanity.sanity_PartitionRootConfig_pos",
+      "TuzaSanity.sanity_Row4p_pos",
+      "TuzaSanity.nu_disjointK4_nonvacuous",
+      "TuzaSanity.sanity_Row3_neg",
+      "TuzaSanity.infinite_depth_lp_81_29_primal_unique_nonvacuous",
+      "TuzaSanity.sanity_redPairs_neg",
+      "TuzaSanity.sanity_pageEdges_pos",
+      "TuzaSanity.sanity_graphTriangles_neg",
+      "TuzaSanity.sanity_Row6a_neg",
+      "TuzaSanity.tau_disjointK5_nonvacuous",
+      "TuzaSanity.tuza_tight_disjointK5_nonvacuous",
+      "TuzaSanity.sanity_PartitionRootExchange_neg",
+      "TuzaSanity.sanity_gadgetRed_pos",
+      "TuzaSanity.tau_disjointK4_nonvacuous",
+      "TuzaSanity.sanity_blueEdges_neg",
+      "TuzaSanity.sanity_SevenRowLP_neg",
+      "TuzaSanity.sanity_trianglesOn_neg",
+      "TuzaSanity.sanity_gadgetGraph_neg",
+      "TuzaSanity.sanity_gadgetBlue_neg",
+      "TuzaSanity.sanity_residual_neg",
+      "TuzaSanity.exists_small_triangle_transversal_81_29_nonvacuous",
+      "TuzaSanity.sanity_IsMaximumPacking_pos",
+      "TuzaSanity.sanity_Row4depth_pos",
+      "TuzaSanity.exists_small_triangle_transversal_nonvacuous",
+      "TuzaSanity.sanity_IsLPMax_pos",
+      "TuzaSanity.sanity_SevenOn_neg",
+      "TuzaSanity.sanity_blueEdges_pos",
+      "TuzaSanity.tuza_bound_nonvacuous",
+      "TuzaSanity.sanity_triangleBearingComponents_neg",
+      "TuzaSanity.sanity_Row4dd_pos",
+      "TuzaSanity.sanity_Row2h_pos",
+      "TuzaSanity.sanity_bluePairs_neg",
+      "TuzaSanity.sanity_NonPrivateConfig_pos",
+      "TuzaSanity.sanity_sevenRows_neg",
+      "TuzaSanity.sanity_IsCover_neg",
+      "TuzaSanity.sanity_NonPrivateExchange_neg",
+      "TuzaSanity.sanity_IsPacking_pos",
+      "TuzaSanity.sanity_bluePairs_pos",
+      "TuzaSanity.sanity_gadgetGraph_pos",
+      "TuzaSanity.sanity_support_pos",
+      "TuzaSanity.sanity_Row5_neg",
+      "TuzaSanity.sanity_triangleEdges_pos",
+      "TuzaSanity.sanity_Certifies_pos",
+      "TuzaSanity.tuza_bound_nat_nonvacuous",
+      "TuzaSanity.sanity_disjointK5_neg",
+      "TuzaSanity.sanity_Row6b_pos",
+      "TuzaSanity.sanity_PartitionNonPrivateExchange_pos",
+      "TuzaSanity.sanity_gadgetBlue_pos",
+      "TuzaSanity.sanity_Row5dd_pos",
+      "TuzaSanity.sanity_sixRows_neg",
+      "TuzaSanity.sanity_residual_pos",
+      "TuzaSanity.sanity_disjointCopy_neg",
+      "TuzaSanity.sanity_RootExchange_neg",
+      "TuzaSanity.sanity_privateRedPages_pos",
+      "TuzaSanity.nu_disjointK5_nonvacuous",
+      "TuzaSanity.sanity_SixRowLP_pos",
+      "TuzaSanity.sanity_RootConfig_neg",
+      "TuzaSanity.sanity_Feasible_pos",
+      "TuzaSanity.sanity_tau_pos",
+      "TuzaSanity.sanity_Row4dd_neg",
+      "TuzaSanity.sanity_graphTriangles_pos",
+      "TuzaSanity.sanity_Row3h_pos",
+      "TuzaSanity.sanity_disjointK5_pos",
+      "TuzaSanity.sanity_trianglesOn_pos",
+      "TuzaSanity.sanity_PartitionNonPrivateConfig_neg",
+      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_neg",
+      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_neg",
+      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_pos",
+      "TuzaSanity.sanity_support_neg",
+      "TuzaSanity.sanity_partitionMap_pos",
+      "TuzaSanity.sanity_SevenOn_pos",
+      "TuzaSanity.sanity_disjointCopy_pos",
+      "TuzaSanity.dual_certificate_81_29_unique_nonvacuous",
+      "TuzaSanity.sanity_graphEdges_neg",
+      "TuzaSanity.sanity_SevenRowLP_pos",
+      "TuzaSanity.sanity_gadgetRed_neg",
+      "TuzaSanity.sanity_bluePrefix_pos",
+      "TuzaSanity.tuza_bound_81_29_components_nonvacuous",
+      "TuzaSanity.sanity_Row3h_neg",
+      "TuzaSanity.sanity_redPairs_pos",
+      "TuzaSanity.sanity_disjointK4_pos",
+      "TuzaSanity.tuza_bound_81_29_nat_nonvacuous",
+      "TuzaSanity.sanity_pageEdges_neg",
+      "TuzaSanity.sanity_FiniteLPBase_neg",
+      "TuzaSanity.sanity_Row3_pos",
+      "TuzaSanity.sanity_bluePrefix_neg",
+      "TuzaSanity.sanity_IsMaximumPacking_neg",
+      "TuzaSanity.sanity_PartitionNonPrivateExchange_neg",
+      "TuzaSanity.sanity_NonPrivateExchange_pos",
+      "TuzaSanity.sanity_tau_neg",
+      "TuzaSanity.tuza_bound_81_29_nonvacuous",
+      "TuzaSanity.sanity_IsTriangle_pos",
+      "TuzaSanity.sanity_nu_pos",
+      "TuzaSanity.sanity_nu_neg",
+      "TuzaSanity.sanity_RootConfig_pos",
+      "TuzaSanity.sanity_triangleBearingComponents_pos",
+      "TuzaSanity.sanity_SixRowLP_neg",
+      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_pos",
+      "TuzaSanity.sanity_IsLPMax_neg",
+      "TuzaSanity.sanity_PartitionRootConfig_neg",
+      "TuzaSanity.tuza_bound_81_29_strict_nonvacuous",
+      "TuzaSanity.sanity_RootExchange_pos",
+      "TuzaSanity.sanity_Row4p_neg",
+      "TuzaSanity.sanity_Row5_pos",
+      "TuzaSanity.sanity_sevenRows_pos",
+      "TuzaSanity.sanity_sixRows_pos",
+      "TuzaSanity.sanity_IsTriangle_neg",
+      "TuzaSanity.sanity_Feasible_neg",
+      "TuzaSanity.sanity_privateRedPages_neg",
+      "TuzaSanity.sanity_disjointK4_neg",
+      "TuzaSanity.sanity_graphEdges_pos",
+      "TuzaSanity.sanity_NonPrivateConfig_neg"
+    ],
+    "nonvacuous_witnesses": 17,
+    "positive_tests": 57,
+    "negative_tests": 55,
+    "errors": []
+  },
+  "declarations_verified": 681,
+  "axioms_stdout_sha256": "56a3f45c8265209763681f22a5c7829e623b0a0158d432637b6d280d699dee63",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3916,3151 +7063,5 @@
         "TuzaSanity.sanity_trianglesOn_neg"
       ]
     }
-  },
-  "target": "TuzaBound",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "TuzaBound/Sanity.lean",
-  "source_files": 37,
-  "sources_sha256": "b9a5e4269e9664d73518b05ae006b89ee621c74d9c2bcaebaab60ff4997dbf28",
-  "per_file_sha256": {
-    "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
-    "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
-    "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
-    "TuzaBound/Basic/Geometry.lean": "6688628f962c01d20d8e71c193a52f248c89d309cec4bc58eca31d366097bb9d",
-    "TuzaBound/Basic/Graph.lean": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
-    "TuzaBound/Basic/Packing.lean": "6ed7dd873f637b1004ec84288365e35dd31fb7773369c1831b1bf17b96809b86",
-    "TuzaBound/Books/Cover.lean": "5bd9c1ec875aeb9322ad2d75baff722bbf7ff272894aebfa21281782f1be45e5",
-    "TuzaBound/Books/Families.lean": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
-    "TuzaBound/Books/Layered.lean": "be8d8d56f08bc584d2b530c973752db6c1c5fc888b14f6d3cbe683e89d62e86f",
-    "TuzaBound/Colored/Covers.lean": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
-    "TuzaBound/Colored/Exchange.lean": "71eccd061d370932a13ab27ec4501f166ca2bd9c2a5688a22132bb46f94be7d9",
-    "TuzaBound/Colored/Family.lean": "7bc33b056934d3d87a544810d9de8d41cbf82868b27ee891ca57b8408a59c449",
-    "TuzaBound/Construction/BookCover.lean": "276cd647450aa979257be92a1a0fa28ad7c50607ddd0a733fdd0fc2a6baaf7b5",
-    "TuzaBound/Construction/ColoredCover.lean": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
-    "TuzaBound/Construction/FirstCover.lean": "48e99f6068468d51bcf2410482c64051d6e1ffd72d202b3b23a3f2a59f33c1f4",
-    "TuzaBound/Construction/HelperArborescence.lean": "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693",
-    "TuzaBound/Construction/OppositeEdges.lean": "64c6acfb1e5b46e4052c1fdf0d90b6d3d1d8c1da299a00c818ed788fb2f21dbd",
-    "TuzaBound/Construction/OppositeElimination.lean": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
-    "TuzaBound/Construction/RandomCover.lean": "1437bcbbfe7169fd4a4d214c3ea77ba84d7562502bc1c651c7b659384e5fbaca",
-    "TuzaBound/Construction/Setup.lean": "d839b4df8ab1626d3038b623c6168e5d4e4b86ea208d99a12050b490325e2792",
-    "TuzaBound/Construction/Types.lean": "7d64314080969cb86e5622071ecd964c95971240ce4e5589a03967219c75ad73",
-    "TuzaBound/ExtremalAndDuality.lean": "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab",
-    "TuzaBound/FixedPoint.lean": "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
-    "TuzaBound/Gadget.lean": "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915",
-    "TuzaBound/LPCertificates.lean": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b",
-    "TuzaBound/Main.lean": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
-    "TuzaBound/Probability/Arborescence.lean": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
-    "TuzaBound/Probability/Average.lean": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
-    "TuzaBound/Probability/Books.lean": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
-    "TuzaBound/Probability/Cut.lean": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
-    "TuzaBound/PropGadget.lean": "be46f9971d424818db8184f9b0abbcdaf15e2228cba184b7058dba3a90b25429",
-    "TuzaBound/PropGadgetPartII.lean": "98f88b023bb5a39ea6db4ce271cd95c708ddbf1926b9b8dcde505a74ce37fb3e",
-    "TuzaBound/Sanity.lean": "a61d8d747be80729c0f1db040651ad0723a466734a86045a4dec261a6b1e562c",
-    "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
-    "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
-    "TuzaBound/TwoBookPartitions.lean": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44",
-    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4"
-  },
-  "inputs_sha256": {
-    "TuzaBound/Verify.lean": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
-    "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
-    "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
-    "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
-    "TuzaBound/Basic/Geometry.lean": "6688628f962c01d20d8e71c193a52f248c89d309cec4bc58eca31d366097bb9d",
-    "TuzaBound/Basic/Graph.lean": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
-    "TuzaBound/Basic/Packing.lean": "6ed7dd873f637b1004ec84288365e35dd31fb7773369c1831b1bf17b96809b86",
-    "TuzaBound/Books/Cover.lean": "5bd9c1ec875aeb9322ad2d75baff722bbf7ff272894aebfa21281782f1be45e5",
-    "TuzaBound/Books/Families.lean": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
-    "TuzaBound/Books/Layered.lean": "be8d8d56f08bc584d2b530c973752db6c1c5fc888b14f6d3cbe683e89d62e86f",
-    "TuzaBound/Colored/Covers.lean": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
-    "TuzaBound/Colored/Exchange.lean": "71eccd061d370932a13ab27ec4501f166ca2bd9c2a5688a22132bb46f94be7d9",
-    "TuzaBound/Colored/Family.lean": "7bc33b056934d3d87a544810d9de8d41cbf82868b27ee891ca57b8408a59c449",
-    "TuzaBound/Construction/BookCover.lean": "276cd647450aa979257be92a1a0fa28ad7c50607ddd0a733fdd0fc2a6baaf7b5",
-    "TuzaBound/Construction/ColoredCover.lean": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
-    "TuzaBound/Construction/FirstCover.lean": "48e99f6068468d51bcf2410482c64051d6e1ffd72d202b3b23a3f2a59f33c1f4",
-    "TuzaBound/Construction/HelperArborescence.lean": "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693",
-    "TuzaBound/Construction/OppositeEdges.lean": "64c6acfb1e5b46e4052c1fdf0d90b6d3d1d8c1da299a00c818ed788fb2f21dbd",
-    "TuzaBound/Construction/OppositeElimination.lean": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
-    "TuzaBound/Construction/RandomCover.lean": "1437bcbbfe7169fd4a4d214c3ea77ba84d7562502bc1c651c7b659384e5fbaca",
-    "TuzaBound/Construction/Setup.lean": "d839b4df8ab1626d3038b623c6168e5d4e4b86ea208d99a12050b490325e2792",
-    "TuzaBound/Construction/Types.lean": "7d64314080969cb86e5622071ecd964c95971240ce4e5589a03967219c75ad73",
-    "TuzaBound/ExtremalAndDuality.lean": "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab",
-    "TuzaBound/FixedPoint.lean": "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
-    "TuzaBound/Gadget.lean": "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915",
-    "TuzaBound/LPCertificates.lean": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b",
-    "TuzaBound/Main.lean": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
-    "TuzaBound/Probability/Arborescence.lean": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
-    "TuzaBound/Probability/Average.lean": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
-    "TuzaBound/Probability/Books.lean": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
-    "TuzaBound/Probability/Cut.lean": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
-    "TuzaBound/PropGadget.lean": "be46f9971d424818db8184f9b0abbcdaf15e2228cba184b7058dba3a90b25429",
-    "TuzaBound/PropGadgetPartII.lean": "98f88b023bb5a39ea6db4ce271cd95c708ddbf1926b9b8dcde505a74ce37fb3e",
-    "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
-    "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
-    "TuzaBound/TwoBookPartitions.lean": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "ba7c5612a93df34ce29d0c4657d80e8f7c5793be5036a8884d27635e02a47db6"
-  },
-  "per_file_code_signatures": {
-    "TuzaBound.lean": {
-      "code_sha256": "74991f4c85838534ec9a544825c98a00e410d3e8c2593c0723f116f91ddd684d",
-      "code_lines": 11,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Basic/Arithmetic.lean": {
-      "code_sha256": "daf892e110d897c98aaca0a1ec3db35198beafee6ca5f0b007dc9a3c8d393189",
-      "code_lines": 60,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Basic/Coloring.lean": {
-      "code_sha256": "e1cd4d570329d8a89faa1b15be0128f7f96e51e58b0d0b92d38ff79dba2fe6d0",
-      "code_lines": 243,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "decl_doc"
-        ],
-        [
-          176,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Basic/Geometry.lean": {
-      "code_sha256": "93c84cf4243edac17c877bc3493589fe1e2a946b477fd185da898a778b2da5af",
-      "code_lines": 178,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Basic/Graph.lean": {
-      "code_sha256": "6cfbbc8396ce919d1f7e2a657477b194f810cbf4294c85ae5ba17da71dddc510",
-      "code_lines": 127,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Basic/Packing.lean": {
-      "code_sha256": "71de76f1fc14ae6b1ae0f8a6290d91e62e45da78a2171e8c5985086c8833eeff",
-      "code_lines": 313,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          250,
-          false,
-          "decl_doc"
-        ],
-        [
-          304,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Books/Cover.lean": {
-      "code_sha256": "223038dd9ac140fc5e6afede2822600685434cf1455c7b391651c6bb1c6f0983",
-      "code_lines": 205,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Books/Families.lean": {
-      "code_sha256": "a3d95fdb342c0b348a71f434edd7e302729656490ace299dad67dda52005b0d8",
-      "code_lines": 110,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Books/Layered.lean": {
-      "code_sha256": "35df32c8bdedd160136a0d37c4f25490b61269c44f1693490e77f7dfd3c1e586",
-      "code_lines": 236,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Colored/Covers.lean": {
-      "code_sha256": "a81a306e568e3436fc8ca50c200708f1a1b058dcb7581b358e52310ef796e14b",
-      "code_lines": 258,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          247,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Colored/Exchange.lean": {
-      "code_sha256": "b4376e9166b9ed0e6aa1c8b77cc0290d41f4aaa0446baad6303a913585cdabe4",
-      "code_lines": 113,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Colored/Family.lean": {
-      "code_sha256": "d791e40b1964eb38035e94affd4514c65240f52373bdf1f4cad1d2360ebf75ca",
-      "code_lines": 31,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/BookCover.lean": {
-      "code_sha256": "c9d7bf9829a4a6fe8348998882b12f98e050f8fb33fcfe569f4a64f5b97f8dfe",
-      "code_lines": 352,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          274,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          318,
-          false,
-          "decl_doc"
-        ],
-        [
-          331,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/ColoredCover.lean": {
-      "code_sha256": "b5a7f5476688c5b64f620fe91f8dbf6e393f3c38d2b6ab69b7bd233e3033c2cc",
-      "code_lines": 178,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/FirstCover.lean": {
-      "code_sha256": "206ec3c5b20c3fd6766df0792756608249178430728b04209b3a6d4a1837f5e9",
-      "code_lines": 238,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/HelperArborescence.lean": {
-      "code_sha256": "8e19ce40131eb2c12a8de002063346b4829c243bbea424db394e69e8581b3386",
-      "code_lines": 960,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ],
-        [
-          268,
-          false,
-          "decl_doc"
-        ],
-        [
-          685,
-          false,
-          "decl_doc"
-        ],
-        [
-          796,
-          false,
-          "decl_doc"
-        ],
-        [
-          889,
-          false,
-          "decl_doc"
-        ],
-        [
-          912,
-          false,
-          "decl_doc"
-        ],
-        [
-          920,
-          false,
-          "decl_doc"
-        ],
-        [
-          935,
-          false,
-          "decl_doc"
-        ],
-        [
-          948,
-          false,
-          "decl_doc"
-        ],
-        [
-          953,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/OppositeEdges.lean": {
-      "code_sha256": "bc9c4b07f3844b43777344764382ce9b9ba56e739be05aad2aa46c3646f162a1",
-      "code_lines": 135,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/OppositeElimination.lean": {
-      "code_sha256": "4fdf2eccb1589e964cf7d0c420eb99553b1c66da463be927f5b40545516501b6",
-      "code_lines": 1363,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          219,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          365,
-          false,
-          "decl_doc"
-        ],
-        [
-          406,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ],
-        [
-          445,
-          false,
-          "decl_doc"
-        ],
-        [
-          481,
-          false,
-          "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ],
-        [
-          636,
-          false,
-          "decl_doc"
-        ],
-        [
-          683,
-          false,
-          "decl_doc"
-        ],
-        [
-          952,
-          false,
-          "decl_doc"
-        ],
-        [
-          1146,
-          false,
-          "decl_doc"
-        ],
-        [
-          1326,
-          false,
-          "decl_doc"
-        ],
-        [
-          1331,
-          false,
-          "decl_doc"
-        ],
-        [
-          1353,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/RandomCover.lean": {
-      "code_sha256": "27942ba7dec4e576be5fcd8c1b3e40c20c86d0e01eb0b69ba93954fb654cded0",
-      "code_lines": 199,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/Setup.lean": {
-      "code_sha256": "1d0d86571d25da788ed27cd8b7916b174cfae22e2b961ea899ba3d75e691dee3",
-      "code_lines": 228,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Construction/Types.lean": {
-      "code_sha256": "58f53ceb09037b6c7a04ee8fc22650c62c6b96aa408c6d97e5abcbf54fe3184e",
-      "code_lines": 118,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/ExtremalAndDuality.lean": {
-      "code_sha256": "6c3d13778952fc2f97520ebd3e43230156cd2845c2825fe81f2c71c73417757b",
-      "code_lines": 1048,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "mod_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          270,
-          false,
-          "decl_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ],
-        [
-          315,
-          false,
-          "decl_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          337,
-          false,
-          "decl_doc"
-        ],
-        [
-          343,
-          false,
-          "decl_doc"
-        ],
-        [
-          347,
-          false,
-          "decl_doc"
-        ],
-        [
-          350,
-          false,
-          "decl_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          369,
-          false,
-          "decl_doc"
-        ],
-        [
-          385,
-          false,
-          "decl_doc"
-        ],
-        [
-          403,
-          false,
-          "decl_doc"
-        ],
-        [
-          414,
-          false,
-          "decl_doc"
-        ],
-        [
-          430,
-          false,
-          "decl_doc"
-        ],
-        [
-          439,
-          false,
-          "decl_doc"
-        ],
-        [
-          454,
-          false,
-          "decl_doc"
-        ],
-        [
-          468,
-          false,
-          "decl_doc"
-        ],
-        [
-          477,
-          false,
-          "decl_doc"
-        ],
-        [
-          494,
-          false,
-          "decl_doc"
-        ],
-        [
-          507,
-          false,
-          "decl_doc"
-        ],
-        [
-          521,
-          false,
-          "mod_doc"
-        ],
-        [
-          523,
-          false,
-          "decl_doc"
-        ],
-        [
-          527,
-          false,
-          "decl_doc"
-        ],
-        [
-          529,
-          false,
-          "decl_doc"
-        ],
-        [
-          531,
-          false,
-          "decl_doc"
-        ],
-        [
-          588,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          719,
-          false,
-          "mod_doc"
-        ],
-        [
-          719,
-          false,
-          "decl_doc"
-        ],
-        [
-          721,
-          false,
-          "decl_doc"
-        ],
-        [
-          723,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "decl_doc"
-        ],
-        [
-          728,
-          false,
-          "mod_doc"
-        ],
-        [
-          728,
-          false,
-          "decl_doc"
-        ],
-        [
-          806,
-          false,
-          "decl_doc"
-        ],
-        [
-          904,
-          false,
-          "decl_doc"
-        ],
-        [
-          999,
-          false,
-          "decl_doc"
-        ],
-        [
-          1034,
-          false,
-          "decl_doc"
-        ],
-        [
-          1037,
-          false,
-          "decl_doc"
-        ],
-        [
-          1039,
-          false,
-          "decl_doc"
-        ],
-        [
-          1041,
-          false,
-          "decl_doc"
-        ],
-        [
-          1043,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/FixedPoint.lean": {
-      "code_sha256": "6a5c5aa3bcf754d8601d1045e5676d1c90b939ff6961d0a04eb3516f1a25f084",
-      "code_lines": 141,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Gadget.lean": {
-      "code_sha256": "0b2753874596670ea4d528d1078a79f1ff20601e400a4ee825c2b11c1753f9dc",
-      "code_lines": 870,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          57,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          188,
-          false,
-          "decl_doc"
-        ],
-        [
-          235,
-          false,
-          "decl_doc"
-        ],
-        [
-          295,
-          false,
-          "decl_doc"
-        ],
-        [
-          313,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "decl_doc"
-        ],
-        [
-          540,
-          false,
-          "decl_doc"
-        ],
-        [
-          597,
-          false,
-          "decl_doc"
-        ],
-        [
-          768,
-          false,
-          "decl_doc"
-        ],
-        [
-          812,
-          false,
-          "decl_doc"
-        ],
-        [
-          823,
-          false,
-          "decl_doc"
-        ],
-        [
-          851,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/LPCertificates.lean": {
-      "code_sha256": "b78a08e231f0988b8de5eaf95b98ff5f24ebf54a8a0a78170a3a430f01f8813c",
-      "code_lines": 1037,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "mod_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          164,
-          false,
-          "mod_doc"
-        ],
-        [
-          164,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ],
-        [
-          203,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          301,
-          false,
-          "mod_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ],
-        [
-          415,
-          false,
-          "decl_doc"
-        ],
-        [
-          424,
-          false,
-          "mod_doc"
-        ],
-        [
-          424,
-          false,
-          "decl_doc"
-        ],
-        [
-          444,
-          false,
-          "decl_doc"
-        ],
-        [
-          453,
-          false,
-          "mod_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ],
-        [
-          471,
-          false,
-          "decl_doc"
-        ],
-        [
-          479,
-          false,
-          "mod_doc"
-        ],
-        [
-          479,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          482,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "decl_doc"
-        ],
-        [
-          486,
-          false,
-          "decl_doc"
-        ],
-        [
-          487,
-          false,
-          "decl_doc"
-        ],
-        [
-          505,
-          false,
-          "decl_doc"
-        ],
-        [
-          525,
-          false,
-          "decl_doc"
-        ],
-        [
-          542,
-          false,
-          "decl_doc"
-        ],
-        [
-          561,
-          false,
-          "decl_doc"
-        ],
-        [
-          580,
-          false,
-          "decl_doc"
-        ],
-        [
-          603,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          624,
-          false,
-          "decl_doc"
-        ],
-        [
-          643,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          681,
-          false,
-          "decl_doc"
-        ],
-        [
-          700,
-          false,
-          "decl_doc"
-        ],
-        [
-          719,
-          false,
-          "decl_doc"
-        ],
-        [
-          738,
-          false,
-          "decl_doc"
-        ],
-        [
-          744,
-          false,
-          "decl_doc"
-        ],
-        [
-          746,
-          false,
-          "decl_doc"
-        ],
-        [
-          756,
-          false,
-          "decl_doc"
-        ],
-        [
-          766,
-          false,
-          "decl_doc"
-        ],
-        [
-          778,
-          false,
-          "decl_doc"
-        ],
-        [
-          790,
-          false,
-          "decl_doc"
-        ],
-        [
-          800,
-          false,
-          "decl_doc"
-        ],
-        [
-          810,
-          false,
-          "decl_doc"
-        ],
-        [
-          822,
-          false,
-          "decl_doc"
-        ],
-        [
-          832,
-          false,
-          "decl_doc"
-        ],
-        [
-          838,
-          false,
-          "decl_doc"
-        ],
-        [
-          844,
-          false,
-          "decl_doc"
-        ],
-        [
-          850,
-          false,
-          "decl_doc"
-        ],
-        [
-          861,
-          false,
-          "decl_doc"
-        ],
-        [
-          870,
-          false,
-          "decl_doc"
-        ],
-        [
-          884,
-          false,
-          "decl_doc"
-        ],
-        [
-          898,
-          false,
-          "decl_doc"
-        ],
-        [
-          912,
-          false,
-          "decl_doc"
-        ],
-        [
-          926,
-          false,
-          "decl_doc"
-        ],
-        [
-          940,
-          false,
-          "decl_doc"
-        ],
-        [
-          954,
-          false,
-          "decl_doc"
-        ],
-        [
-          968,
-          false,
-          "decl_doc"
-        ],
-        [
-          982,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Main.lean": {
-      "code_sha256": "afa0a2c4b453868d86ad3288a9b1de3ab6838a3bcb3f1369b5a0eda5704540bc",
-      "code_lines": 231,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "mod_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Probability/Arborescence.lean": {
-      "code_sha256": "18f2b038a38bdec7f5a4f359b95021f6576ecdd01e52a6c316324ed0f2beec74",
-      "code_lines": 261,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Probability/Average.lean": {
-      "code_sha256": "aa4a4205c8006b48cb83c57b244ab3d00d6248a778481c7b5f0edeb41ae91bb4",
-      "code_lines": 267,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Probability/Books.lean": {
-      "code_sha256": "280ff78ad1f273b452c1075ebc4fb9011e840432ee69dfcb0d4ce92cec1c90fa",
-      "code_lines": 205,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          134,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Probability/Cut.lean": {
-      "code_sha256": "c61169f56342c2fcf4069e597a0c9c06fd00f9a5831ec25a0d11d87a2b2613f6",
-      "code_lines": 191,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/PropGadget.lean": {
-      "code_sha256": "b73f86f16e75e39b5596566ef4ae5bcd5e62ca7e0ceee6edc7938e8f41f44a00",
-      "code_lines": 96,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/PropGadgetPartII.lean": {
-      "code_sha256": "c94cc17a8ed0357df212bccb637d51ff23e1378a5581d0925d6d8afba74a712a",
-      "code_lines": 6,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Sanity.lean": {
-      "code_sha256": "3bd01eb491e4483b7cbe0567d3fbb2fa2c6e04200bc21ecfabc109c64263793c",
-      "code_lines": 829,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          49,
-          false,
-          "mod_doc"
-        ],
-        [
-          179,
-          false,
-          "mod_doc"
-        ],
-        [
-          243,
-          false,
-          "mod_doc"
-        ],
-        [
-          322,
-          false,
-          "mod_doc"
-        ],
-        [
-          346,
-          false,
-          "mod_doc"
-        ],
-        [
-          568,
-          false,
-          "mod_doc"
-        ],
-        [
-          588,
-          false,
-          "mod_doc"
-        ],
-        [
-          777,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Strictness.lean": {
-      "code_sha256": "575980ace66a5de3ae99d9b639674e31918b9b311fec10d15f221e739881a64f",
-      "code_lines": 304,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          141,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/TwoBookModel.lean": {
-      "code_sha256": "7c2464f8a3de9b806dce6c261e59d7ce324b4e8370bd0d99b0376af597817a1e",
-      "code_lines": 415,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          128,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "mod_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          192,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "mod_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          269,
-          false,
-          "decl_doc"
-        ],
-        [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "mod_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          290,
-          false,
-          "decl_doc"
-        ],
-        [
-          334,
-          false,
-          "decl_doc"
-        ],
-        [
-          344,
-          false,
-          "decl_doc"
-        ],
-        [
-          362,
-          false,
-          "decl_doc"
-        ],
-        [
-          375,
-          false,
-          "decl_doc"
-        ],
-        [
-          381,
-          false,
-          "decl_doc"
-        ],
-        [
-          394,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/TwoBookPartitions.lean": {
-      "code_sha256": "b13b6efcd175efcf7c558ef97ec75d24d83be2d3f991742a6949fb3b693dead2",
-      "code_lines": 889,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "mod_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          119,
-          false,
-          "decl_doc"
-        ],
-        [
-          136,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ],
-        [
-          332,
-          false,
-          "decl_doc"
-        ],
-        [
-          335,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "mod_doc"
-        ],
-        [
-          408,
-          false,
-          "decl_doc"
-        ],
-        [
-          424,
-          false,
-          "decl_doc"
-        ],
-        [
-          524,
-          false,
-          "mod_doc"
-        ],
-        [
-          524,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          570,
-          false,
-          "decl_doc"
-        ],
-        [
-          699,
-          false,
-          "decl_doc"
-        ],
-        [
-          719,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "mod_doc"
-        ],
-        [
-          725,
-          false,
-          "decl_doc"
-        ],
-        [
-          727,
-          false,
-          "decl_doc"
-        ],
-        [
-          763,
-          false,
-          "decl_doc"
-        ],
-        [
-          853,
-          false,
-          "decl_doc"
-        ],
-        [
-          872,
-          false,
-          "decl_doc"
-        ],
-        [
-          878,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "TuzaBound/Verify.lean": {
-      "code_sha256": "e278634a9885fca0ffe74c8196222627e380561a885f7be6b493464ac0aae7af",
-      "code_lines": 944,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "ba7c5612a93df34ce29d0c4657d80e8f7c5793be5036a8884d27635e02a47db6",
-    "lakefile.toml": "cf2eb6b9e43552153c166ba9075ac79ee0d02e95748a66eb4aee2d30cfd9a596"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "TuzaSanity.sanity_Row4wang_pos",
-      "TuzaSanity.sanity_Row2h_neg",
-      "TuzaSanity.sanity_nu_bot",
-      "TuzaSanity.sanity_IsPacking_neg",
-      "TuzaSanity.sanity_Row6c_neg",
-      "TuzaSanity.sanity_Row5dd_neg",
-      "TuzaSanity.sanity_Row4wang_neg",
-      "TuzaSanity.sanity_partitionMap_neg",
-      "TuzaSanity.sanity_IsCover_pos",
-      "TuzaSanity.sanity_PartitionRootExchange_pos",
-      "TuzaSanity.sanity_triangleEdges_neg",
-      "TuzaSanity.sanity_FiniteLPBase_pos",
-      "TuzaSanity.cor_strict_nonvacuous",
-      "TuzaSanity.sanity_PartitionNonPrivateConfig_pos",
-      "TuzaSanity.sanity_Row6c_pos",
-      "TuzaSanity.sanity_tau_bot",
-      "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-      "TuzaSanity.sanity_Row6b_neg",
-      "TuzaSanity.sanity_Row4depth_neg",
-      "TuzaSanity.sanity_Row6a_pos",
-      "TuzaSanity.sanity_Certifies_neg",
-      "TuzaSanity.sanity_PartitionRootConfig_pos",
-      "TuzaSanity.sanity_Row4p_pos",
-      "TuzaSanity.nu_disjointK4_nonvacuous",
-      "TuzaSanity.sanity_Row3_neg",
-      "TuzaSanity.infinite_depth_lp_81_29_primal_unique_nonvacuous",
-      "TuzaSanity.sanity_redPairs_neg",
-      "TuzaSanity.sanity_pageEdges_pos",
-      "TuzaSanity.sanity_graphTriangles_neg",
-      "TuzaSanity.sanity_Row6a_neg",
-      "TuzaSanity.tau_disjointK5_nonvacuous",
-      "TuzaSanity.tuza_tight_disjointK5_nonvacuous",
-      "TuzaSanity.sanity_PartitionRootExchange_neg",
-      "TuzaSanity.sanity_gadgetRed_pos",
-      "TuzaSanity.tau_disjointK4_nonvacuous",
-      "TuzaSanity.sanity_blueEdges_neg",
-      "TuzaSanity.sanity_SevenRowLP_neg",
-      "TuzaSanity.sanity_trianglesOn_neg",
-      "TuzaSanity.sanity_gadgetGraph_neg",
-      "TuzaSanity.sanity_gadgetBlue_neg",
-      "TuzaSanity.sanity_residual_neg",
-      "TuzaSanity.exists_small_triangle_transversal_81_29_nonvacuous",
-      "TuzaSanity.sanity_IsMaximumPacking_pos",
-      "TuzaSanity.sanity_Row4depth_pos",
-      "TuzaSanity.exists_small_triangle_transversal_nonvacuous",
-      "TuzaSanity.sanity_IsLPMax_pos",
-      "TuzaSanity.sanity_SevenOn_neg",
-      "TuzaSanity.sanity_blueEdges_pos",
-      "TuzaSanity.tuza_bound_nonvacuous",
-      "TuzaSanity.sanity_triangleBearingComponents_neg",
-      "TuzaSanity.sanity_Row4dd_pos",
-      "TuzaSanity.sanity_Row2h_pos",
-      "TuzaSanity.sanity_bluePairs_neg",
-      "TuzaSanity.sanity_NonPrivateConfig_pos",
-      "TuzaSanity.sanity_sevenRows_neg",
-      "TuzaSanity.sanity_IsCover_neg",
-      "TuzaSanity.sanity_NonPrivateExchange_neg",
-      "TuzaSanity.sanity_IsPacking_pos",
-      "TuzaSanity.sanity_bluePairs_pos",
-      "TuzaSanity.sanity_gadgetGraph_pos",
-      "TuzaSanity.sanity_support_pos",
-      "TuzaSanity.sanity_Row5_neg",
-      "TuzaSanity.sanity_triangleEdges_pos",
-      "TuzaSanity.sanity_Certifies_pos",
-      "TuzaSanity.tuza_bound_nat_nonvacuous",
-      "TuzaSanity.sanity_disjointK5_neg",
-      "TuzaSanity.sanity_Row6b_pos",
-      "TuzaSanity.sanity_PartitionNonPrivateExchange_pos",
-      "TuzaSanity.sanity_gadgetBlue_pos",
-      "TuzaSanity.sanity_Row5dd_pos",
-      "TuzaSanity.sanity_sixRows_neg",
-      "TuzaSanity.sanity_residual_pos",
-      "TuzaSanity.sanity_disjointCopy_neg",
-      "TuzaSanity.sanity_RootExchange_neg",
-      "TuzaSanity.sanity_privateRedPages_pos",
-      "TuzaSanity.nu_disjointK5_nonvacuous",
-      "TuzaSanity.sanity_SixRowLP_pos",
-      "TuzaSanity.sanity_RootConfig_neg",
-      "TuzaSanity.sanity_Feasible_pos",
-      "TuzaSanity.sanity_tau_pos",
-      "TuzaSanity.sanity_Row4dd_neg",
-      "TuzaSanity.sanity_graphTriangles_pos",
-      "TuzaSanity.sanity_Row3h_pos",
-      "TuzaSanity.sanity_disjointK5_pos",
-      "TuzaSanity.sanity_trianglesOn_pos",
-      "TuzaSanity.sanity_PartitionNonPrivateConfig_neg",
-      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_neg",
-      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_neg",
-      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint_pos",
-      "TuzaSanity.sanity_support_neg",
-      "TuzaSanity.sanity_partitionMap_pos",
-      "TuzaSanity.sanity_SevenOn_pos",
-      "TuzaSanity.sanity_disjointCopy_pos",
-      "TuzaSanity.dual_certificate_81_29_unique_nonvacuous",
-      "TuzaSanity.sanity_graphEdges_neg",
-      "TuzaSanity.sanity_SevenRowLP_pos",
-      "TuzaSanity.sanity_gadgetRed_neg",
-      "TuzaSanity.sanity_bluePrefix_pos",
-      "TuzaSanity.tuza_bound_81_29_components_nonvacuous",
-      "TuzaSanity.sanity_Row3h_neg",
-      "TuzaSanity.sanity_redPairs_pos",
-      "TuzaSanity.sanity_disjointK4_pos",
-      "TuzaSanity.tuza_bound_81_29_nat_nonvacuous",
-      "TuzaSanity.sanity_pageEdges_neg",
-      "TuzaSanity.sanity_FiniteLPBase_neg",
-      "TuzaSanity.sanity_Row3_pos",
-      "TuzaSanity.sanity_bluePrefix_neg",
-      "TuzaSanity.sanity_IsMaximumPacking_neg",
-      "TuzaSanity.sanity_PartitionNonPrivateExchange_neg",
-      "TuzaSanity.sanity_NonPrivateExchange_pos",
-      "TuzaSanity.sanity_tau_neg",
-      "TuzaSanity.tuza_bound_81_29_nonvacuous",
-      "TuzaSanity.sanity_IsTriangle_pos",
-      "TuzaSanity.sanity_nu_pos",
-      "TuzaSanity.sanity_nu_neg",
-      "TuzaSanity.sanity_RootConfig_pos",
-      "TuzaSanity.sanity_triangleBearingComponents_pos",
-      "TuzaSanity.sanity_SixRowLP_neg",
-      "TuzaSanity.sanity_IsValidInfiniteHierarchyPoint8129_pos",
-      "TuzaSanity.sanity_IsLPMax_neg",
-      "TuzaSanity.sanity_PartitionRootConfig_neg",
-      "TuzaSanity.tuza_bound_81_29_strict_nonvacuous",
-      "TuzaSanity.sanity_RootExchange_pos",
-      "TuzaSanity.sanity_Row4p_neg",
-      "TuzaSanity.sanity_Row5_pos",
-      "TuzaSanity.sanity_sevenRows_pos",
-      "TuzaSanity.sanity_sixRows_pos",
-      "TuzaSanity.sanity_IsTriangle_neg",
-      "TuzaSanity.sanity_Feasible_neg",
-      "TuzaSanity.sanity_privateRedPages_neg",
-      "TuzaSanity.sanity_disjointK4_neg",
-      "TuzaSanity.sanity_graphEdges_pos",
-      "TuzaSanity.sanity_NonPrivateConfig_neg"
-    ],
-    "nonvacuous_witnesses": 17,
-    "positive_tests": 57,
-    "negative_tests": 55,
-    "errors": []
   }
 }

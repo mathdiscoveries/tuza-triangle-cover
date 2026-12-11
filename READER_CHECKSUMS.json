@@ -11,6 +11,33 @@
       "summary": "reader checksum note added"
     },
     {
+      "path": "TuzaBound/ExtremalAndDuality.lean",
+      "source_sha256": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
+      "source_lines": 1283,
+      "reader_sha256": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
+      "reader_lines": 1283,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab"
+    },
+    {
+      "path": "TuzaBound/LPCertificates.lean",
+      "source_sha256": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
+      "source_lines": 1255,
+      "reader_sha256": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
+      "reader_lines": 1255,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b"
+    },
+    {
+      "path": "TuzaBound/TwoBookPartitions.lean",
+      "source_sha256": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
+      "source_lines": 1030,
+      "reader_sha256": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
+      "reader_lines": 1030,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44"
+    },
+    {
       "path": "TuzaBound/Verify.lean",
       "source_sha256": "9c4378f039da07fdf932b9dd0fd00ba7d9ea4b61061424b88952da5330685ef4",
       "source_lines": 1004,
@@ -21,18 +48,18 @@
     },
     {
       "path": "TuzaBound/fidelity.json",
-      "source_sha256": "f3209655e79569db21b3d0655900a5e367fc68a6f17ad805538e7fc01621f974",
+      "source_sha256": "2ca6bb38981c5dacfb74acaa8d3972aa64868b67042f98d4367c9fc590cdc70f",
       "source_lines": 472,
-      "reader_sha256": "94fb63f4573d4c9a3955f8c2a3820a76e5d2142ac603a808497f901be36eba28",
+      "reader_sha256": "e1fc671c3b56bff0a8e021d59699c9efb4c3b171b07d0c634e454622ed7e461a",
       "reader_lines": 424,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "TuzaBound/receipt.json",
-      "source_sha256": "ded367f8c218ada784dcddd11cd240b373be73bb1fa4c67550b90e6090eb0506",
-      "source_lines": 7086,
-      "reader_sha256": "446dd2cc0e967447961639a7ed5973bd3d2ef0b31bc5419d1a3b76f5b16cf034",
-      "reader_lines": 7066,
+      "source_sha256": "283088774faac00bd424a756657a62cd09caf0428d748604774f6c04bc54c91d",
+      "source_lines": 7462,
+      "reader_sha256": "fbe71fcc272ad406930f69eebf6bb7a703d4d8a4a14635305e08d6b39d6874b1",
+      "reader_lines": 7067,
       "summary": "standalone reader metadata export"
     }
   ]

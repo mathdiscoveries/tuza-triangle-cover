@@ -10,8 +10,8 @@ public import TuzaBound.ExtremalAndDuality
 /-!
 # Proposition 11(ii): Exact Rational LP Ablation Ladder, One-Row Deletions, Conditional Slices, Face-Width Uniqueness, and Wang's Point
 
-Pure-kernel Lean 4 formalization of every exact rational LP certificate checked in
-`recompute.py` (zero `sorry`, zero `native_decide`, standard axioms only):
+Pure-kernel Lean 4 formalization of every exact rational LP certificate of Proposition 11(ii)
+(zero `sorry`, zero `native_decide`, standard axioms only):
 
 The coordinates `(a, m, b, c, d, hh, h0, h1)`, the value `t` and the multipliers of a certificate are
 real numbers. The data (row coefficients, optima, attaining points, multipliers) are rational.
@@ -20,7 +20,9 @@ real numbers. The data (row coefficients, optima, attaining points, multipliers)
    - Stage-1 `(3, 4', 5, 6a, 6c)` -> exact optimum `699 / 250`
    - Adding naive `+3h` row -> exact optimum `3687 / 1319`
    - Adding `+2h` row -> exact optimum `109 / 39`
-   - Wang `+3/8` + depth-1 `4depth` + `(5'')` -> exact optimum `4071 / 1457`
+   - Companion paper's root-only `(4w)` variant (`Row4wang`, adding `(3/8) * hh` on helper roots
+     only rather than Wang's total private-spine count) + depth-1 `(4d)` (`Row4depth`) + `(5'')`
+     -> exact optimum `4071 / 1457`
    - Full six-row `(3, 4'', 5, 5'', 6a, 6b)` -> exact optimum `81 / 29`
 2. **All Seven One-Row Deletions** from the seven-row system `(3, 4'', 5, 5'', 6a, 6b, 6c)`:
    `3, 3, 37/13, 699/250, 45/16, 81/29, 81/29`.
@@ -43,7 +45,7 @@ namespace TuzaBound
 
 namespace LPCertificates
 
-/-- Base normalized (`n = 1`) linear-programming domain from `recompute.py`:
+/-- Base normalized (`n = 1`) linear-programming domain for Proposition 11(ii):
 nonnegative real variables `(a, m, b, c, d, hh, h0, h1, t)` obeying packing, disjointness,
 and blue-edge budget constraints (with optional `+ 2*d` deeper budget). -/
 structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop where
@@ -63,7 +65,7 @@ structure FiniteLPBase (deeperBudget : Bool) (a m b c d hh h0 h1 t : ℝ) : Prop
   pack_h1d : h1 ≤ d
   blue_budget : a + 3 * m - b + 2 * c + (if deeperBudget then 2 * d else 0) ≤ 3
 
-/-- Normalized (`n = 1`) cover inequalities matching `COVERS` in `recompute.py`. -/
+/-- Normalized (`n = 1`) cover inequalities for Proposition 11(ii). -/
 def Row3 (a _m _b _c _d _hh _h0 _h1 t : ℝ) : Prop :=
   t ≤ 3 - a
 def Row4dd (a _m b c _d hh _h0 _h1 t : ℝ) : Prop :=
@@ -182,7 +184,9 @@ theorem ablation_109_39 :
       by unfold Row3; norm_num, by unfold Row4p; norm_num, by unfold Row5; norm_num,
       by unfold Row2h; norm_num, by unfold Row6a; norm_num, by unfold Row6c; norm_num, rfl⟩
 
-/-- Ablation step 4: `(3, 4wang, 4depth, 5, 5'', 6a, 6b, 6c)` has exact optimum `4071 / 1457`. -/
+/-- Ablation step 4: `(3, 4w, 4d, 5, 5'', 6a, 6b, 6c)` (where `Row4wang` encodes the companion
+paper's root-only `(4w)` variant with `+(3/8)*hh`, rather than Wang's total private-spine count)
+has exact optimum `4071 / 1457`. -/
 theorem ablation_4071_1457 :
     (∀ a m b c d hh h0 h1 t,
       FiniteLPBase true a m b c d hh h0 h1 t →
