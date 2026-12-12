@@ -172,9 +172,9 @@
       "path": "TuzaBound/fidelity.json",
       "source_sha256": "c7216ca9e0abec002bb819fe1497e2cb4519ad924a473c976b8e30dee6ec1871",
       "source_lines": 472,
-      "reader_sha256": "d99cf283493eb6a911ec4cb2f3f9eb667f6334f1a8adef01567cfb2eab5df32e",
-      "reader_lines": 424,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "d01851e726b110e317246318f3c8de916c487d00478538a3fa7e457e3adce059",
+      "reader_lines": 425,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "TuzaBound/receipt.json",
