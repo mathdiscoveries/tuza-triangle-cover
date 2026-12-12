@@ -13,8 +13,12 @@ public import TuzaBound.ExtremalAndDuality
 Pure-kernel Lean 4 formalization of every exact rational LP certificate of Proposition 11(ii)
 (zero `sorry`, zero `native_decide`, standard axioms only):
 
-The coordinates `(a, m, b, c, d, hh, h0, h1)`, the value `t` and the multipliers of a certificate are
-real numbers. The data (row coefficients, optima, attaining points, multipliers) are rational.
+For Proposition 11(ii)'s finite LP variables `(a, m, b, c, d, hh, h0, h1)`, objective value `t`,
+and ablation/deletion/slice certificate multipliers, the quantified domain is `ℝ` (with rational
+row coefficients, optima, attaining points, and concrete multipliers). By contrast, the compared
+six-row dual uniqueness theorem (`dual_certificate_81_29_unique` in `Challenge.lean` /
+`ExtremalAndDuality.lean`) and its exact slack identity (`dual_uniqueness_slack_identity`)
+quantify over rational multipliers `ℚ`.
 
 1. **Five-Step Ablation Ladder**:
    - Stage-1 `(3, 4', 5, 6a, 6c)` -> exact optimum `699 / 250`
@@ -30,9 +34,10 @@ real numbers. The data (row coefficients, optima, attaining points, multipliers)
    `h_hat = 0` (`282/101`), `d = h_hat = 0` (`39/14`), `h = 0` (`36/13`),
    `d = h = 0` (`11/4`), `c = 0` (`27/10`), `a = 0` (`51/19`),
    `a = h = 0` (`21/8`), `b = 0` (`18/7`), and `d = 0`, `h0 = 0`, `h1 = 0` (`81/29`).
-4. **Face-Width Uniqueness** on the optimal primal face of the finite 7-row LP
+4. **Face-Width Uniqueness** on the optimal primal face of the finite 7-row LP over `ℝ`
    (`a, m, b, c, d, h_hat, h0, h1, t = (6, 23, 18, 6, 0, 6, 0, 0, 81)/29`) and on the
-   optimal 6-row dual face (`y = (10, 4, 8, 1, 2, 4)/29`, with exact slack identity).
+   optimal 6-row dual face over `ℚ` (`y = (10, 4, 8, 1, 2, 4)/29`, with exact rational
+   slack identity `dual_uniqueness_slack_identity`).
 5. **Wang's Point & Historical Gaps**:
    At `(n, a, m, b, c, d, h_hat, h0, h1) = (59, 12, 39, 39, 12, 0, 0, 0, 0)`,
    row `(3)` evaluates to `165` while unrelaxed row `(5)` evaluates to `141`;
@@ -545,7 +550,7 @@ theorem finite_primal_face_unique {a m b c d hh h0 h1 t : ℝ}
   refine ⟨ha, hm, hb, hc, hd, hhh, hh0, hh1, ht_eq, ?_⟩
   linarith
 
-/-- Exact algebraic dual-uniqueness identity from Section 4 of the companion paper:
+/-- Exact algebraic dual-uniqueness identity over `ℚ` from Section 4 of the companion paper:
 `10 * (1 - (29 / 4) * y4) = 10*A + 31*B + 9*C + D + 4*H` (when `∑ y = 1`). -/
 theorem dual_uniqueness_slack_identity {y3 y4 y5 y5p y6a y6b : ℚ}
     (hsum : y3 + y4 + y5 + y5p + y6a + y6b = 1) :

@@ -214,7 +214,7 @@ fidelity:
     with positive sum (all Table 1 sums are positive); in Proposition 11(iii),
     a set partition is an equivalence relation (Setoid), with the partition
     count also stated for Setoid.IsPartition; dual uniqueness is formalized
-    for the six-row certificate (Theorem 7, dual_certificate_81_29_unique).
+    over Q for the six-row certificate (Theorem 7, dual_certificate_81_29_unique).
 
 review:
   status: agent-reviewed
@@ -223,8 +223,10 @@ review:
   notes: >-
     Workflow-internal automated statement-fidelity assessment pinned in
     TuzaBound/fidelity.json (25 of 25 compared Challenge.lean claims mapped
-    against the companion paper, with 27 non-blocking arithmetic and domain
-    footgun signoffs), paired with local Lean 4.35 kernel checks recorded in
+    against the version 7 companion claims ledger and 56 packet definitions —
+    prior to the version 8 preprint cited in CITATION.cff; no separate version 8
+    fidelity ledger is pinned in this repository — with 27 non-blocking
+    arithmetic and domain footgun signoffs), paired with local Lean 4.35 kernel checks recorded in
     TuzaBound/receipt.json, TuzaBound/Verify.lean (681 explicit #print axioms
     queries and 261 #check type checks — 241 overlapping and 20 checked for
     type only without an individual #print axioms query, including

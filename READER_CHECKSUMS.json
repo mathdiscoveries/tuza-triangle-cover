@@ -89,11 +89,21 @@
       ]
     },
     {
+      "path": "TuzaBound/Gadget.lean",
+      "source_sha256": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
+      "source_lines": 1060,
+      "reader_sha256": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
+      "reader_lines": 1060,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915",
+      "dossier_code_sha256": "ab493cead3f184ebfcc8e1a51a56b71697656cc8a0eb773221d2a359054a5ef3"
+    },
+    {
       "path": "TuzaBound/LPCertificates.lean",
-      "source_sha256": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
-      "source_lines": 1255,
-      "reader_sha256": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
-      "reader_lines": 1255,
+      "source_sha256": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
+      "source_lines": 1260,
+      "reader_sha256": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
+      "reader_lines": 1260,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b",
       "dossier_code_sha256": "e2e267f133d226b338bb7fdf289a8847a4f65f0c4bef684582b09f297fe5b34b"
@@ -162,15 +172,15 @@
       "path": "TuzaBound/fidelity.json",
       "source_sha256": "c7216ca9e0abec002bb819fe1497e2cb4519ad924a473c976b8e30dee6ec1871",
       "source_lines": 472,
-      "reader_sha256": "544aa4b7e6ba62200a3eca3a422f0e30bfacdcc29ac45362d473c2cce14648a4",
-      "reader_lines": 425,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "reader_sha256": "d99cf283493eb6a911ec4cb2f3f9eb667f6334f1a8adef01567cfb2eab5df32e",
+      "reader_lines": 424,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "TuzaBound/receipt.json",
-      "source_sha256": "cc293bcf58617dd85f1e2e6fce409f6892d76ed86e052e6a7e0abb5dc95d4bf3",
+      "source_sha256": "e2c3dadeba7140f5193f13e5ee21a92c60ed893a748009eddef08f5caf496251",
       "source_lines": 7462,
-      "reader_sha256": "c58abfdd81af07e1dbb15e2d72cf30d59983f5a5f3ca227c3a1b861c10f78b97",
+      "reader_sha256": "68ccd89df58c0cac2565b7f056dad3ca8a87fd1a04a48f94f2c5a9d69be6ae3a",
       "reader_lines": 7067,
       "summary": "standalone reader metadata export"
     }

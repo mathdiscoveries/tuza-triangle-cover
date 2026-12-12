@@ -15,7 +15,7 @@ url: "https://mathdiscoveries.org/results/tuza-triangle-cover"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24759295"
-    description: "Companion preprint (Draft 8) archived on Zenodo"
+    description: "Companion preprint (version 8) archived on Zenodo"
   - type: doi
     value: "10.5281/zenodo.24490772"
     description: "Historical v1.0.0 software snapshot archived on Zenodo (2026-11-24; earlier MIT-licensed 5-theorem edition prior to Apache-2.0 relicensing and Proposition 11 formalization; does not contain this 10-of-10 edition)"

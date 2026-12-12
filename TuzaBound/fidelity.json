@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "TuzaBound",
   "spec_module": "Challenge",
-  "sources_sha256": "f5a46358c46d2fa458bdcea539cd1ff69ba2764f492e7240251ad4efbe0e86fc",
+  "sources_sha256": "e49177fa9ce85d58f6c917c685a7c009614a25a0b5c434c014a01396ed324493",
   "scope": "The ten main and fifteen supporting compared theorems of the claims ledger, interpreted against draft 7 and the 56 packet definitions.",
   "out_of_scope_note": "Conjecture 1 (conj_tuza), the universal bound τ(G) ≤ 2ν(G), is open and excluded from main-result denominators. The LP optima and the two sharpness families make no assertion of a universal factor of two.",
   "claims": [
@@ -420,6 +420,5 @@
       "justification": "The coefficient is 81/29 in ℚ. The denominator is a positive numeral independent of the graph or scale.",
       "blocking": false
     }
-  ],
-  "shipped_source_files": 37
+  ]
 }
