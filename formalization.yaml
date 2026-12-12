@@ -110,6 +110,26 @@ sources:
     location: "Graphs and Combinatorics 6 (1990), 373-380"
     relationship: background
     note: "Poses Tuza's conjecture tau(G) <= 2 * nu(G)."
+  - title: "Tuza's conjecture is asymptotically tight for dense graphs"
+    authors:
+      - "J. D. Baron"
+      - "Jeff Kahn"
+    id: "https://doi.org/10.1017/S0963548316000067"
+    type: paper
+    location: "Combinatorics, Probability and Computing 25 (2016), 645-667"
+    relationship: background
+    note: >-
+      Read in part (Introduction and Theorem 1.3 per the companion paper):
+      shows that for every alpha > 0, arbitrarily large dense graphs satisfy
+      tau > (1 - o(1)) |E| / 2 and nu < (1 + alpha) |E| / 4.
+  - title: "Conjecture (in Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, p. 888)"
+    authors:
+      - "Zsolt Tuza"
+    id: "https://old.renyi.hu/bolyai_archivum/37-2.PDF#page=451"
+    type: paper
+    location: "A. Hajnal, L. Lovász, and V. T. Sós (eds.), Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, North-Holland (1984), p. 888 (1981 Eger colloquium)"
+    relationship: background
+    note: "Read in full (p. 888, scan p. 451, per the companion paper): original statement of Tuza's conjecture tau(G) <= 2 * nu(G), posed at the 1981 Eger meeting."
 
 related_formalizations:
   - id: "https://github.com/sichen-wang/tuza-lean"

@@ -75,6 +75,7 @@ AI systems generated and checked this work. No human mathematician has yet refer
 - **L. Yi**, *"An improved upper bound for Tuza's conjecture via 2-colorable triangle families"* (`https://arxiv.org/abs/2608.23010`) — Read (per the companion paper). Proves `tau(G) <= (63 / 22) * nu(G)` and notes that improving its bound for 2-colorable triangle families, whose constant cannot be below 2, can lower the general constant in its argument to `54/19` at best.
 - **Penny E. Haxell**, *"Packing and covering triangles in graphs"* (`https://doi.org/10.1016/S0012-365X(98)00183-6`) — Read in full (Discrete Mathematics 195 (1999), pp. 251–254). Section 1 introduces the old-edge packing construction (maximum packing `B` of size `nu(G)`, maximum type-`(B, 1)` family `B_1`, deleted graph `G'`, and residual packings `B_2` and `B'`) and proves Lemma 1 (`tau(G) <= (3 - gamma) * nu(G)`) and Theorem 5 (`tau(G) <= (66 / 23) * nu(G)`), which the Haxell–Wang packing setup adapts.
 - **Zsolt Tuza**, *"A conjecture on triangles of graphs"* (Graphs and Combinatorics 6 (1990), 373-380) — Poses Tuza's conjecture tau(G) <= 2 * nu(G).
+- **J. D. Baron and J. Kahn**, *"Tuza's conjecture is asymptotically tight for dense graphs"* (`https://doi.org/10.1017/S0963548316000067`) — Read in part (Introduction and Theorem 1.3 per the companion paper; Combinatorics, Probability and Computing 25 (2016), 645–667). Shows that for every `alpha > 0`, arbitrarily large dense graphs satisfy `tau > (1 - o(1)) |E| / 2` and `nu < (1 + alpha) |E| / 4`.
 
 ## License
 
