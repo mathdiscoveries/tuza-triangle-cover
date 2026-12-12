@@ -234,7 +234,7 @@ review:
     such as TuzaBound.triangleEdges and TuzaBound.support; the recorded
     per-declaration standard-axiom guarantee applies specifically to the 681
     axiom-queried declarations), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
-    non-vacuity witnesses for binder-bearing compared theorems and 116
+    hypothesis-satisfiability witnesses for binder-bearing compared theorems and 116
     definition calibration tests covering 55 surface definitions plus
     SevenRowLP and SixRowLP, alongside 9 private helper theorems). By Palomar
     convention, Challenge.lean intentionally holds 25 specification sorry

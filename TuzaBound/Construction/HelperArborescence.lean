@@ -20,14 +20,18 @@ Improves Sichen Wang's random-bipartition cover bound from `+ (3/8) h` to `+ (1/
     (privateRedPages c.specialFamily c.newEdges Q).card
 ```
 
-## Proof Structure (`m1-report.md` §2.2)
+## Proof Structure
 
 1. **Helper functional digraph (`helperNext`)**: On `I := {T // T ∈ c.typeTwo}`, place a directed
    arc `j → i` (`helperNext c hQ j = some i`) iff `(book c hQ j).opposite = some (book c hQ i).spine`.
    Injectivity of book spines (`spine_injective`) gives out-degree `≤ 1`, and every sink
    `r₀ ∈ oppositeBooks` (`B_out`, `x_i y_i ∉ N`) has out-degree `0` (`helperNext_eq_none_of_roots`).
-2. **All-depth `2^r` binary-toggle exchange (`basin_third_vertex_child`)**: Along any directed
-   chain `idx : Fin (k + 1) → I` from `idx 0 = r₀ ∈ B_out` to `idx (Fin.last k) = v`, every book
+2. **All-depth `2^r` binary-toggle exchange (`basin_third_vertex_child`)**: For any vertex `v`
+   reaching a sink `r₀ ∈ B_out` in `k` steps along directed child-to-parent arcs `v → … → r₀`,
+   `Arborescence.exists_chain_from_sink` yields an injective sequence `idx : Fin (k + 1) → I`
+   indexed in reverse order from the sink out to `v` (`idx 0 = r₀`, `idx (Fin.last k) = v`,
+   with each directed arc pointing toward the sink: `helperNext c hQ (idx t.succ) = some (idx t.castSucc)`,
+   i.e., `idx t.succ → idx t.castSucc`). Along this reverse-indexed chain, every book
    `books (idx s)` is a two-page `.double` book providing a disjoint blue-spoke candidate pair
    `Book.cand (books (idx s)) false` and `Book.cand (books (idx s)) true` in `F_2`. By
    `exists_disjoint_spokes`, any uncovered-candidate triangle `Z = u_v v_v z ∈ F_2` avoiding `W`

@@ -4,11 +4,61 @@
   "files": [
     {
       "path": "README.md",
-      "source_sha256": "029969dfd2e4fb7b7c12ff4eab5bbd899de8543fcbf9a00efe77f740df7e54c1",
+      "source_sha256": "b01de163eded134bec145c8061ab61b4debfe690c99147c5f996dec7dcb5309b",
       "source_lines": 97,
-      "reader_sha256": "39d880de149075b094ddc6a589a8923d57f566f912190b6ecb338b7373f716c4",
+      "reader_sha256": "4298e67edb6ebd49e403588389a65610ba91ecf55140c36b35bc3a8cc4db4d01",
       "reader_lines": 99,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "TuzaBound/Basic/Arithmetic.lean",
+      "source_sha256": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
+      "source_lines": 89,
+      "reader_sha256": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
+      "reader_lines": 89,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "29eb22bf980b16e926dc999bbec602280574b7986a87e2f14b11e667eed40c68",
+      "dossier_code_sha256": "6f3e4d7579ce65c55ee93568ed215a1ab9594f110264dd417a98972a02136863"
+    },
+    {
+      "path": "TuzaBound/Colored/Covers.lean",
+      "source_sha256": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+      "source_lines": 287,
+      "reader_sha256": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+      "reader_lines": 287,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "317ac4bf30699fcab825073097061cc48f48725cd76b91ce2f2270d5fee32f42",
+      "dossier_code_sha256": "bc4ff78c0f902a1e1d9e678752e2ab33b6267a26e95918b6a0f084dfaed710b3"
+    },
+    {
+      "path": "TuzaBound/Construction/ColoredCover.lean",
+      "source_sha256": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
+      "source_lines": 225,
+      "reader_sha256": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
+      "reader_lines": 225,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6bb73090c7371627bf7779216ea39cdef4ffe9c0a8908a90007a153cdea49c2e",
+      "dossier_code_sha256": "6e1681690eb89e3a00c4a8631a7bc774b10280103914981a1abf5611f4448e5c"
+    },
+    {
+      "path": "TuzaBound/Construction/HelperArborescence.lean",
+      "source_sha256": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
+      "source_lines": 1132,
+      "reader_sha256": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
+      "reader_lines": 1132,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693",
+      "dossier_code_sha256": "765b49647096f6f57e9b74a13993b469f354a5915ae7c51684557ebe83ccc313"
+    },
+    {
+      "path": "TuzaBound/Construction/OppositeElimination.lean",
+      "source_sha256": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
+      "source_lines": 1549,
+      "reader_sha256": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
+      "reader_lines": 1549,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "51ddfc0ea6a1e43e6d715fe1a6306446b5844d8bae5f2ee8c0a8c3441061a1f6",
+      "dossier_code_sha256": "62ff7995956b2c1bca0bb859f21b1526ba86cc7ef034762b9ae797ab11e98ec4"
     },
     {
       "path": "TuzaBound/ExtremalAndDuality.lean",
@@ -17,7 +67,26 @@
       "reader_sha256": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
       "reader_lines": 1283,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab"
+      "dossier_sha256": "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab",
+      "dossier_code_sha256": "43e2a27082ad23f18d9f4afb88307e314cb2dbc70fc7a880102c8cd603ccca26",
+      "dossier_sha256s": [
+        "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab",
+        "b3844284b780fb16d5fc6635da953cdd8731e292c05d14175cb93d4dc2880c84"
+      ]
+    },
+    {
+      "path": "TuzaBound/FixedPoint.lean",
+      "source_sha256": "b557ddd8217051ac5ac444bfe742478d528b9ef4292934b545245dc2662ff8e7",
+      "source_lines": 201,
+      "reader_sha256": "b557ddd8217051ac5ac444bfe742478d528b9ef4292934b545245dc2662ff8e7",
+      "reader_lines": 201,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
+      "dossier_code_sha256": "5b2fcde082f148303c672fb4203bbdf17bcc39c68c096db42d1bb75150add2c7",
+      "dossier_sha256s": [
+        "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
+        "8f5a42ae6b33f2001e2e10f4d4fcc619939f2f9a088774d51c1f7d1d546b794d"
+      ]
     },
     {
       "path": "TuzaBound/LPCertificates.lean",
@@ -26,7 +95,48 @@
       "reader_sha256": "9cd195fc1fb3dbc33dc25b879c1c947004a59eb743cf72813e69106b126fb0fc",
       "reader_lines": 1255,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b"
+      "dossier_sha256": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b",
+      "dossier_code_sha256": "e2e267f133d226b338bb7fdf289a8847a4f65f0c4bef684582b09f297fe5b34b"
+    },
+    {
+      "path": "TuzaBound/Probability/Arborescence.lean",
+      "source_sha256": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
+      "source_lines": 325,
+      "reader_sha256": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
+      "reader_lines": 325,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ab95cd77057f4268652fa8b4b02a8eb2ad18071092bc20282f1c4008035adde0",
+      "dossier_code_sha256": "6cf5526edd2885e22f7b2f26261600de29756fba726985b2fe445794ae5353df"
+    },
+    {
+      "path": "TuzaBound/Probability/Average.lean",
+      "source_sha256": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
+      "source_lines": 321,
+      "reader_sha256": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
+      "reader_lines": 321,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "129d238ae8def2414815ed6e4f4f3451ba34d86c66d0c6a841d39cb2ff98b638",
+      "dossier_code_sha256": "d7bed993cfd4e569e8580c39c8b21fde13df6f1d5bc73b8b9bd35b131b77eb4c"
+    },
+    {
+      "path": "TuzaBound/Probability/Cut.lean",
+      "source_sha256": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
+      "source_lines": 252,
+      "reader_sha256": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
+      "reader_lines": 252,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "081fb0dd83b393ddf18dc902b74209122e6f5f28b3f5c7b93deae3da5662bcca",
+      "dossier_code_sha256": "36e3d08f771f679dce9475dad6d254966f025eb6d205c8b91fac0b7a94b7a3e1"
+    },
+    {
+      "path": "TuzaBound/Sanity.lean",
+      "source_sha256": "dd803075a662e2faf0a5773bc15214c21240e34d1a98a605d64459bbb726ec06",
+      "source_lines": 1015,
+      "reader_sha256": "dd803075a662e2faf0a5773bc15214c21240e34d1a98a605d64459bbb726ec06",
+      "reader_lines": 1015,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a61d8d747be80729c0f1db040651ad0723a466734a86045a4dec261a6b1e562c",
+      "dossier_code_sha256": "238c13a059586726275577e83892d64bb69fdced3b75ff2998e7c134ba630766"
     },
     {
       "path": "TuzaBound/TwoBookPartitions.lean",
@@ -35,7 +145,8 @@
       "reader_sha256": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
       "reader_lines": 1030,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44"
+      "dossier_sha256": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44",
+      "dossier_code_sha256": "2bc5df0a5e911f41da42b362483445c29ab7e23ed74304c46ebcf54ebeafb861"
     },
     {
       "path": "TuzaBound/Verify.lean",
@@ -44,21 +155,22 @@
       "reader_sha256": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee",
       "reader_lines": 1008,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "7d8a958820a5bcef7817e45e18c82ba3ff6191aa6d29d77ef9fee6983f366682"
+      "dossier_sha256": "7d8a958820a5bcef7817e45e18c82ba3ff6191aa6d29d77ef9fee6983f366682",
+      "dossier_code_sha256": "360c396ccafd376b9c5f46ff5265ddc409e8fff38c34f855fe74304e79425a6e"
     },
     {
       "path": "TuzaBound/fidelity.json",
       "source_sha256": "c7216ca9e0abec002bb819fe1497e2cb4519ad924a473c976b8e30dee6ec1871",
       "source_lines": 472,
-      "reader_sha256": "d99cf283493eb6a911ec4cb2f3f9eb667f6334f1a8adef01567cfb2eab5df32e",
-      "reader_lines": 424,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "544aa4b7e6ba62200a3eca3a422f0e30bfacdcc29ac45362d473c2cce14648a4",
+      "reader_lines": 425,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "TuzaBound/receipt.json",
-      "source_sha256": "f0ea320a15af14b5661f70cffcd717fe0308d7e17d6a8dd8712dcd307f8ed0ef",
-      "source_lines": 7461,
-      "reader_sha256": "d06a77496135aff8e936ed55a6443b2a777aa3118550cfc2696c4fd00a99cc08",
+      "source_sha256": "cc293bcf58617dd85f1e2e6fce409f6892d76ed86e052e6a7e0abb5dc95d4bf3",
+      "source_lines": 7462,
+      "reader_sha256": "c58abfdd81af07e1dbb15e2d72cf30d59983f5a5f3ca227c3a1b861c10f78b97",
       "reader_lines": 7067,
       "summary": "standalone reader metadata export"
     }

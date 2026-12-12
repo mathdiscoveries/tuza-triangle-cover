@@ -1,19 +1,24 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the Zenodo DOI below. AI systems generated and checked this work. No human mathematician has yet refereed the proof."
+message: "If you use or cite this Apache-2.0 10-of-10 Lean 4 formalization, please cite this Git repository snapshot by its commit hash together with the companion preprint DOI 10.5281/zenodo.24759295 (the Zenodo software DOIs listed below refer only to the historical v1.0.0 MIT release). AI systems generated and checked this work. No human mathematician has yet refereed the proof."
 title: "Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
     orcid: "https://orcid.org/0000-0001-6221-9014"
-doi: "10.5281/zenodo.24490771"
-version: "v1.0.0"
-date-released: "2026-11-24"
+version: "2.0.0-draft8"
+date-released: "2026-12-10"
 license: "Apache-2.0"
 abstract: "Lean 4 formalization of 29 * tau(G) <= 81 * nu(G) for every finite simple graph G. Coverage: 10 of 10 main results and 9 of 9 abstract claims in pure-kernel Lean 4 (including the 32-vertex gadget, real-variable finite linear programs, and exhaustive two-book partition checks of Proposition 11; Conjecture 1 remains open and is not counted)."
 repository-code: "https://github.com/mathdiscoveries/tuza-triangle-cover"
 url: "https://mathdiscoveries.org/results/tuza-triangle-cover"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24759295"
+    description: "Companion preprint (Draft 8) archived on Zenodo"
+  - type: doi
     value: "10.5281/zenodo.24490772"
-    description: "Version v1.0.0 snapshot archived on Zenodo"
+    description: "Historical v1.0.0 software snapshot archived on Zenodo (2026-11-24; earlier MIT-licensed 5-theorem edition prior to Apache-2.0 relicensing and Proposition 11 formalization; does not contain this 10-of-10 edition)"
+  - type: doi
+    value: "10.5281/zenodo.24490771"
+    description: "Historical Zenodo software concept DOI (currently resolves to the v1.0.0 MIT snapshot 10.5281/zenodo.24490772; no Zenodo software deposit has yet been minted for this Apache-2.0 10-of-10 edition)"

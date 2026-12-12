@@ -10,7 +10,7 @@ public import Challenge
 import Mathlib.Tactic
 
 /-!
-# Specification Sanity Tests and Non-Vacuity Witnesses for `TuzaBound`
+# Specification Sanity Tests and Hypothesis-Satisfiability Witnesses for `TuzaBound`
 
 Literal-mode tests against `Challenge.lean` (`namespace TuzaChallenge`):
 - kernel-matched `*_nonvacuous` witnesses for all 17 binder-bearing compared theorems;
@@ -942,7 +942,7 @@ theorem sanity_PartitionRootExchange_neg :
   rcases h with ⟨h1, _, _⟩ | ⟨h1, _, _⟩ | ⟨h1, _, _⟩ | ⟨h1, _, _⟩ | ⟨h1, _, _⟩ | ⟨h1, _, _⟩ <;>
     exact hnd h1
 
-/-! ## 8. Kernel-Matched Non-Vacuity Witnesses (All 17 Quantified Compared Theorems) -/
+/-! ## 8. Kernel-Matched Hypothesis-Satisfiability Witnesses (All 17 Quantified Compared Theorems) -/
 
 theorem tuza_bound_81_29_nat_nonvacuous :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (_ : SimpleGraph V), True :=
