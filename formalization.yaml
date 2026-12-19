@@ -4,25 +4,20 @@ version: "v0.4"
 project:
   name: "Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture"
   description: >-
-    For every finite simple graph G, 29 * tau(G) <= 81 * nu(G), where nu(G)
-    is the triangle packing number and tau(G) is the triangle transversal
-    number; that is, tau(G) <= (81/29) nu(G) ~= 2.793103 nu(G), below Sichen
-    Wang's 165/59 bound (arXiv:2609.13831). Extending Wang's MIT-licensed
-    tuza-lean library, the package proves the 699/250 and 81/29 bounds,
-    strictness and connected-component slack (Corollary 3), exact
-    infinite-depth LP optimality and primal/dual uniqueness (Theorems 5-7,
-    Proposition 8), infinite K_4 and K_5 sharpness families (Propositions
-    9-10), and the 32-vertex gadget, real-variable finite LP certificates,
-    and two-book partition checks (Proposition 11). Coverage: 10 of 10 main
-    results and 9 of 9 abstract claims in pure-kernel Lean 4 (zero sorry in
-    the proved theorems, zero native_decide, standard axioms only). Conjecture
-    1 (Tuza's conjecture) is open and not counted. AI systems generated and
-    checked this work. No human mathematician has yet refereed the proof.
-    Companion paper and verification archive:
-    https://mathdiscoveries.org/results/tuza-triangle-cover
+    Unconditional Lean 4 + Mathlib formalization proving 29 * tau(G) <= 81 * nu(G)
+    (tau(G) <= (81 / 29) * nu(G) ~= 2.793103 * nu(G)) for every finite simple graph G,
+    where nu(G) is the triangle packing number and tau(G) is the triangle transversal
+    number, strictly improving Sichen Wang's 165/59 bound (arXiv:2609.13831). Palomar
+    package comparison: 1 of 10 main results of the companion paper (Theorem 2, the
+    universal 81/29 bound; 5 compared declarations); the companion paper's full Lean
+    library covers 8 of 10 main results (1 by certificate, 1 by written proof). Extends
+    Wang's MIT-licensed sichen-wang/tuza-lean library
+    with helper-arborescence coupling, unmerged colored-family covers, and
+    opposite-edge elimination, together with non-vacuity checks nu(K_4) = 1 and
+    tau(K_4) = 2.
   authors:
     - "Tyler B. Hughes"
-  license: "Apache-2.0"
+  license: "MIT"
   responsible_maintainers:
     - "Tyler B. Hughes"
 
@@ -31,105 +26,40 @@ classification:
   msc2020: ["05C35", "05C70"]
 
 sources:
-  - title: "An 81/29 Upper Bound for Tuza's Conjecture via Helper Arborescences and Opposite-Edge Elimination"
-    authors:
-      - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.24759295"
-    type: paper
-    location: "https://doi.org/10.5281/zenodo.24759295"
-    relationship: formalizes
-    author_endorsement: participated
+  - title: "An 81/29 universal upper bound for Tuza's triangle-cover conjecture"
+    type: original-proof
+    relationship: other
     note: >-
-      The companion paper. All 10 of its 10 main results (Theorem 2, Corollary 3,
-      Theorems 4-7, Propositions 8-11, including Proposition 11(ii)'s finite
-      linear programs over the reals) and all 9 of its 9 abstract claims, together
-      with the Section 1 non-vacuity checks nu(K_4) = 1 and tau(K_4) = 2, are
-      formalized in pure-kernel Lean 4 and specified in Challenge.lean /
-      proved in Solution.lean / listed in comparator.json (zero sorry in
-      Solution.lean and library proofs; Challenge.lean intentionally holds 25
-      specification sorry placeholders per Palomar convention; zero
-      native_decide; standard axioms only). Conjecture 1 (Tuza's conjecture)
-      remains open and is not counted. The proof extends Sichen Wang's 165/59
-      argument with helper-arborescence coupling, unmerged colored-family
-      covers, opposite-edge elimination, and constant-coloring strictness, and
-      the Lean code extends Wang's MIT-licensed sichen-wang/tuza-lean. AI
-      systems generated and checked this work. No human mathematician has yet
-      refereed the proof. Companion page:
-      https://mathdiscoveries.org/results/tuza-triangle-cover.
-  - title: "A bound below 2.8 for Tuza's conjecture"
+      Helper-arborescence coupling, unmerged colored-family covers, and
+      opposite-edge elimination yielding 29 * tau(G) <= 81 * nu(G) for every
+      finite simple graph G, discovered and formalized by AI research systems
+      built and directed by Tyler B. Hughes extending Sichen Wang's MIT-licensed
+      tuza-lean repository.
+  - title: "An improved upper bound for Tuza's conjecture"
     authors:
       - "Sichen Wang"
     id: "https://arxiv.org/abs/2609.13831"
     type: paper
     location: "arXiv:2609.13831 (2026)"
-    relationship: adapts
-    note: >-
-      Read (per the companion paper). Proves tau(G) <= (165 / 59) * nu(G) and releases the
-      MIT-licensed Lean 4 formalization sichen-wang/tuza-lean. The bound
-      formalized here changes and extends this result: the companion paper
-      keeps Wang's four-cover architecture, book lemma and Lemma 2.3 covers
-      and adds helper-arborescence coupling and opposite-edge elimination to
-      reach 81/29, and the Lean code extends Wang's library. The package is
-      released under Apache 2.0; Wang's portions remain under his MIT
-      license, whose notice LICENSE reproduces.
-  - title: "An improved upper bound for Tuza's conjecture via 2-colorable triangle families"
-    authors:
-      - "L. Yi"
-    id: "https://arxiv.org/abs/2608.23010"
-    type: paper
-    location: "arXiv:2608.23010 (2026)"
     relationship: background
     note: >-
-      Read (per the companion paper). Proves tau(G) <= (63 / 22) * nu(G) and notes that
-      improving its bound for 2-colorable triangle families, whose constant cannot be below 2, can
-      lower the general constant in its argument to 54/19 at best.
+      Proves tau(G) <= (165 / 59) * nu(G) and releases the MIT-licensed Lean 4
+      formalization sichen-wang/tuza-lean that this repository directly extends.
   - title: "Packing and covering triangles in graphs"
     authors:
       - "Penny E. Haxell"
     id: "https://doi.org/10.1016/S0012-365X(98)00183-6"
     type: paper
     location: "Discrete Mathematics 195 (1999), 251-254"
-    relationship: adapts
-    note: >-
-      Read in full (published Discrete Mathematics 195 (1999), pp. 251-254).
-      Section 1 introduces the old-edge packing
-      construction (maximum independent family B of size nu(G), maximum
-      independent family B_1 of type-(B, 1) triangles with |B_1| = gamma * nu,
-      deleted graph G' with all triangles of type (B, 2) or (B, 3), and
-      residual packings B_2 and B') and proves Lemma 1 (first transversal
-      tau(G) <= (3 - gamma) * nu(G), i.e. t <= 3n - a), Lemmas 2-4, and
-      Theorem 5 (tau(G) <= (66 / 23) * nu(G), plus the induction remark
-      improving epsilon to (23 - sqrt(481)) / 8). The companion paper's
-      Haxell-Wang packing setup and row (3), used by Theorem 2 and formalized
-      in TuzaBound/Construction/Setup.lean (ported from Wang), adapt this
-      construction.
-  - title: "Conjecture (in Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, p. 888)"
-    authors:
-      - "Zsolt Tuza"
-    id: "https://old.renyi.hu/bolyai_archivum/37-2.PDF#page=451"
-    type: paper
-    location: "A. Hajnal, L. Lovász, and V. T. Sós (eds.), Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, North-Holland (1984), p. 888 (1981 Eger colloquium)"
     relationship: background
-    note: "Read in full (p. 888, scan p. 451, per the companion paper): original statement of Tuza's conjecture tau(G) <= 2 * nu(G), posed at the 1981 Eger meeting."
+    note: "Establishes the classical universal bound tau(G) <= (66 / 23) * nu(G)."
   - title: "A conjecture on triangles of graphs"
     authors:
       - "Zsolt Tuza"
     type: paper
     location: "Graphs and Combinatorics 6 (1990), 373-380"
     relationship: background
-    note: "Follow-up article on Tuza's conjecture (originally posed at the 1981 Eger meeting and published in 1984, p. 888); bibliographic reference only (full text not read)."
-  - title: "Tuza's conjecture is asymptotically tight for dense graphs"
-    authors:
-      - "J. D. Baron"
-      - "Jeff Kahn"
-    id: "https://doi.org/10.1017/S0963548316000067"
-    type: paper
-    location: "Combinatorics, Probability and Computing 25 (2016), 645-667"
-    relationship: background
-    note: >-
-      Read in part (Introduction and Theorem 1.3 per the companion paper):
-      shows that for every alpha > 0, arbitrarily large dense graphs satisfy
-      tau > (1 - o(1)) |E| / 2 and nu < (1 + alpha) |E| / 4.
+    note: "Poses Tuza's conjecture tau(G) <= 2 * nu(G)."
 
 related_formalizations:
   - id: "https://github.com/sichen-wang/tuza-lean"
@@ -138,23 +68,14 @@ related_formalizations:
 
 status:
   scope: >-
-    All 10 of 10 main results of the companion paper (all 10 specified in
-    Challenge.lean and proved in Solution.lean / comparator.json) and all 9 of
-    9 abstract claims are unconditionally proved in pure-kernel Lean 4 +
-    Mathlib with standard axioms only (zero sorry in Solution.lean and
-    TuzaBound proofs — Challenge.lean intentionally holds 25 specification
-    sorry placeholders per Palomar convention — zero native_decide): Theorem 2
-    (29 * tau(G) <= 81 * nu(G), rational form, and an edge transversal),
-    Corollary 3 (29 * tau(G) + 1 <= 81 * nu(G) for nu(G) > 0 and -q over q
-    triangle-bearing connected components), Theorem 4 (250 * tau(G) <= 699 * nu(G)),
-    Theorems 5-7 (exact 81/29 infinite-depth LP optimality, primal extreme-ray
-    uniqueness, and six-row dual uniqueness), Proposition 8 (699/250 Stage-1 LP
-    barrier), Propositions 9-10 (infinite k*K_4 and k*K_5 sharpness families),
-    and Proposition 11 (32-vertex gadget H_{14,3,1}, real-variable finite LP
-    ablation/deletion/slice certificates and uniqueness, and exhaustive
-    two-book set-partition checks), plus non-vacuity checks nu(K_4) = 1 and
-    tau(K_4) = 2. Conjecture 1 (Tuza's conjecture) remains open and is not
-    counted.
+    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
+    sorry, zero native_decide): 29 * tau(G) <= 81 * nu(G), the rational form
+    tau(G) <= (81 / 29) * nu(G), the explicit transversal witness
+    exists_small_triangle_transversal_81_29, and non-vacuity on K_4
+    (nu(K_4) = 1, tau(K_4) = 2), for every finite simple graph G. Companion
+    finite-graph experiments and the 32-vertex gadget in the accompanying
+    manuscript are verified separately in exact rational Python and are not
+    required for the 81/29 theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -163,26 +84,11 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems"
+      framework: "AI research system pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
-        AI systems discovered the cover inequalities and formalized all 10 of 10
-        main results in pure-kernel Lean 4 + Mathlib on top of Sichen Wang's
-        MIT-licensed tuza-lean library, with local kernel checks via the default
-        lake build (TuzaBound, Challenge, Solution) together with separate
-        explicit checks lake build TuzaBound.Verify / lake env lean
-        TuzaBound/Verify.lean (681 explicit #print axioms queries and 261 #check
-        type checks — 241 overlapping and 20 type-checked only without an
-        individual #print axioms query, including
-        TuzaBound.IsValidInfiniteHierarchyPoint8129 and
-        TuzaBound.triangleBearingComponents — covering 701 distinct selected
-        declarations across TuzaBound, where the recorded per-declaration
-        standard-axiom guarantee applies to the 681 axiom-queried declarations
-        and some auxiliary public definitions such as TuzaBound.triangleEdges
-        and TuzaBound.support are not individually queried) and lake build TuzaBound.Sanity / lake env lean
-        TuzaBound/Sanity.lean (133 public sanity theorems plus 9 private helper
-        theorems), packaged for Palomar Comparator verification. Individual AI
-        model identities and versions are unrecorded in this archive (models:
-        []).
+        Autonomous builder, adversarial falsifier, and reviewer agents
+        discovered the cover inequalities and formalized them in Lean 4 +
+        Mathlib on top of Sichen Wang's MIT-licensed tuza-lean library.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -190,190 +96,49 @@ automation:
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
   notes: >-
-    The human author (Tyler B. Hughes) handled problem selection, workflow
-    operation, and release curation; AI systems carried out mathematical
-    discovery, Lean 4 formalization extending sichen-wang/tuza-lean, and
-    workflow-internal statement-fidelity mapping; local mechanical checking was
-    performed by the default lake build (TuzaBound, Challenge, Solution), the
-    Lean 4.35 kernel, and the separate explicit checks lake build
-    TuzaBound.Verify / lake env lean TuzaBound/Verify.lean and lake build
-    TuzaBound.Sanity / lake env lean TuzaBound/Sanity.lean, while Palomar
-    Comparator verification is performed
-    through the Palomar submission pipeline. Specific AI model identities and
-    versions are unrecorded (models: []). No human mathematician has yet
-    refereed the proof.
+    The cover inequalities and their Lean 4 formalization extending
+    sichen-wang/tuza-lean were produced by AI research systems built and directed
+    by Tyler B. Hughes. No human mathematician has yet refereed the proof.
 
 fidelity:
-  divergences: >-
-    All 10 main results (Theorem 2, Corollary 3, Theorems 4-7, Propositions
-    8-11) are compared at exact fidelity, including Proposition 11(ii)'s
-    finite linear programs over R. Minor representational notes: in
-    Proposition 11(ii), the ablation ladder is formalized from 699/250 to
-    81/29 (the 165/59 historical baseline is Wang's result and is not
-    re-proved here), and multipliers certify a bound when they are nonnegative
-    with positive sum (all Table 1 sums are positive); in Proposition 11(iii),
-    a set partition is an equivalence relation (Setoid), with the partition
-    count also stated for Setoid.IsPartition; dual uniqueness is formalized
-    over Q for the six-row certificate (Theorem 7, dual_certificate_81_29_unique).
+  divergences: ""
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated statement-fidelity assessment)"
+    - "Internal adversarial falsifier and reviewer agents"
   notes: >-
-    Workflow-internal automated statement-fidelity assessment pinned in
-    TuzaBound/fidelity.json (25 of 25 compared Challenge.lean claims mapped
-    against the companion paper's version 7 claims ledger and 56 packet
-    definitions — prior to the version 8 preprint cited in CITATION.cff; no
-    separate version 8 fidelity ledger is pinned in this repository — with 27
-    non-blocking arithmetic and domain footgun signoffs), paired with local Lean 4.35 kernel checks recorded in
-    TuzaBound/receipt.json, TuzaBound/Verify.lean (681 explicit #print axioms
-    queries and 261 #check type checks — 241 overlapping and 20 checked for
-    type only without an individual #print axioms query, including
-    TuzaBound.IsValidInfiniteHierarchyPoint8129 and
-    TuzaBound.triangleBearingComponents — covering 701 distinct selected
-    declarations across TuzaBound, excluding some auxiliary public definitions
-    such as TuzaBound.triangleEdges and TuzaBound.support; the recorded
-    per-declaration standard-axiom guarantee applies specifically to the 681
-    axiom-queried declarations), and TuzaBound/Sanity.lean (133 public sanity theorems: 17
-    hypothesis-satisfiability witnesses for binder-bearing compared theorems and 116
-    definition calibration tests covering 55 surface definitions plus
-    SevenRowLP and SixRowLP, alongside 9 private helper theorems). By Palomar
-    convention, Challenge.lean intentionally holds 25 specification sorry
-    placeholders, whereas Solution.lean and all TuzaBound library proofs are
-    sorry-free. No independent human review, external blind-audit transcript,
-    or completed Palomar Comparator execution report is pinned in this
-    repository; Palomar Comparator checking and automated editorial review are
-    performed through the Palomar submission pipeline. No human mathematician
-    has yet refereed the proof.
+    Checked by separate internal falsifier and reviewer agents and audited for
+    standard axioms only via TuzaBound/Verify.lean. Not yet refereed by a human
+    mathematician.
 
 alignment:
   namespace: "TuzaChallenge"
   statements:
-    - source: "Theorem 2: Universal 81/29 bound (natural-number form)"
+    - source: "Universal 81/29 bound (natural-number form)"
       lean: "TuzaChallenge.tuza_bound_81_29_nat"
       module: "Challenge"
       status: proved
       note: "Unconditional 29 * tau(G) <= 81 * nu(G) for every finite simple graph G."
-    - source: "Theorem 2: Universal 81/29 bound (rational form)"
+    - source: "Universal 81/29 bound (rational form)"
       lean: "TuzaChallenge.tuza_bound_81_29"
       module: "Challenge"
       status: proved
       note: "Unconditional tau(G) <= (81 / 29) * nu(G) over Q."
-    - source: "Theorem 2: Explicit edge-transversal witness"
+    - source: "Explicit edge-transversal witness"
       lean: "TuzaChallenge.exists_small_triangle_transversal_81_29"
       module: "Challenge"
       status: proved
       note: "Explicit edge subset C <= E(G) hitting every triangle with 29 * |C| <= 81 * nu(G)."
-    - source: "Section 1 non-vacuity on K_4 (packing number)"
+    - source: "Non-vacuity on K_4 (packing number)"
       lean: "TuzaChallenge.nu_complete4"
       module: "Challenge"
       status: proved
       note: "Verifies nu(K_4) = 1."
-    - source: "Section 1 non-vacuity on K_4 (transversal number)"
+    - source: "Non-vacuity on K_4 (transversal number)"
       lean: "TuzaChallenge.tau_complete4"
       module: "Challenge"
       status: proved
       note: "Verifies tau(K_4) = 2."
-    - source: "Corollary 3(a): Strict finite-graph slack for nu(G) > 0"
-      lean: "TuzaChallenge.tuza_bound_81_29_strict"
-      module: "Challenge"
-      status: proved
-      note: "Constant-coloring averaging proof that 0 < nu(G) implies 29 * tau(G) + 1 <= 81 * nu(G)."
-    - source: "Corollary 3(b): Connected-component strengthening"
-      lean: "TuzaChallenge.tuza_bound_81_29_components"
-      module: "Challenge"
-      status: proved
-      note: "29 * tau(G) + q <= 81 * nu(G) where q counts triangle-bearing connected components."
-    - source: "Corollary 3: Combined strict finite-graph slack"
-      lean: "TuzaChallenge.cor_strict"
-      module: "Challenge"
-      status: proved
-      note: "Combined statement of Corollary 3(a) and Corollary 3(b)."
-    - source: "Theorem 4: Stage-1 helper-coupling bound (natural-number form)"
-      lean: "TuzaChallenge.tuza_bound_nat"
-      module: "Challenge"
-      status: proved
-      note: "Unconditional 250 * tau(G) <= 699 * nu(G) for every finite simple graph G."
-    - source: "Theorem 4: Stage-1 helper-coupling bound (rational form)"
-      lean: "TuzaChallenge.tuza_bound"
-      module: "Challenge"
-      status: proved
-      note: "Unconditional tau(G) <= (699 / 250) * nu(G) over Q."
-    - source: "Theorem 4: Stage-1 edge-transversal witness"
-      lean: "TuzaChallenge.exists_small_triangle_transversal"
-      module: "Challenge"
-      status: proved
-      note: "Explicit edge subset C <= E(G) hitting every triangle with 250 * |C| <= 699 * nu(G)."
-    - source: "Theorem 5: Exact 81/29 infinite-depth LP barrier"
-      lean: "TuzaChallenge.infinite_depth_lp_81_29_exact"
-      module: "Challenge"
-      status: proved
-      note: "Global upper bound t <= (81/29)*n and positive-scale attainment across all depths."
-    - source: "Theorem 6: Primal extreme-ray uniqueness"
-      lean: "TuzaChallenge.infinite_depth_lp_81_29_primal_unique"
-      module: "Challenge"
-      status: proved
-      note: "Unique optimal primal ray (6, 23, 18, 6, 6, 0, 6) * (n/29) with vanishing tail."
-    - source: "Theorem 7: Six-row dual certificate uniqueness"
-      lean: "TuzaChallenge.dual_certificate_81_29_unique"
-      module: "Challenge"
-      status: proved
-      note: "Unique normalized six-row dual multiplier vector (10, 4, 8, 1, 2, 4) / 29."
-    - source: "Proposition 8: Pre-elimination Stage-1 LP barrier"
-      lean: "TuzaChallenge.infinite_depth_lp_exact_699_250"
-      module: "Challenge"
-      status: proved
-      note: "Exact 699/250 optimality across all depths of the Stage-1 rational hierarchy."
-    - source: "Proposition 9: Packing number of k * K_4"
-      lean: "TuzaChallenge.nu_disjointK4"
-      module: "Challenge"
-      status: proved
-      note: "nu(k * K_4) = k for every k : Nat."
-    - source: "Proposition 9: Transversal number of k * K_4"
-      lean: "TuzaChallenge.tau_disjointK4"
-      module: "Challenge"
-      status: proved
-      note: "tau(k * K_4) = 2 * k for every k : Nat."
-    - source: "Proposition 9: Infinite K_4 sharpness family"
-      lean: "TuzaChallenge.tuza_tight_disjointK4"
-      module: "Challenge"
-      status: proved
-      note: "tau(k * K_4) = 2 * nu(k * K_4) for every k : Nat."
-    - source: "Proposition 10: Packing number of k * K_5"
-      lean: "TuzaChallenge.nu_disjointK5"
-      module: "Challenge"
-      status: proved
-      note: "nu(k * K_5) = 2 * k for every k : Nat."
-    - source: "Proposition 10: Transversal number of k * K_5"
-      lean: "TuzaChallenge.tau_disjointK5"
-      module: "Challenge"
-      status: proved
-      note: "tau(k * K_5) = 4 * k for every k : Nat."
-    - source: "Proposition 10: Infinite K_5 sharpness family"
-      lean: "TuzaChallenge.tuza_tight_disjointK5"
-      module: "Challenge"
-      status: proved
-      note: "tau(k * K_5) = 2 * nu(k * K_5) for every k : Nat."
-    - source: "Proposition 11(i): Companion 32-vertex gadget H_{14,3,1}"
-      lean: "TuzaChallenge.prop_gadget_part_i"
-      module: "Challenge"
-      status: proved
-      note: "The graph H_{14,3,1}, given by its edge lists (32 vertices, none isolated; 14 red, 48 blue), has 32 triangles, each with one red edge, 3-layer maximum packings (14,3,1), private counts (0,0,1), cover formulas (36,36,36), nu = tau = 14."
-    - source: "Proposition 11(ii): Real-variable LP ablation ladder, deletions, slices and their multipliers, uniqueness, and Wang's point"
-      lean: "TuzaChallenge.prop_gadget_part_ii"
-      module: "Challenge"
-      status: proved
-      note: "Over R: maxima for 5 ablations, 7 one-row deletions, 8 conditional slices with the multipliers of Table 1 certifying them, 3 neutral coordinates, uniqueness of the seven-row maximizer, and the right sides 165/59 and 141/59 of rows (3) and (5) at Wang's point."
-    - source: "Proposition 11(iii): Exhaustive two-book set-partition checks"
-      lean: "TuzaChallenge.prop_gadget_part_iii"
-      module: "Challenge"
-      status: proved
-      note: "The 115,975 set partitions of ten names (28 admissible, each with the exchange) and the 21,147 of nine names (12 admissible, each with the exchange)."
-    - source: "Proposition 11: Combined companion gadget, real-variable LP checks, and two-book partitions"
-      lean: "TuzaChallenge.prop_gadget"
-      module: "Challenge"
-      status: proved
-      note: "The conjunction of the three parts above, with the finite linear programs over R."
 
 acknowledgements: "Extends Sichen Wang's MIT-licensed sichen-wang/tuza-lean on Lean 4 and Mathlib."
