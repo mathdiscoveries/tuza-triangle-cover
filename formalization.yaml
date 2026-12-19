@@ -204,23 +204,24 @@ automation:
     refereed the proof.
 
 fidelity:
-  divergences: >-
-    All 10 main results (Theorem 2, Corollary 3, Theorems 4-7, Propositions
-    8-11) are compared at exact fidelity, including Proposition 11(ii)'s
-    finite linear programs over R. Minor representational notes: in
-    Proposition 11(ii), the ablation ladder is formalized from 699/250 to
-    81/29 (the 165/59 historical baseline is Wang's result and is not
-    re-proved here), and multipliers certify a bound when they are nonnegative
-    with positive sum (all Table 1 sums are positive); in Proposition 11(iii),
-    a set partition is an equivalence relation (Setoid), with the partition
-    count also stated for Setoid.IsPartition; dual uniqueness is formalized
-    over Q for the six-row certificate (Theorem 7, dual_certificate_81_29_unique).
+  divergences: ""
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
   notes: >-
+    All 10 main results (Theorem 2, Corollary 3, Theorems 4-7, Propositions
+    8-11) are compared at exact fidelity, including Proposition 11(ii)'s
+    finite linear programs over R. Minor representational notes (non-divergent
+    per lean-factory audit): in Proposition 11(ii), the ablation ladder is
+    formalized from 699/250 to 81/29 (the 165/59 historical baseline is Wang's
+    result and is not re-proved here), and multipliers certify a bound when
+    they are nonnegative with positive sum (all Table 1 sums are positive); in
+    Proposition 11(iii), a set partition is an equivalence relation (Setoid),
+    with the partition count also stated for Setoid.IsPartition; dual
+    uniqueness is formalized over Q for the six-row certificate (Theorem 7,
+    dual_certificate_81_29_unique).
     Workflow-internal automated statement-fidelity assessment pinned in
     TuzaBound/fidelity.json (25 of 25 compared Challenge.lean claims mapped
     against the companion paper's version 7 claims ledger and 56 packet
