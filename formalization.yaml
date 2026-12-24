@@ -214,7 +214,7 @@ review:
     All 10 main results (Theorem 2, Corollary 3, Theorems 4-7, Propositions
     8-11) are compared at exact fidelity, including Proposition 11(ii)'s
     finite linear programs over R. Minor representational notes (non-divergent
-    per lean-factory audit): in Proposition 11(ii), the ablation ladder is
+    per automated audit): in Proposition 11(ii), the ablation ladder is
     formalized from 699/250 to 81/29 (the 165/59 historical baseline is Wang's
     result and is not re-proved here), and multipliers certify a bound when
     they are nonnegative with positive sum (all Table 1 sums are positive); in
