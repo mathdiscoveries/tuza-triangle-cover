@@ -7,8 +7,9 @@ project:
     For every finite simple graph G, 29 * tau(G) <= 81 * nu(G), where nu(G)
     is the triangle packing number and tau(G) is the triangle transversal
     number; that is, tau(G) <= (81/29) nu(G) ~= 2.793103 nu(G), below Sichen
-    Wang's 165/59 bound (arXiv:2609.13831). Extending Wang's MIT-licensed
-    tuza-lean library, the package proves the 699/250 and 81/29 bounds,
+    Wang's 165/59 bound (arXiv:2609.13831). A newer unrefereed preprint
+    (arXiv:2612.12882) claims 8/3 for the same class. Extending Wang's
+    MIT-licensed tuza-lean library, the package proves the 699/250 and 81/29 bounds,
     strictness and connected-component slack (Corollary 3), exact
     infinite-depth LP optimality and primal/dual uniqueness (Theorems 5-7,
     Proposition 8), infinite K_4 and K_5 sharpness families (Propositions
@@ -72,6 +73,18 @@ sources:
       reach 81/29, and the Lean code extends Wang's library. The package is
       released under Apache 2.0; Wang's portions remain under his MIT
       license, whose notice LICENSE reproduces.
+  - title: "A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture"
+    authors:
+      - "Nguyen Minh Vuong"
+    id: "https://arxiv.org/abs/2612.12882"
+    type: paper
+    location: "arXiv:2612.12882v1 (December 8, 2026)"
+    relationship: background
+    note: >-
+      Later work, read in part (statement, introduction, Sections 7 and 8).
+      Theorem 1 states 3 * tau(G) <= 8 * nu(G) for every finite simple graph.
+      An unrefereed preprint; if it is correct, it supersedes the 81/29 bound
+      formalized here.
   - title: "An improved upper bound for Tuza's conjecture via 2-colorable triangle families"
     authors:
       - "L. Yi"
