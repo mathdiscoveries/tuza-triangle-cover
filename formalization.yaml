@@ -84,7 +84,7 @@ sources:
       Later work, read in part (statement, introduction, Sections 7 and 8).
       Theorem 1 states 3 * tau(G) <= 8 * nu(G) for every finite simple graph.
       An unrefereed preprint; if it is correct, it supersedes the 81/29 bound
-      formalized here.
+      of this package. Nothing from it is used or proved in this package.
   - title: "An improved upper bound for Tuza's conjecture via 2-colorable triangle families"
     authors:
       - "L. Yi"
@@ -148,6 +148,12 @@ related_formalizations:
   - id: "https://github.com/sichen-wang/tuza-lean"
     relationship: builds-on
     note: "Upstream MIT-licensed Lean 4 formalization of tau(G) <= (165 / 59) * nu(G)."
+  - id: "https://github.com/ifncao/tuza-conjecture-bounds"
+    relationship: other
+    note: "Later Lean 4 package by Y. Cao stating tau(G) <= (651 / 235) * nu(G), a smaller constant than 81 / 29; it extends Wang's library and this one. README and theorem statements read; not rebuilt here."
+  - id: "https://github.com/ZhaoYiwei2005/tuza-153-55-lean"
+    relationship: other
+    note: "Later Lean 4 package by Y. Zhao stating tau(G) <= (153 / 55) * nu(G), a smaller constant than 81 / 29. README and theorem statements read; not rebuilt here."
 
 status:
   scope: >-
