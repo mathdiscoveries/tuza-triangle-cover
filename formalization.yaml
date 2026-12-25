@@ -7,7 +7,7 @@ project:
     For every finite simple graph G, 29 * tau(G) <= 81 * nu(G), where nu(G)
     is the triangle packing number and tau(G) is the triangle transversal
     number; that is, tau(G) <= (81/29) nu(G) ~= 2.793103 nu(G), below Sichen
-    Wang's 165/59 bound (arXiv:2609.13831). A newer unrefereed preprint
+    Wang's 165/59 bound (arXiv:2609.13831). A newer preprint
     (arXiv:2612.12882) claims 8/3 for the same class. Extending Wang's
     MIT-licensed tuza-lean library, the package proves the 699/250 and 81/29 bounds,
     strictness and connected-component slack (Corollary 3), exact
@@ -19,7 +19,7 @@ project:
     the proved theorems, zero native_decide, standard axioms only). Conjecture
     1 (Tuza's conjecture) is open and not counted. AI systems generated and
     checked this work. No human mathematician has yet refereed the proof.
-    Companion paper and verification archive:
+    Companion paper and result page:
     https://mathdiscoveries.org/results/tuza-triangle-cover
   authors:
     - "Tyler B. Hughes"
@@ -83,7 +83,7 @@ sources:
     note: >-
       Later work, read in part (statement, introduction, Sections 7 and 8).
       Theorem 1 states 3 * tau(G) <= 8 * nu(G) for every finite simple graph.
-      An unrefereed preprint; if it is correct, it supersedes the 81/29 bound
+      A preprint; if it is correct, it supersedes the 81/29 bound
       of this package. Nothing from it is used or proved in this package.
   - title: "An improved upper bound for Tuza's conjecture via 2-colorable triangle families"
     authors:
@@ -199,7 +199,7 @@ automation:
         and TuzaBound.support are not individually queried) and lake build TuzaBound.Sanity / lake env lean
         TuzaBound/Sanity.lean (133 public sanity theorems plus 9 private helper
         theorems), packaged for Palomar Comparator verification. Individual AI
-        model identities and versions are unrecorded in this archive (models:
+        model identities and versions are unrecorded in this package (models:
         []).
       cost:
         wall_time: "not tracked"

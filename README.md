@@ -2,7 +2,7 @@
 
 [![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24759295.svg)](https://doi.org/10.5281/zenodo.24759295)
 
-Companion paper, verification archive, and prior-work logs:
+Companion paper and result page:
 [https://mathdiscoveries.org/results/tuza-triangle-cover](https://mathdiscoveries.org/results/tuza-triangle-cover).
 
 Unconditional pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization proving
@@ -16,9 +16,9 @@ $29\,\tau(G) + q \le 81\,\nu(G)$ across $q$ triangle-bearing connected
 components, the companion infinite-depth LP and sharpness-family results of
 the manuscript, and Proposition 11 (including its real-variable finite linear programs).
 
-**Newer bounds.** Unrefereed preprints that appeared after this bound claim
+**Newer bounds.** Preprints that appeared after this bound claim
 smaller ones for the same class, every finite simple graph. Vuong's
-[arXiv:2612.12882](https://arxiv.org/abs/2612.12882) (December 8, 2026) proves
+[arXiv:2612.12882](https://arxiv.org/abs/2612.12882) (December 8, 2026) claims
 $\tau(G)\le\frac{8}{3}\,\nu(G)$; if it is correct, it supersedes the $81/29$ bound
 here. Two public Lean 4 packages also state proofs of smaller bounds:
 $\frac{651}{235}$ ([Y. Cao](https://github.com/ifncao/tuza-conjecture-bounds)) and
@@ -81,7 +81,7 @@ AI systems generated and checked this work. No human mathematician has yet refer
 
 ## Prior Work and Antecedents
 
-- **Nguyen Minh Vuong**, *"A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture"* (`https://arxiv.org/abs/2612.12882`, December 8, 2026) — Later work; read in part (statement, introduction, Sections 7 and 8). Theorem 1 states `3 * tau(G) <= 8 * nu(G)` for every finite simple graph. An unrefereed preprint that builds on the constructions of Haxell and Wang; if correct, it supersedes the `81/29` bound formalized here.
+- **Nguyen Minh Vuong**, *"A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture"* (`https://arxiv.org/abs/2612.12882`, December 8, 2026) — Later work; read in part (statement, introduction, Sections 7 and 8). Theorem 1 states `3 * tau(G) <= 8 * nu(G)` for every finite simple graph. A preprint that builds on the constructions of Haxell and Wang; if correct, it supersedes the `81/29` bound formalized here.
 - **Sichen Wang**, *"A bound below 2.8 for Tuza's conjecture"* (`https://arxiv.org/abs/2609.13831`) — Read (per the companion paper). Proves `tau(G) <= (165 / 59) * nu(G)` and releases the MIT-licensed Lean 4 formalization `sichen-wang/tuza-lean`. The bound formalized here extends this architecture by keeping Wang's four-cover setup, book lemma, and Lemma 2.3 covers while adding helper-arborescence coupling and opposite-edge elimination to reach `81/29`.
 - **L. Yi**, *"An improved upper bound for Tuza's conjecture via 2-colorable triangle families"* (`https://arxiv.org/abs/2608.23010`) — Read (per the companion paper). Proves `tau(G) <= (63 / 22) * nu(G)` and notes that improving its bound for 2-colorable triangle families, whose constant cannot be below 2, can lower the general constant in its argument to `54/19` at best.
 - **Penny E. Haxell**, *"Packing and covering triangles in graphs"* (`https://doi.org/10.1016/S0012-365X(98)00183-6`) — Read in full (Discrete Mathematics 195 (1999), pp. 251–254). Section 1 introduces the old-edge packing construction (maximum packing `B` of size `nu(G)`, maximum type-`(B, 1)` family `B_1`, deleted graph `G'`, and residual packings `B_2` and `B'`) and proves Lemma 1 (`tau(G) <= (3 - gamma) * nu(G)`) and Theorem 5 (`tau(G) <= (66 / 23) * nu(G)`), which the Haxell–Wang packing setup adapts.
