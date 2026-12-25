@@ -15,7 +15,7 @@ project:
     Proposition 8), infinite K_4 and K_5 sharpness families (Propositions
     9-10), and the 32-vertex gadget, real-variable finite LP certificates,
     and two-book partition checks (Proposition 11). Coverage: 10 of 10 main
-    results and 9 of 9 abstract claims in pure-kernel Lean 4 (zero sorry in
+    results in pure-kernel Lean 4 (zero sorry in
     the proved theorems, zero native_decide, standard axioms only). Conjecture
     1 (Tuza's conjecture) is open and not counted. AI systems generated and
     checked this work. No human mathematician has yet refereed the proof.
@@ -43,7 +43,7 @@ sources:
     note: >-
       The companion paper. All 10 of its 10 main results (Theorem 2, Corollary 3,
       Theorems 4-7, Propositions 8-11, including Proposition 11(ii)'s finite
-      linear programs over the reals) and all 9 of its 9 abstract claims, together
+      linear programs over the reals), together
       with the Section 1 non-vacuity checks nu(K_4) = 1 and tau(K_4) = 2, are
       formalized in pure-kernel Lean 4 and specified in Challenge.lean /
       proved in Solution.lean / listed in comparator.json (zero sorry in
@@ -158,8 +158,7 @@ related_formalizations:
 status:
   scope: >-
     All 10 of 10 main results of the companion paper (all 10 specified in
-    Challenge.lean and proved in Solution.lean / comparator.json) and all 9 of
-    9 abstract claims are unconditionally proved in pure-kernel Lean 4 +
+    Challenge.lean and proved in Solution.lean / comparator.json) are unconditionally proved in pure-kernel Lean 4 +
     Mathlib with standard axioms only (zero sorry in Solution.lean and
     TuzaBound proofs — Challenge.lean intentionally holds 25 specification
     sorry placeholders per Palomar convention — zero native_decide): Theorem 2
