@@ -1,0 +1,542 @@
+{
+  "checks": [],
+  "input_params": [
+    {
+      "key": "stage1_a",
+      "note": "input_param:Stage-1 witness coordinate a",
+      "raw": "51"
+    },
+    {
+      "key": "stage1_b",
+      "note": "input_param:Stage-1 witness coordinate b",
+      "raw": "159"
+    },
+    {
+      "key": "stage1_m",
+      "note": "input_param:Stage-1 witness coordinate m",
+      "raw": "199"
+    },
+    {
+      "key": "stage1_p0",
+      "note": "input_param:Stage-1 witness p_0",
+      "raw": "42"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "ablation_5_2": {
+      "auxiliary": false,
+      "key": "ablation_5_2",
+      "note": "Ablation LP optimum ablation_5_2",
+      "ratio": null,
+      "raw": "109/39",
+      "tex": "109/39",
+      "word": null
+    },
+    "ablation_5_3": {
+      "auxiliary": false,
+      "key": "ablation_5_3",
+      "note": "Ablation LP optimum ablation_5_3",
+      "ratio": null,
+      "raw": "3687/1319",
+      "tex": "3687/1319",
+      "word": null
+    },
+    "ablation_six": {
+      "auxiliary": false,
+      "key": "ablation_six",
+      "note": "Ablation LP optimum ablation_six",
+      "ratio": null,
+      "raw": "81/29",
+      "tex": "81/29",
+      "word": null
+    },
+    "ablation_stage1": {
+      "auxiliary": false,
+      "key": "ablation_stage1",
+      "note": "Ablation LP optimum ablation_stage1",
+      "ratio": null,
+      "raw": "699/250",
+      "tex": "699/250",
+      "word": null
+    },
+    "ablation_wang_depth": {
+      "auxiliary": false,
+      "key": "ablation_wang_depth",
+      "note": "Ablation LP optimum ablation_wang_depth",
+      "ratio": null,
+      "raw": "4071/1457",
+      "tex": "4071/1457",
+      "word": null
+    },
+    "basin_saving": {
+      "auxiliary": false,
+      "key": "basin_saving",
+      "note": "4-book helper basin exact local saving 37/128",
+      "ratio": null,
+      "raw": "37/128",
+      "tex": "37/128",
+      "word": null
+    },
+    "basin_secant": {
+      "auxiliary": false,
+      "key": "basin_secant",
+      "note": "4-book helper basin secant lower bound 7/32",
+      "ratio": null,
+      "raw": "7/32",
+      "tex": "7/32",
+      "word": null
+    },
+    "bell_10": {
+      "auxiliary": false,
+      "key": "bell_10",
+      "note": "Set partitions of 10 names (Bell_10)",
+      "ratio": null,
+      "raw": "115975",
+      "tex": "115{,}975",
+      "word": "one hundred fifteen thousand nine hundred seventy-five"
+    },
+    "bell_10_adm": {
+      "auxiliary": false,
+      "key": "bell_10_adm",
+      "note": "Admissible Case 1 partitions",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "bell_9": {
+      "auxiliary": false,
+      "key": "bell_9",
+      "note": "Set partitions of 9 names (Bell_9)",
+      "ratio": null,
+      "raw": "21147",
+      "tex": "21{,}147",
+      "word": "twenty-one thousand one hundred forty-seven"
+    },
+    "bell_9_adm": {
+      "auxiliary": false,
+      "key": "bell_9_adm",
+      "note": "Admissible Case 2 partitions",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "del_3": {
+      "auxiliary": false,
+      "key": "del_3",
+      "note": "One-row deletion del_3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": null
+    },
+    "del_4dd": {
+      "auxiliary": false,
+      "key": "del_4dd",
+      "note": "One-row deletion del_4dd",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": null
+    },
+    "del_5": {
+      "auxiliary": false,
+      "key": "del_5",
+      "note": "One-row deletion del_5",
+      "ratio": null,
+      "raw": "37/13",
+      "tex": "37/13",
+      "word": null
+    },
+    "del_5dd": {
+      "auxiliary": false,
+      "key": "del_5dd",
+      "note": "One-row deletion del_5dd",
+      "ratio": null,
+      "raw": "699/250",
+      "tex": "699/250",
+      "word": null
+    },
+    "del_6a": {
+      "auxiliary": false,
+      "key": "del_6a",
+      "note": "One-row deletion del_6a",
+      "ratio": null,
+      "raw": "45/16",
+      "tex": "45/16",
+      "word": null
+    },
+    "del_6b": {
+      "auxiliary": false,
+      "key": "del_6b",
+      "note": "One-row deletion del_6b",
+      "ratio": null,
+      "raw": "81/29",
+      "tex": "81/29",
+      "word": null
+    },
+    "del_6c": {
+      "auxiliary": false,
+      "key": "del_6c",
+      "note": "One-row deletion del_6c",
+      "ratio": null,
+      "raw": "81/29",
+      "tex": "81/29",
+      "word": null
+    },
+    "gadget_blue": {
+      "auxiliary": false,
+      "key": "gadget_blue",
+      "note": "Blue edges of H_{14,3,1}",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "gadget_edges": {
+      "auxiliary": false,
+      "key": "gadget_edges",
+      "note": "Edges of H_{14,3,1}",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "gadget_formula": {
+      "auxiliary": false,
+      "key": "gadget_formula",
+      "note": "Common value 36 of the three cover formulas on H_{14,3,1}",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "gadget_nu": {
+      "auxiliary": false,
+      "key": "gadget_nu",
+      "note": "nu = tau = 14 on H_{14,3,1}",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "gadget_red": {
+      "auxiliary": false,
+      "key": "gadget_red",
+      "note": "Red edges of H_{14,3,1}",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "gadget_tris": {
+      "auxiliary": false,
+      "key": "gadget_tris",
+      "note": "Triangles of H_{14,3,1}",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "gadget_verts": {
+      "auxiliary": false,
+      "key": "gadget_verts",
+      "note": "Vertices of H_{14,3,1}",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "gap_stage1_main": {
+      "auxiliary": false,
+      "key": "gap_stage1_main",
+      "note": "699/250 - 81/29 = 21/7250",
+      "ratio": null,
+      "raw": "21/7250",
+      "tex": "21/7250",
+      "word": null
+    },
+    "gap_wang_main": {
+      "auxiliary": false,
+      "key": "gap_wang_main",
+      "note": "165/59 - 81/29 = 6/1711",
+      "ratio": null,
+      "raw": "6/1711",
+      "tex": "6/1711",
+      "word": null
+    },
+    "gap_wang_stage1": {
+      "auxiliary": false,
+      "key": "gap_wang_stage1",
+      "note": "165/59 - 699/250 = 9/14750",
+      "ratio": null,
+      "raw": "9/14750",
+      "tex": "9/14750",
+      "word": null
+    },
+    "k4_nu": {
+      "auxiliary": false,
+      "key": "k4_nu",
+      "note": "nu(K4) = 1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "k4_tau": {
+      "auxiliary": false,
+      "key": "k4_tau",
+      "note": "tau(K4) = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "k4_triangles": {
+      "auxiliary": false,
+      "key": "k4_triangles",
+      "note": "Triangles in K4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "k5_edges": {
+      "auxiliary": false,
+      "key": "k5_edges",
+      "note": "Edges of K5",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "k5_nu": {
+      "auxiliary": false,
+      "key": "k5_nu",
+      "note": "nu(K5) = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "k5_tau": {
+      "auxiliary": false,
+      "key": "k5_tau",
+      "note": "tau(K5) = 4",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "k5_triangles": {
+      "auxiliary": false,
+      "key": "k5_triangles",
+      "note": "Triangles of K5",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "ray_H1": {
+      "auxiliary": false,
+      "key": "ray_H1",
+      "note": "H_{k+1} = 2 p_0 at extremal ray",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "ray_L": {
+      "auxiliary": false,
+      "key": "ray_L",
+      "note": "L = 3(a+m)-b at extremal ray",
+      "ratio": null,
+      "raw": "69",
+      "tex": "69",
+      "word": "sixty-nine"
+    },
+    "ray_budget0": {
+      "auxiliary": false,
+      "key": "ray_budget0",
+      "note": "Blue budget at K=0 for extremal ray",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "ray_budget1": {
+      "auxiliary": false,
+      "key": "ray_budget1",
+      "note": "Blue budget at K>=1 for extremal ray",
+      "ratio": null,
+      "raw": "69",
+      "tex": "69",
+      "word": "sixty-nine"
+    },
+    "ray_budget_cap": {
+      "auxiliary": false,
+      "key": "ray_budget_cap",
+      "note": "Blue budget cap 3n at n=29",
+      "ratio": null,
+      "raw": "87",
+      "tex": "87",
+      "word": "eighty-seven"
+    },
+    "ray_const_cost": {
+      "auxiliary": false,
+      "key": "ray_const_cost",
+      "note": "Constant-coloring cost 3n+2a = 99 > 81 at extremal ray",
+      "ratio": null,
+      "raw": "99",
+      "tex": "99",
+      "word": "ninety-nine"
+    },
+    "ray_hit_lhs": {
+      "auxiliary": false,
+      "key": "ray_hit_lhs",
+      "note": "Hit-degree LHS n-a at extremal ray",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "ray_hit_rhs": {
+      "auxiliary": false,
+      "key": "ray_hit_rhs",
+      "note": "Hit-degree RHS 3m-b-2h_hat at extremal ray",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "slice_a": {
+      "auxiliary": false,
+      "key": "slice_a",
+      "note": "Table 1 slice slice_a",
+      "ratio": null,
+      "raw": "51/19",
+      "tex": "51/19",
+      "word": null
+    },
+    "slice_a_h": {
+      "auxiliary": false,
+      "key": "slice_a_h",
+      "note": "Table 1 slice slice_a_h",
+      "ratio": null,
+      "raw": "21/8",
+      "tex": "21/8",
+      "word": null
+    },
+    "slice_b": {
+      "auxiliary": false,
+      "key": "slice_b",
+      "note": "Table 1 slice slice_b",
+      "ratio": null,
+      "raw": "18/7",
+      "tex": "18/7",
+      "word": null
+    },
+    "slice_c": {
+      "auxiliary": false,
+      "key": "slice_c",
+      "note": "Table 1 slice slice_c",
+      "ratio": null,
+      "raw": "27/10",
+      "tex": "27/10",
+      "word": null
+    },
+    "slice_d_h": {
+      "auxiliary": false,
+      "key": "slice_d_h",
+      "note": "Table 1 slice slice_d_h",
+      "ratio": null,
+      "raw": "11/4",
+      "tex": "11/4",
+      "word": null
+    },
+    "slice_d_hh": {
+      "auxiliary": false,
+      "key": "slice_d_hh",
+      "note": "Table 1 slice slice_d_hh",
+      "ratio": null,
+      "raw": "39/14",
+      "tex": "39/14",
+      "word": null
+    },
+    "slice_h": {
+      "auxiliary": false,
+      "key": "slice_h",
+      "note": "Table 1 slice slice_h",
+      "ratio": null,
+      "raw": "36/13",
+      "tex": "36/13",
+      "word": null
+    },
+    "slice_hh": {
+      "auxiliary": false,
+      "key": "slice_hh",
+      "note": "Table 1 slice slice_hh",
+      "ratio": null,
+      "raw": "282/101",
+      "tex": "282/101",
+      "word": null
+    },
+    "stage1_a": {
+      "auxiliary": false,
+      "key": "stage1_a",
+      "note": "input_param:Stage-1 witness coordinate a",
+      "ratio": null,
+      "raw": "51",
+      "tex": "51",
+      "word": "fifty-one"
+    },
+    "stage1_b": {
+      "auxiliary": false,
+      "key": "stage1_b",
+      "note": "input_param:Stage-1 witness coordinate b",
+      "ratio": null,
+      "raw": "159",
+      "tex": "159",
+      "word": "one hundred fifty-nine"
+    },
+    "stage1_m": {
+      "auxiliary": false,
+      "key": "stage1_m",
+      "note": "input_param:Stage-1 witness coordinate m",
+      "ratio": null,
+      "raw": "199",
+      "tex": "199",
+      "word": "one hundred ninety-nine"
+    },
+    "stage1_p0": {
+      "auxiliary": false,
+      "key": "stage1_p0",
+      "note": "input_param:Stage-1 witness p_0",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "wang_row3": {
+      "auxiliary": false,
+      "key": "wang_row3",
+      "note": "Row (3) at Wang point = 165/59",
+      "ratio": null,
+      "raw": "165/59",
+      "tex": "165/59",
+      "word": null
+    },
+    "wang_row5": {
+      "auxiliary": false,
+      "key": "wang_row5",
+      "note": "Row (5) at Wang point = 141/59",
+      "ratio": null,
+      "raw": "141/59",
+      "tex": "141/59",
+      "word": null
+    }
+  }
+}
