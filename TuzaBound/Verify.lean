@@ -15,7 +15,7 @@ receive both; `20` receive `#check` type checks only without an individual `#pri
 including `TuzaBound.IsValidInfiniteHierarchyPoint8129` and `TuzaBound.triangleBearingComponents`),
 covering `701` distinct selected declarations across `TuzaBound` (all main theorems, structural
 lemmas, intermediate cover bounds, the `29 * tau G ≤ 81 * nu G` bound, non-vacuity witnesses on
-`K_4`, the Theorem 2(a) fixed-point recurrence, and selected core definitions; some auxiliary
+`K_4`, the Stage-1 fixed-point recurrence, and selected core definitions; some auxiliary
 public definitions such as `TuzaBound.triangleEdges` and `TuzaBound.support` are not individually
 queried here). Every `#check`-queried declaration type-checks cleanly, and the recorded
 per-declaration axiom guarantee applies specifically to the `681` declarations queried with
@@ -264,7 +264,7 @@ any custom axiom.
 #print axioms TuzaBound.bound_699_250_from_81_29
 #print axioms TuzaBound.wang_bound_from_699_250
 
--- 7. Theorem 2(a): Algebraic (8/3, 2/3) Fixed-Point Recurrence & Infinite-Depth LP Invariance
+-- 7. Stage-1 LP (Proposition 8): Algebraic (8/3, 2/3) Fixed-Point Recurrence & Infinite-Depth LP Invariance
 #check @TuzaBound.book2_le_book3
 #check @TuzaBound.fixed_point_recurrence_eq
 #check @TuzaBound.fixed_point_recurrence
@@ -458,7 +458,8 @@ any custom axiom.
 #print axioms TuzaBound.Gadget.gadgetP2_private_card
 #print axioms TuzaBound.Gadget.prop_gadget_part_i
 
--- 11. Proposition 11(ii): Exact Rational LP Ablations, Deletions, Slices, Uniqueness & Wang Point (LPCertificates.lean)
+-- 11. Proposition 11(ii): Real LP ablations, deletions, slices and primal uniqueness,
+--     rational dual slack identity and Wang-point gaps (LPCertificates.lean)
 #check @TuzaBound.LPCertificates.ablation_699_250
 #check @TuzaBound.LPCertificates.ablation_3687_1319
 #check @TuzaBound.LPCertificates.ablation_109_39

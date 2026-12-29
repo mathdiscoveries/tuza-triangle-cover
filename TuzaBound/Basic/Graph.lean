@@ -150,8 +150,8 @@ theorem exists_graph_minimumCover (G : SimpleGraph V) :
     (fun _ hT => trianglesOn_nonempty hT)
   exact ⟨C, hsub.trans (graphTriangles_support_subset G), hC, hc⟩
 
-/-- An upper bound on the formal τ is equivalent to an ordinary graph-edge
-transversal of that size. -/
+/-- The inequality `τ(G) ≤ n` is equivalent to the existence of a graph-edge
+transversal of size at most `n`. -/
 theorem tau_le_iff (G : SimpleGraph V) (n : ℕ) :
     tau G ≤ n ↔ ∃ C, C ⊆ graphEdges G ∧
       IsCover (graphTriangles G) C ∧ C.card ≤ n := by

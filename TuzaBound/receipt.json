@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 178,
+      "line": 181,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint",
       "snippet": "bound_4' : t ≤ (3 / 2 : ℚ) * n + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - p 0 + (1 / 4 : ℚ) * u 0",
@@ -17,7 +17,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 177,
+      "line": 180,
       "kind": "nat_truncating_sub",
       "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint",
       "snippet": "bound_3 : t ≤ 3 * n - a",
@@ -56,7 +56,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 154,
+      "line": 157,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint8129",
       "snippet": "bound_4'' : t ≤ (3 / 2 : ℚ) * n + (5 / 2 : ℚ) * a + (3 / 2 : ℚ) * b - p 0 +",
@@ -67,7 +67,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 151,
+      "line": 154,
       "kind": "nat_truncating_sub",
       "declaration": "TuzaChallenge.IsValidInfiniteHierarchyPoint8129",
       "snippet": "blue_budget : ∀ K, a + 3 * m - b + bluePrefix p K ≤ 3 * n",
@@ -106,7 +106,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 220,
+      "line": 223,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.Row4dd",
       "snippet": "t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh",
@@ -121,7 +121,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 240,
+      "line": 243,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.Row4depth",
       "snippet": "t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - (7 / 8 : ℝ) * c -",
@@ -136,7 +136,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 232,
+      "line": 235,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.Row4p",
       "snippet": "t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (1 / 4 : ℝ) * hh + (1 / 4 : ℝ) * h0",
@@ -151,7 +151,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 238,
+      "line": 241,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.Row4wang",
       "snippet": "t ≤ (3 / 2 : ℝ) + (5 / 2 : ℝ) * a + (3 / 2 : ℝ) * b - c + (3 / 8 : ℝ) * hh",
@@ -166,7 +166,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 230,
+      "line": 233,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.Row6c",
       "snippet": "t ≤ 3 * a + 3 * m - b + 2 * c + (8 / 3 : ℝ) * d - (2 / 3 : ℝ) * h1",
@@ -181,7 +181,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 543,
+      "line": 546,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.dual_certificate_81_29_unique",
       "snippet": "(h_a : -y3 + (5 / 2 : ℚ) * y4 ≤ 0)",
@@ -196,7 +196,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 514,
+      "line": 517,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.infinite_depth_lp_81_29_exact",
       "snippet": "t ≤ (81 / 29 : ℚ) * n) ∧",
@@ -211,7 +211,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 526,
+      "line": 529,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.infinite_depth_lp_81_29_primal_unique",
       "snippet": "(ht : t = (81 / 29 : ℚ) * n) :",
@@ -226,7 +226,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 557,
+      "line": 560,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.infinite_depth_lp_exact_699_250",
       "snippet": "t ≤ (699 / 250 : ℚ) * n) ∧",
@@ -257,7 +257,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 728,
+      "line": 731,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.prop_gadget",
       "snippet": "((IsLPMax (Feasible true [Row3, Row4p, Row5, Row6a, Row6c]) (699 / 250) ∧",
@@ -272,7 +272,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 765,
+      "line": 768,
       "kind": "junk_value_api",
       "declaration": "TuzaChallenge.prop_gadget",
       "api": "Nat.card",
@@ -287,7 +287,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 713,
+      "line": 716,
       "kind": "nat_truncating_sub",
       "declaration": "TuzaChallenge.prop_gadget",
       "snippet": "(3 * (P₀.card : ℤ) - 2 * P₁.card +",
@@ -298,7 +298,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 613,
+      "line": 616,
       "kind": "nat_truncating_sub",
       "declaration": "TuzaChallenge.prop_gadget_part_i",
       "snippet": "(3 * (P₀.card : ℤ) - 2 * P₁.card +",
@@ -309,7 +309,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 637,
+      "line": 640,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.prop_gadget_part_ii",
       "snippet": "(IsLPMax (Feasible true [Row3, Row4p, Row5, Row6a, Row6c]) (699 / 250) ∧",
@@ -324,7 +324,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 681,
+      "line": 684,
       "kind": "junk_value_api",
       "declaration": "TuzaChallenge.prop_gadget_part_iii",
       "api": "Nat.card",
@@ -355,7 +355,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 496,
+      "line": 499,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.tuza_bound",
       "snippet": "(tau G : ℚ) ≤ (699 / 250 : ℚ) * nu G",
@@ -370,7 +370,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 449,
+      "line": 452,
       "kind": "division_operator",
       "declaration": "TuzaChallenge.tuza_bound_81_29",
       "snippet": "(tau G : ℚ) ≤ (81 / 29 : ℚ) * nu G",
@@ -390,98 +390,106 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 25,
+    "total_claims": 26,
     "exact_lean_claims": 25,
-    "lean_coverage_pct": 100.0,
+    "lean_coverage_pct": 96.2,
     "counts_by_fidelity": {
       "exact": 25,
       "weaker": 0,
       "different": 0,
-      "unformalized": 0
+      "unformalized": 1
     },
-    "errors": []
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "conj_tuza",
+        "fidelity": "unformalized",
+        "outside_lean_class": "registered_open_problem",
+        "outside_lean_barrier": "Tuza’s conjecture is Erdős Problem #167. The universal bound proved here has coefficient 81/29, which exceeds 2. Even the one-unit slack permits ν = 3 and τ = 7 numerically. A proof excluding all violations of τ ≤ 2ν remains open."
+      }
+    ]
   },
   "target": "TuzaBound",
   "spec_file": "Challenge.lean",
   "sanity_file": "TuzaBound/Sanity.lean",
   "source_files": 37,
-  "sources_sha256": "1d98e4ee8ea4e943df859db0e2b494208585a5ff3fb28aa37ee4e7759fbabe42",
+  "sources_sha256": "48d488ce9df1216c6ca70ab952da0d9da9553e1c259c71030c8e34010fb48082",
   "per_file_sha256": {
     "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
-    "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
-    "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
+    "TuzaBound/Basic/Arithmetic.lean": "ee87b62e4b40752cab6ea8cab4f5bb98123fca0dc032d89ba89b2e35da2642fa",
+    "TuzaBound/Basic/Coloring.lean": "5fd710f9a9b0e30be5b84dfab22bbaa6fd4d0999d22ec65a62c6e0c5eb32ad0f",
     "TuzaBound/Basic/Geometry.lean": "6688628f962c01d20d8e71c193a52f248c89d309cec4bc58eca31d366097bb9d",
-    "TuzaBound/Basic/Graph.lean": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
-    "TuzaBound/Basic/Packing.lean": "6ed7dd873f637b1004ec84288365e35dd31fb7773369c1831b1bf17b96809b86",
+    "TuzaBound/Basic/Graph.lean": "962a877381c6566e9c850c496189ab4ca34ad433af767817fd43fdb382d7a3a5",
+    "TuzaBound/Basic/Packing.lean": "1f788a45fd84807b5e441242d0aa2b6c046989a0fb42f4093560ba569ee44b5c",
     "TuzaBound/Books/Cover.lean": "5bd9c1ec875aeb9322ad2d75baff722bbf7ff272894aebfa21281782f1be45e5",
-    "TuzaBound/Books/Families.lean": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
+    "TuzaBound/Books/Families.lean": "c0f58b57a1e07d7627944f5077f7c263cde0880e8a49e64d3ec278a0d776d7e4",
     "TuzaBound/Books/Layered.lean": "be8d8d56f08bc584d2b530c973752db6c1c5fc888b14f6d3cbe683e89d62e86f",
-    "TuzaBound/Colored/Covers.lean": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+    "TuzaBound/Colored/Covers.lean": "fcebe5035cfdc8da848bbfa52423330c69f469f2c2952e8fa3cf3d9fad79157d",
     "TuzaBound/Colored/Exchange.lean": "71eccd061d370932a13ab27ec4501f166ca2bd9c2a5688a22132bb46f94be7d9",
     "TuzaBound/Colored/Family.lean": "7bc33b056934d3d87a544810d9de8d41cbf82868b27ee891ca57b8408a59c449",
     "TuzaBound/Construction/BookCover.lean": "276cd647450aa979257be92a1a0fa28ad7c50607ddd0a733fdd0fc2a6baaf7b5",
     "TuzaBound/Construction/ColoredCover.lean": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
     "TuzaBound/Construction/FirstCover.lean": "48e99f6068468d51bcf2410482c64051d6e1ffd72d202b3b23a3f2a59f33c1f4",
-    "TuzaBound/Construction/HelperArborescence.lean": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
+    "TuzaBound/Construction/HelperArborescence.lean": "23ddec61f0e3a043ecf5d4a4bcf4840c2fe120dddcb0f2d2d045ff43019b25e4",
     "TuzaBound/Construction/OppositeEdges.lean": "64c6acfb1e5b46e4052c1fdf0d90b6d3d1d8c1da299a00c818ed788fb2f21dbd",
     "TuzaBound/Construction/OppositeElimination.lean": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
     "TuzaBound/Construction/RandomCover.lean": "1437bcbbfe7169fd4a4d214c3ea77ba84d7562502bc1c651c7b659384e5fbaca",
     "TuzaBound/Construction/Setup.lean": "d839b4df8ab1626d3038b623c6168e5d4e4b86ea208d99a12050b490325e2792",
     "TuzaBound/Construction/Types.lean": "7d64314080969cb86e5622071ecd964c95971240ce4e5589a03967219c75ad73",
     "TuzaBound/ExtremalAndDuality.lean": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
-    "TuzaBound/FixedPoint.lean": "b557ddd8217051ac5ac444bfe742478d528b9ef4292934b545245dc2662ff8e7",
-    "TuzaBound/Gadget.lean": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
-    "TuzaBound/LPCertificates.lean": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
-    "TuzaBound/Main.lean": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
-    "TuzaBound/Probability/Arborescence.lean": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
-    "TuzaBound/Probability/Average.lean": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
-    "TuzaBound/Probability/Books.lean": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
+    "TuzaBound/FixedPoint.lean": "a16df5da63b2b8a58ae0a96813500f8e415ce731d95195e6ef925a1865ac5b41",
+    "TuzaBound/Gadget.lean": "d8c7385b65638ec34ca73349b8616b02b2c21844fd0c2efd7e1243230eeeff8d",
+    "TuzaBound/LPCertificates.lean": "53baf267045fb54abea7933ebe869cb1fba2571718a0e6abffc2004d0668a85f",
+    "TuzaBound/Main.lean": "0f2c004bee99cec308feadea82a047d1807bdc62db3c87a8b838e0a90bdfd91b",
+    "TuzaBound/Probability/Arborescence.lean": "544813b1567aeefbf7d0c1d156fe4841a60f2b581b90886f5ba0c3cb51322eb4",
+    "TuzaBound/Probability/Average.lean": "c8277dc5d39d88f2d1c257d9d43889c601c04a880d23c1c3c4b14796cf0bdc56",
+    "TuzaBound/Probability/Books.lean": "e75b66f900facdc0aa8c0f2a228e2bd828f8c613226bf3c31dae4ff2f29108ca",
     "TuzaBound/Probability/Cut.lean": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
     "TuzaBound/PropGadget.lean": "be46f9971d424818db8184f9b0abbcdaf15e2228cba184b7058dba3a90b25429",
     "TuzaBound/PropGadgetPartII.lean": "98f88b023bb5a39ea6db4ce271cd95c708ddbf1926b9b8dcde505a74ce37fb3e",
-    "TuzaBound/Sanity.lean": "dd803075a662e2faf0a5773bc15214c21240e34d1a98a605d64459bbb726ec06",
-    "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
+    "TuzaBound/Sanity.lean": "d702984d1edb60f65652a00fe3a8753f9cddd045a0f6337e251ce48deca64605",
+    "TuzaBound/Strictness.lean": "613d67a2579f515b340ad32cd8721d5371c5e508afebba015636fb7fb71c4ca1",
     "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
-    "TuzaBound/TwoBookPartitions.lean": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
-    "TuzaBound/Verify.lean": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee"
+    "TuzaBound/TwoBookPartitions.lean": "66c1b3367271888c7663cb3aa3746c751867fa4de4422b9174c0956365653f0a",
+    "TuzaBound/Verify.lean": "1b1d50eec4c601247c01a3af69e767121887c139f672f32d75875196d4d94063"
   },
   "inputs_sha256": {
-    "TuzaBound/Verify.lean": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee",
+    "TuzaBound/Verify.lean": "1b1d50eec4c601247c01a3af69e767121887c139f672f32d75875196d4d94063",
     "TuzaBound.lean": "04a65d98ec30f51bd3392e413c543ff65bba28dda16b90c920d863ed311b1fd8",
-    "TuzaBound/Basic/Arithmetic.lean": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
-    "TuzaBound/Basic/Coloring.lean": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
+    "TuzaBound/Basic/Arithmetic.lean": "ee87b62e4b40752cab6ea8cab4f5bb98123fca0dc032d89ba89b2e35da2642fa",
+    "TuzaBound/Basic/Coloring.lean": "5fd710f9a9b0e30be5b84dfab22bbaa6fd4d0999d22ec65a62c6e0c5eb32ad0f",
     "TuzaBound/Basic/Geometry.lean": "6688628f962c01d20d8e71c193a52f248c89d309cec4bc58eca31d366097bb9d",
-    "TuzaBound/Basic/Graph.lean": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
-    "TuzaBound/Basic/Packing.lean": "6ed7dd873f637b1004ec84288365e35dd31fb7773369c1831b1bf17b96809b86",
+    "TuzaBound/Basic/Graph.lean": "962a877381c6566e9c850c496189ab4ca34ad433af767817fd43fdb382d7a3a5",
+    "TuzaBound/Basic/Packing.lean": "1f788a45fd84807b5e441242d0aa2b6c046989a0fb42f4093560ba569ee44b5c",
     "TuzaBound/Books/Cover.lean": "5bd9c1ec875aeb9322ad2d75baff722bbf7ff272894aebfa21281782f1be45e5",
-    "TuzaBound/Books/Families.lean": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
+    "TuzaBound/Books/Families.lean": "c0f58b57a1e07d7627944f5077f7c263cde0880e8a49e64d3ec278a0d776d7e4",
     "TuzaBound/Books/Layered.lean": "be8d8d56f08bc584d2b530c973752db6c1c5fc888b14f6d3cbe683e89d62e86f",
-    "TuzaBound/Colored/Covers.lean": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+    "TuzaBound/Colored/Covers.lean": "fcebe5035cfdc8da848bbfa52423330c69f469f2c2952e8fa3cf3d9fad79157d",
     "TuzaBound/Colored/Exchange.lean": "71eccd061d370932a13ab27ec4501f166ca2bd9c2a5688a22132bb46f94be7d9",
     "TuzaBound/Colored/Family.lean": "7bc33b056934d3d87a544810d9de8d41cbf82868b27ee891ca57b8408a59c449",
     "TuzaBound/Construction/BookCover.lean": "276cd647450aa979257be92a1a0fa28ad7c50607ddd0a733fdd0fc2a6baaf7b5",
     "TuzaBound/Construction/ColoredCover.lean": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
     "TuzaBound/Construction/FirstCover.lean": "48e99f6068468d51bcf2410482c64051d6e1ffd72d202b3b23a3f2a59f33c1f4",
-    "TuzaBound/Construction/HelperArborescence.lean": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
+    "TuzaBound/Construction/HelperArborescence.lean": "23ddec61f0e3a043ecf5d4a4bcf4840c2fe120dddcb0f2d2d045ff43019b25e4",
     "TuzaBound/Construction/OppositeEdges.lean": "64c6acfb1e5b46e4052c1fdf0d90b6d3d1d8c1da299a00c818ed788fb2f21dbd",
     "TuzaBound/Construction/OppositeElimination.lean": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
     "TuzaBound/Construction/RandomCover.lean": "1437bcbbfe7169fd4a4d214c3ea77ba84d7562502bc1c651c7b659384e5fbaca",
     "TuzaBound/Construction/Setup.lean": "d839b4df8ab1626d3038b623c6168e5d4e4b86ea208d99a12050b490325e2792",
     "TuzaBound/Construction/Types.lean": "7d64314080969cb86e5622071ecd964c95971240ce4e5589a03967219c75ad73",
     "TuzaBound/ExtremalAndDuality.lean": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
-    "TuzaBound/FixedPoint.lean": "b557ddd8217051ac5ac444bfe742478d528b9ef4292934b545245dc2662ff8e7",
-    "TuzaBound/Gadget.lean": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
-    "TuzaBound/LPCertificates.lean": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
-    "TuzaBound/Main.lean": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
-    "TuzaBound/Probability/Arborescence.lean": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
-    "TuzaBound/Probability/Average.lean": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
-    "TuzaBound/Probability/Books.lean": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
+    "TuzaBound/FixedPoint.lean": "a16df5da63b2b8a58ae0a96813500f8e415ce731d95195e6ef925a1865ac5b41",
+    "TuzaBound/Gadget.lean": "d8c7385b65638ec34ca73349b8616b02b2c21844fd0c2efd7e1243230eeeff8d",
+    "TuzaBound/LPCertificates.lean": "53baf267045fb54abea7933ebe869cb1fba2571718a0e6abffc2004d0668a85f",
+    "TuzaBound/Main.lean": "0f2c004bee99cec308feadea82a047d1807bdc62db3c87a8b838e0a90bdfd91b",
+    "TuzaBound/Probability/Arborescence.lean": "544813b1567aeefbf7d0c1d156fe4841a60f2b581b90886f5ba0c3cb51322eb4",
+    "TuzaBound/Probability/Average.lean": "c8277dc5d39d88f2d1c257d9d43889c601c04a880d23c1c3c4b14796cf0bdc56",
+    "TuzaBound/Probability/Books.lean": "e75b66f900facdc0aa8c0f2a228e2bd828f8c613226bf3c31dae4ff2f29108ca",
     "TuzaBound/Probability/Cut.lean": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
     "TuzaBound/PropGadget.lean": "be46f9971d424818db8184f9b0abbcdaf15e2228cba184b7058dba3a90b25429",
     "TuzaBound/PropGadgetPartII.lean": "98f88b023bb5a39ea6db4ce271cd95c708ddbf1926b9b8dcde505a74ce37fb3e",
-    "TuzaBound/Strictness.lean": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
+    "TuzaBound/Strictness.lean": "613d67a2579f515b340ad32cd8721d5371c5e508afebba015636fb7fb71c4ca1",
     "TuzaBound/TwoBookModel.lean": "6721a72ca2e6a62dddb5afbc18a42617b335354c0c3d34bdc181ace54a91eecc",
-    "TuzaBound/TwoBookPartitions.lean": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
+    "TuzaBound/TwoBookPartitions.lean": "66c1b3367271888c7663cb3aa3746c751867fa4de4422b9174c0956365653f0a",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "ba7c5612a93df34ce29d0c4657d80e8f7c5793be5036a8884d27635e02a47db6"
   },
@@ -495,7 +503,7 @@
       "unclosed_string": false
     },
     "TuzaBound/Basic/Arithmetic.lean": {
-      "code_sha256": "daf892e110d897c98aaca0a1ec3db35198beafee6ca5f0b007dc9a3c8d393189",
+      "code_sha256": "01f5072c5dc99668e652082612db5b23bc03ec97a113723f39dd37b6fbbbc0fa",
       "code_lines": 60,
       "doc_slots": [
         [
@@ -721,71 +729,71 @@
       "unclosed_string": false
     },
     "TuzaBound/Basic/Packing.lean": {
-      "code_sha256": "71de76f1fc14ae6b1ae0f8a6290d91e62e45da78a2171e8c5985086c8833eeff",
-      "code_lines": 313,
+      "code_sha256": "951bf4cb034e4021dc6d937acbbee1a77ef7319b13fe8c080411448942f59081",
+      "code_lines": 318,
       "doc_slots": [
         [
-          6,
+          11,
           false,
           "mod_doc"
         ],
         [
-          10,
+          15,
           false,
           "decl_doc"
         ],
         [
-          22,
+          27,
           false,
           "decl_doc"
         ],
         [
-          24,
+          29,
           false,
           "decl_doc"
         ],
         [
-          26,
+          31,
           false,
           "decl_doc"
         ],
         [
-          28,
+          33,
           false,
           "decl_doc"
         ],
         [
-          77,
+          82,
           false,
           "decl_doc"
         ],
         [
-          83,
+          88,
           false,
           "decl_doc"
         ],
         [
-          143,
+          148,
           false,
           "decl_doc"
         ],
         [
-          177,
+          182,
           false,
           "decl_doc"
         ],
         [
-          196,
+          201,
           false,
           "decl_doc"
         ],
         [
-          250,
+          255,
           false,
           "decl_doc"
         ],
         [
-          304,
+          309,
           false,
           "decl_doc"
         ]
@@ -1819,26 +1827,21 @@
       "unclosed_string": false
     },
     "TuzaBound/FixedPoint.lean": {
-      "code_sha256": "6a5c5aa3bcf754d8601d1045e5676d1c90b939ff6961d0a04eb3516f1a25f084",
-      "code_lines": 141,
+      "code_sha256": "2d56b70e95f5c57f6790d18f1b4141eeb2c059b205c82c9a7116b64b87145a80",
+      "code_lines": 147,
       "doc_slots": [
         [
-          4,
+          10,
           false,
           "mod_doc"
         ],
         [
-          8,
+          14,
           false,
           "decl_doc"
         ],
         [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
+          17,
           false,
           "decl_doc"
         ],
@@ -1848,32 +1851,37 @@
           "decl_doc"
         ],
         [
-          29,
+          28,
           false,
           "decl_doc"
         ],
         [
-          49,
+          35,
           false,
           "decl_doc"
         ],
         [
-          65,
+          55,
           false,
           "decl_doc"
         ],
         [
-          70,
+          71,
           false,
           "decl_doc"
         ],
         [
-          91,
+          76,
           false,
           "decl_doc"
         ],
         [
-          132,
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
           false,
           "decl_doc"
         ]
@@ -2560,61 +2568,61 @@
       "unclosed_string": false
     },
     "TuzaBound/Probability/Arborescence.lean": {
-      "code_sha256": "18f2b038a38bdec7f5a4f359b95021f6576ecdd01e52a6c316324ed0f2beec74",
-      "code_lines": 261,
+      "code_sha256": "ab5272b928feab2f38a3ca20584961ae68684e9f27d0fe5021e2db048437546f",
+      "code_lines": 265,
       "doc_slots": [
         [
-          6,
+          10,
           false,
           "mod_doc"
         ],
         [
-          12,
+          16,
           false,
           "decl_doc"
         ],
         [
-          15,
+          19,
           false,
           "decl_doc"
         ],
         [
-          43,
+          47,
           false,
           "decl_doc"
         ],
         [
-          108,
+          112,
           false,
           "decl_doc"
         ],
         [
-          111,
+          115,
           false,
           "decl_doc"
         ],
         [
-          145,
+          149,
           false,
           "decl_doc"
         ],
         [
-          171,
+          175,
           false,
           "decl_doc"
         ],
         [
-          179,
+          183,
           false,
           "decl_doc"
         ],
         [
-          189,
+          193,
           false,
           "decl_doc"
         ],
         [
-          215,
+          219,
           false,
           "decl_doc"
         ]
@@ -2624,61 +2632,51 @@
       "unclosed_string": false
     },
     "TuzaBound/Probability/Average.lean": {
-      "code_sha256": "aa4a4205c8006b48cb83c57b244ab3d00d6248a778481c7b5f0edeb41ae91bb4",
-      "code_lines": 267,
+      "code_sha256": "eaf0d2da5532b2bd6caa8a977168cb5937ffb6c46b9f502fd4a74f0b690e64af",
+      "code_lines": 277,
       "doc_slots": [
         [
-          6,
+          16,
           false,
           "mod_doc"
         ],
         [
-          10,
+          20,
           false,
           "decl_doc"
         ],
         [
-          12,
+          22,
           false,
           "decl_doc"
         ],
         [
-          40,
+          50,
           false,
           "decl_doc"
         ],
         [
-          52,
+          62,
           false,
           "decl_doc"
         ],
         [
-          81,
+          91,
           false,
           "decl_doc"
         ],
         [
-          103,
+          113,
           false,
           "decl_doc"
         ],
         [
-          107,
+          117,
           false,
           "decl_doc"
         ],
         [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
+          140,
           false,
           "decl_doc"
         ],
@@ -2688,12 +2686,22 @@
           "decl_doc"
         ],
         [
-          163,
+          143,
           false,
           "decl_doc"
         ],
         [
-          236,
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
           false,
           "decl_doc"
         ]
@@ -2864,56 +2872,56 @@
       "unclosed_string": false
     },
     "TuzaBound/Sanity.lean": {
-      "code_sha256": "3bd01eb491e4483b7cbe0567d3fbb2fa2c6e04200bc21ecfabc109c64263793c",
-      "code_lines": 829,
+      "code_sha256": "eff519edc26a3b2b861bf1abf6a09979ee27b2f0d195c6a0f75541cf4ac4c045",
+      "code_lines": 834,
       "doc_slots": [
         [
-          3,
+          8,
           false,
           "mod_doc"
         ],
         [
-          7,
+          12,
           false,
           "mod_doc"
         ],
         [
-          49,
+          54,
           false,
           "mod_doc"
         ],
         [
-          179,
+          184,
           false,
           "mod_doc"
         ],
         [
-          243,
+          248,
           false,
           "mod_doc"
         ],
         [
-          322,
+          327,
           false,
           "mod_doc"
         ],
         [
-          346,
+          351,
           false,
           "mod_doc"
         ],
         [
-          568,
+          573,
           false,
           "mod_doc"
         ],
         [
-          588,
+          593,
           false,
           "mod_doc"
         ],
         [
-          777,
+          782,
           false,
           "mod_doc"
         ]
@@ -3201,176 +3209,176 @@
       "unclosed_string": false
     },
     "TuzaBound/TwoBookPartitions.lean": {
-      "code_sha256": "b13b6efcd175efcf7c558ef97ec75d24d83be2d3f991742a6949fb3b693dead2",
-      "code_lines": 889,
+      "code_sha256": "c33f0c4b42fef9c6084bc470b6dfa2457159eb61f7eda6759412f24804c933ce",
+      "code_lines": 896,
       "doc_slots": [
         [
-          6,
+          13,
           false,
           "mod_doc"
         ],
         [
-          10,
+          17,
           false,
           "decl_doc"
         ],
         [
-          14,
+          21,
           false,
           "decl_doc"
         ],
         [
-          35,
+          42,
           false,
           "decl_doc"
         ],
         [
-          50,
+          57,
           false,
           "decl_doc"
         ],
         [
-          69,
+          76,
           false,
           "decl_doc"
         ],
         [
-          96,
+          103,
           false,
           "mod_doc"
         ],
         [
-          96,
+          103,
           false,
           "decl_doc"
         ],
         [
-          99,
+          106,
           false,
           "decl_doc"
         ],
         [
-          104,
+          111,
           false,
           "decl_doc"
         ],
         [
-          114,
+          121,
           false,
           "decl_doc"
         ],
         [
-          119,
+          126,
           false,
           "decl_doc"
         ],
         [
-          136,
+          143,
           false,
           "decl_doc"
         ],
         [
-          178,
+          185,
           false,
           "decl_doc"
         ],
         [
-          218,
+          225,
           false,
           "decl_doc"
         ],
         [
-          312,
+          319,
           false,
           "decl_doc"
         ],
         [
-          332,
+          339,
           false,
           "decl_doc"
         ],
         [
-          335,
+          342,
           false,
           "decl_doc"
         ],
         [
-          338,
+          345,
           false,
           "mod_doc"
         ],
         [
-          408,
+          415,
           false,
           "decl_doc"
         ],
         [
-          424,
+          431,
           false,
           "decl_doc"
         ],
         [
-          524,
+          531,
           false,
           "mod_doc"
         ],
         [
-          524,
+          531,
           false,
           "decl_doc"
         ],
         [
-          526,
+          533,
           false,
           "decl_doc"
         ],
         [
-          570,
+          577,
           false,
           "decl_doc"
         ],
         [
-          699,
+          706,
           false,
           "decl_doc"
         ],
         [
-          719,
+          726,
           false,
           "decl_doc"
         ],
         [
-          725,
+          732,
           false,
           "mod_doc"
         ],
         [
-          725,
+          732,
           false,
           "decl_doc"
         ],
         [
-          727,
+          734,
           false,
           "decl_doc"
         ],
         [
-          763,
+          770,
           false,
           "decl_doc"
         ],
         [
-          853,
+          860,
           false,
           "decl_doc"
         ],
         [
-          872,
+          879,
           false,
           "decl_doc"
         ],
         [
-          878,
+          885,
           false,
           "decl_doc"
         ]
@@ -3542,13 +3550,13 @@
       "TuzaSanity.sanity_graphEdges_pos",
       "TuzaSanity.sanity_NonPrivateConfig_neg"
     ],
-    "nonvacuous_witnesses": 17,
+    "nonvacuous_witnesses": 11,
     "positive_tests": 57,
     "negative_tests": 55,
     "errors": []
   },
   "declarations_verified": 681,
-  "axioms_stdout_sha256": "56a3f45c8265209763681f22a5c7829e623b0a0158d432637b6d280d699dee63",
+  "axioms_stdout_sha256": "ee57bdc6c748e64633e01ed8cc3a891b1206b5be97864d7debcea8848273070e",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -4234,6 +4242,7 @@
       "TuzaBound.typeTwo_colored": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (A O : Finset (Sym2 V)),   TuzaBound.ColoredFamily (TuzaBound.typeFamily A O 2) (Finset.instSDiff.sdiff A O)",
       "TuzaBound.typeTwo_eq_oneRed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (A O : Finset (Sym2 V)),   Eq (TuzaBound.typeFamily A O 2) (TuzaBound.oneRedTriangles A (Finset.instSDiff.sdiff A O))"
     },
+    "verify_axiom_queries_count": 681,
     "trusted_definition_surface": [
       "TuzaBound.Arborescence.basin (TuzaBound.Probability.Arborescence)",
       "TuzaBound.Arborescence.childrenOf (TuzaBound.Probability.Arborescence)",
@@ -4483,7 +4492,10 @@
       "TuzaBound.typeFamily (TuzaBound.Construction.Types)"
     ],
     "custom_definition_count": 246,
-    "spec_comparator_checked": 84,
+    "spec_comparator_checked": 95,
+    "spec_comparator_theorems_checked": 25,
+    "spec_comparator_definitions_checked": 70,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -4571,6 +4583,33 @@
       "TuzaChallenge.prop_gadget_part_iii": 0,
       "TuzaChallenge.prop_gadget": 0
     },
+    "witness_coverage": {
+      "TuzaChallenge.tuza_bound_81_29_nat": "required",
+      "TuzaChallenge.tuza_bound_81_29": "required",
+      "TuzaChallenge.exists_small_triangle_transversal_81_29": "required",
+      "TuzaChallenge.nu_complete4": "inapplicable",
+      "TuzaChallenge.tau_complete4": "inapplicable",
+      "TuzaChallenge.tuza_bound_81_29_strict": "required",
+      "TuzaChallenge.tuza_bound_81_29_components": "required",
+      "TuzaChallenge.cor_strict": "required",
+      "TuzaChallenge.tuza_bound_nat": "required",
+      "TuzaChallenge.tuza_bound": "required",
+      "TuzaChallenge.exists_small_triangle_transversal": "required",
+      "TuzaChallenge.infinite_depth_lp_81_29_exact": "inapplicable",
+      "TuzaChallenge.infinite_depth_lp_81_29_primal_unique": "required",
+      "TuzaChallenge.dual_certificate_81_29_unique": "required",
+      "TuzaChallenge.infinite_depth_lp_exact_699_250": "inapplicable",
+      "TuzaChallenge.nu_disjointK4": "inapplicable",
+      "TuzaChallenge.tau_disjointK4": "inapplicable",
+      "TuzaChallenge.tuza_tight_disjointK4": "inapplicable",
+      "TuzaChallenge.nu_disjointK5": "inapplicable",
+      "TuzaChallenge.tau_disjointK5": "inapplicable",
+      "TuzaChallenge.tuza_tight_disjointK5": "inapplicable",
+      "TuzaChallenge.prop_gadget_part_i": "inapplicable",
+      "TuzaChallenge.prop_gadget_part_ii": "inapplicable",
+      "TuzaChallenge.prop_gadget_part_iii": "inapplicable",
+      "TuzaChallenge.prop_gadget": "inapplicable"
+    },
     "nonvacuity": {
       "TuzaChallenge.tuza_bound_81_29_nat": "∃ (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V), True",
       "TuzaChallenge.tuza_bound_81_29": "∃ (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V), True",
@@ -4638,43 +4677,15 @@
       ],
       "TuzaChallenge.infinite_depth_lp_exact_699_250": [],
       "TuzaChallenge.nu_complete4": [],
-      "TuzaChallenge.nu_disjointK4": [
-        "TuzaSanity.nu_disjointK4_nonvacuous",
-        "TuzaSanity.nu_disjointK5_nonvacuous",
-        "TuzaSanity.tau_disjointK4_nonvacuous",
-        "TuzaSanity.tau_disjointK5_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
-      ],
-      "TuzaChallenge.nu_disjointK5": [
-        "TuzaSanity.nu_disjointK4_nonvacuous",
-        "TuzaSanity.nu_disjointK5_nonvacuous",
-        "TuzaSanity.tau_disjointK4_nonvacuous",
-        "TuzaSanity.tau_disjointK5_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
-      ],
+      "TuzaChallenge.nu_disjointK4": [],
+      "TuzaChallenge.nu_disjointK5": [],
       "TuzaChallenge.prop_gadget": [],
       "TuzaChallenge.prop_gadget_part_i": [],
       "TuzaChallenge.prop_gadget_part_ii": [],
       "TuzaChallenge.prop_gadget_part_iii": [],
       "TuzaChallenge.tau_complete4": [],
-      "TuzaChallenge.tau_disjointK4": [
-        "TuzaSanity.nu_disjointK4_nonvacuous",
-        "TuzaSanity.nu_disjointK5_nonvacuous",
-        "TuzaSanity.tau_disjointK4_nonvacuous",
-        "TuzaSanity.tau_disjointK5_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
-      ],
-      "TuzaChallenge.tau_disjointK5": [
-        "TuzaSanity.nu_disjointK4_nonvacuous",
-        "TuzaSanity.nu_disjointK5_nonvacuous",
-        "TuzaSanity.tau_disjointK4_nonvacuous",
-        "TuzaSanity.tau_disjointK5_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
-      ],
+      "TuzaChallenge.tau_disjointK4": [],
+      "TuzaChallenge.tau_disjointK5": [],
       "TuzaChallenge.tuza_bound": [
         "TuzaSanity.cor_strict_nonvacuous",
         "TuzaSanity.exists_small_triangle_transversal_81_29_nonvacuous",
@@ -4728,22 +4739,8 @@
         "TuzaSanity.tuza_bound_nat_nonvacuous",
         "TuzaSanity.tuza_bound_nonvacuous"
       ],
-      "TuzaChallenge.tuza_tight_disjointK4": [
-        "TuzaSanity.nu_disjointK4_nonvacuous",
-        "TuzaSanity.nu_disjointK5_nonvacuous",
-        "TuzaSanity.tau_disjointK4_nonvacuous",
-        "TuzaSanity.tau_disjointK5_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
-      ],
-      "TuzaChallenge.tuza_tight_disjointK5": [
-        "TuzaSanity.nu_disjointK4_nonvacuous",
-        "TuzaSanity.nu_disjointK5_nonvacuous",
-        "TuzaSanity.tau_disjointK4_nonvacuous",
-        "TuzaSanity.tau_disjointK5_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK4_nonvacuous",
-        "TuzaSanity.tuza_tight_disjointK5_nonvacuous"
-      ]
+      "TuzaChallenge.tuza_tight_disjointK4": [],
+      "TuzaChallenge.tuza_tight_disjointK5": []
     },
     "surface": [
       "TuzaChallenge.nu",

@@ -9,7 +9,11 @@ public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Fintype.Card
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Partial-Functional Digraph Basins and Arborescence Secant Sums
@@ -17,15 +21,17 @@ public import Mathlib.Tactic
 For any partial function `next : I → Option I` on a finite index type `I` (encoding a directed
 graph of maximum out-degree `≤ 1`) and any set `roots : Finset I` of sinks (`next r = none`),
 this module proves:
-1. Uniqueness of both sink and path length (`reachIn_sink_unique`), producing an injective
-   directed chain `idx : Fin (k + 1) → I` from `r` up to `v` (`exists_chain_from_sink`).
+1. For a vertex `v` reaching a sink `r`, the sink and path length `k` are unique
+   (`reachIn_sink_unique`). The injective chain `idx : Fin (k + 1) → I` is directed
+   from `v` to `r` and indexed from `r` to `v` (`exists_chain_from_sink`).
 2. Pairwise vertex-disjointness of the ancestor basins `basin next r` across `r ∈ roots`
    (`basin_disjoint`), with `1 ≤ (basin next r).card` (`one_le_card_basin`).
 3. Exact arborescence in-degree sum `(∑ v ∈ basin next r, (childrenOf next v).card) + 1 =
    (basin next r).card` (`sum_childrenOf_card`).
 4. Convex secant inequality `(1 / 8 : ℚ) - (3 / 32 : ℚ) * k ≤ (1 / 8 : ℚ) * (1 / 4 : ℚ) ^ k`
    (`fourth_pow_secant`) and global expectation saving `∑ i : I, prob i ≤ |I|/2 - |roots|/8`
-   (`global_prob_sum_le`).
+   (`global_prob_sum_le`) for rational `prob` bounded above by `1/2` everywhere and by
+   `1/2 - (1/8) * (1/4)^d` in each selected basin, where `d` is the number of children.
 -/
 
 @[expose] public section
@@ -273,8 +279,9 @@ theorem basin_prob_sum_le {next : I → Option I} {r : I} (hr : next r = none)
     ring
   linarith
 
-/-- Global arborescence expectation bound: summing `prob i` across all `i : I` yields
-at most `|I| / 2 - |roots| / 8`. -/
+/-- Let `roots` be a set of sinks. Suppose `prob : I → ℚ` is at most `1/2` everywhere
+and at most `1/2 - (1/8) * (1/4)^d` at each vertex in their basins, where `d` counts
+that vertex's children. Then the sum over `I` is at most `|I| / 2 - |roots| / 8`. -/
 theorem global_prob_sum_le {next : I → Option I} {roots : Finset I}
     (hroots : ∀ r ∈ roots, next r = none)
     (prob : I → ℚ)

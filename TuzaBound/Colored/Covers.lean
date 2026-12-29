@@ -50,8 +50,9 @@ theorem paired_geometry {A R : Finset (Sym2 V)}
   refine ⟨u, v, x, y, hpx, hqy, (mem_inter.mp he).2, ?_⟩
   simp [List.nodup_cons, huv, hux, huy, hvx, hvy, hxy]
 
-/-- A fixed opposite edge handles every triangle that misses the chosen red spines.
-If it is needed, the associated residual page has a private red edge. -/
+/-- For each page of the residual packing `Q`, a single opposite edge hits every one-red
+triangle in `A` meeting both the page and its parent while avoiding the red edges of `P`.
+If such a triangle exists, the page's red edge is private in the residual family. -/
 theorem paired_extra {A R : Finset (Sym2 V)}
     {P Q : Finset (Finset (Sym2 V))}
     (hP : IsMaximumPacking (oneRedTriangles A R) P)

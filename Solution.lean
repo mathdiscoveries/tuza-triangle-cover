@@ -95,7 +95,10 @@ def blueEdges (R : Finset (Sym2 V)) (P : Finset (Finset (Sym2 V))) : Finset (Sym
   support P \ R
 
 open Classical in
-/-- Packing members whose red edge occurs in no other member of `F`. -/
+/-- Members `T` of `P` for which no `U ∈ F` distinct from `T` satisfies `U ∩ R = T ∩ R`.
+In Proposition 11(i), `P` is a packing in `F` and each member of `F` has exactly one red
+edge. In that setting the filter selects precisely the packing members whose red edge
+occurs in no other member of `F`. -/
 noncomputable def privateRedPages (F : Finset (Finset (Sym2 V))) (R : Finset (Sym2 V))
     (P : Finset (Finset (Sym2 V))) : Finset (Finset (Sym2 V)) :=
   P.filter (fun T => ∀ U ∈ F, U ∩ R = T ∩ R → U = T)

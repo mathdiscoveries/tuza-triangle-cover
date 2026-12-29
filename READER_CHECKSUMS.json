@@ -1,24 +1,633 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages.",
   "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "98e702047f3d9e365069d4b839ea39b275ea46cfb88b00bde16772b966b02df0",
+      "source_lines": 778,
+      "reader_sha256": "98e702047f3d9e365069d4b839ea39b275ea46cfb88b00bde16772b966b02df0",
+      "reader_lines": 778,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1626c0d90e65b688365e43e2915b45b71c08da7633c5e8067db6179400cdc0ff",
+      "dossier_code_sha256": "b13ce7e7caa87b136a13227d565c2f9e054688585151233f8763fc5c5228519d",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          375,
+          false,
+          "decl_doc"
+        ],
+        [
+          377,
+          false,
+          "decl_doc"
+        ],
+        [
+          380,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
     {
       "path": "README.md",
       "source_sha256": "1790bbc43151e967a150c715955ea8314754ac1db72d36b3f82b24a7568f6914",
       "source_lines": 108,
-      "reader_sha256": "b78ecc1b03a1700fc2a460c6e3ce49827ca4ff031773f28443f0ecc5e31278f3",
+      "reader_sha256": "4a6f37cafaf003a4a0698dc1b4ff0aa865ed2010f77ade3029747d82f955aca5",
       "reader_lines": 110,
       "summary": "reader checksum note added"
     },
     {
-      "path": "TuzaBound/Basic/Arithmetic.lean",
-      "source_sha256": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
-      "source_lines": 89,
-      "reader_sha256": "600882bb0724356c3ffc18a7debe5ca2569eef9ac547932a1abf90c572fddbf9",
-      "reader_lines": 89,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "29eb22bf980b16e926dc999bbec602280574b7986a87e2f14b11e667eed40c68",
-      "dossier_code_sha256": "daf892e110d897c98aaca0a1ec3db35198beafee6ca5f0b007dc9a3c8d393189",
+      "path": "Solution.lean",
+      "source_sha256": "fb2a68ece8549ebf9077143e3cd59fe3dd923de693ae253e009173eb271886f0",
+      "source_lines": 883,
+      "reader_sha256": "fb2a68ece8549ebf9077143e3cd59fe3dd923de693ae253e009173eb271886f0",
+      "reader_lines": 883,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8ccf589ed1572351418708f83911e0b9e87adbb0ba41a31be6547ef766ba3159",
+      "dossier_code_sha256": "4cc3410127bb351ae7d36d1c32cc69623049b7a147fca918ed8d6b4b3ce79da9",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          287,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "mod_doc"
+        ],
+        [
+          398,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TuzaBound/Basic/Coloring.lean",
+      "source_sha256": "5fd710f9a9b0e30be5b84dfab22bbaa6fd4d0999d22ec65a62c6e0c5eb32ad0f",
+      "source_lines": 303,
+      "reader_sha256": "5fd710f9a9b0e30be5b84dfab22bbaa6fd4d0999d22ec65a62c6e0c5eb32ad0f",
+      "reader_lines": 303,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f3354e2438b955e849478c22708ec72773cef8117b23a6691026945334fbdce1",
+      "dossier_code_sha256": "e1cd4d570329d8a89faa1b15be0128f7f96e51e58b0d0b92d38ff79dba2fe6d0",
       "dossier_doc_slots": [
         [
           2,
@@ -26,7 +635,151 @@
           "mod_doc"
         ],
         [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TuzaBound/Basic/Graph.lean",
+      "source_sha256": "962a877381c6566e9c850c496189ab4ca34ad433af767817fd43fdb382d7a3a5",
+      "source_lines": 174,
+      "reader_sha256": "962a877381c6566e9c850c496189ab4ca34ad433af767817fd43fdb382d7a3a5",
+      "reader_lines": 174,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "fbbcab9e54a8b9bfc4c9c507737322db3299486c09b70178beed611677ac1cb7",
+      "dossier_code_sha256": "6cfbbc8396ce919d1f7e2a657477b194f810cbf4294c85ae5ba17da71dddc510",
+      "dossier_doc_slots": [
+        [
           4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TuzaBound/Books/Families.lean",
+      "source_sha256": "c0f58b57a1e07d7627944f5077f7c263cde0880e8a49e64d3ec278a0d776d7e4",
+      "source_lines": 152,
+      "reader_sha256": "c0f58b57a1e07d7627944f5077f7c263cde0880e8a49e64d3ec278a0d776d7e4",
+      "reader_lines": 152,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9912c5dcfe5181f94da5ec1d8fc5aa6e45b1549cf43ae22acd50ed46e02fa816",
+      "dossier_code_sha256": "a3d95fdb342c0b348a71f434edd7e302729656490ace299dad67dda52005b0d8",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
           false,
           "decl_doc"
         ],
@@ -41,12 +794,32 @@
           "decl_doc"
         ],
         [
-          21,
+          35,
           false,
           "decl_doc"
         ],
         [
-          38,
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
           false,
           "decl_doc"
         ]
@@ -54,12 +827,12 @@
     },
     {
       "path": "TuzaBound/Colored/Covers.lean",
-      "source_sha256": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
-      "source_lines": 287,
-      "reader_sha256": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
-      "reader_lines": 287,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "317ac4bf30699fcab825073097061cc48f48725cd76b91ce2f2270d5fee32f42",
+      "source_sha256": "fcebe5035cfdc8da848bbfa52423330c69f469f2c2952e8fa3cf3d9fad79157d",
+      "source_lines": 288,
+      "reader_sha256": "fcebe5035cfdc8da848bbfa52423330c69f469f2c2952e8fa3cf3d9fad79157d",
+      "reader_lines": 288,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
       "dossier_code_sha256": "a81a306e568e3436fc8ca50c200708f1a1b058dcb7581b358e52310ef796e14b",
       "dossier_doc_slots": [
         [
@@ -92,6 +865,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "1b1d526210d7129b117f6806911f8e60eda7765e46db1281284d5dac436c16e5",
+        "317ac4bf30699fcab825073097061cc48f48725cd76b91ce2f2270d5fee32f42"
       ]
     },
     {
@@ -100,7 +877,7 @@
       "source_lines": 225,
       "reader_sha256": "f1cbb7acddb937443622d548dd2d6c09c7d4ac44125b1e86302cf8df3bda0f7c",
       "reader_lines": 225,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "6bb73090c7371627bf7779216ea39cdef4ffe9c0a8908a90007a153cdea49c2e",
       "dossier_code_sha256": "b5a7f5476688c5b64f620fe91f8dbf6e393f3c38d2b6ab69b7bd233e3033c2cc",
       "dossier_doc_slots": [
@@ -163,12 +940,12 @@
     },
     {
       "path": "TuzaBound/Construction/HelperArborescence.lean",
-      "source_sha256": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
-      "source_lines": 1132,
-      "reader_sha256": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
-      "reader_lines": 1132,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693",
+      "source_sha256": "23ddec61f0e3a043ecf5d4a4bcf4840c2fe120dddcb0f2d2d045ff43019b25e4",
+      "source_lines": 1134,
+      "reader_sha256": "23ddec61f0e3a043ecf5d4a4bcf4840c2fe120dddcb0f2d2d045ff43019b25e4",
+      "reader_lines": 1134,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
       "dossier_code_sha256": "8e19ce40131eb2c12a8de002063346b4829c243bbea424db394e69e8581b3386",
       "dossier_doc_slots": [
         [
@@ -281,6 +1058,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "46d5c1e0b491d6d749fcce2c10b2bda4ef8bf637c252746118decb5686d183ac",
+        "960c8dea48734d8fc6615b3f51e98cf64647e397b78d9448be6629e73df3d693"
       ]
     },
     {
@@ -289,7 +1070,7 @@
       "source_lines": 1549,
       "reader_sha256": "edbe38839c8c16ac9cb3d4c7d56e7e8b6bdd19dfe8b5653a40f1c5df7776e926",
       "reader_lines": 1549,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "51ddfc0ea6a1e43e6d715fe1a6306446b5844d8bae5f2ee8c0a8c3441061a1f6",
       "dossier_code_sha256": "4fdf2eccb1589e964cf7d0c420eb99553b1c66da463be927f5b40545516501b6",
       "dossier_doc_slots": [
@@ -431,7 +1212,7 @@
       "source_lines": 1283,
       "reader_sha256": "2e6a5dc7a71b3d8888ec0c46096511612c356c956f7a16fdbd12bd3b40adb9b7",
       "reader_lines": 1283,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "f85f2d12dfaba0253bec59e50d5c19f4b88e246fc9a5f55107cebfa495d215ab",
       "dossier_code_sha256": "6c3d13778952fc2f97520ebd3e43230156cd2845c2825fe81f2c71c73417757b",
       "dossier_doc_slots": [
@@ -732,84 +1513,13 @@
       ]
     },
     {
-      "path": "TuzaBound/FixedPoint.lean",
-      "source_sha256": "b557ddd8217051ac5ac444bfe742478d528b9ef4292934b545245dc2662ff8e7",
-      "source_lines": 201,
-      "reader_sha256": "b557ddd8217051ac5ac444bfe742478d528b9ef4292934b545245dc2662ff8e7",
-      "reader_lines": 201,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
-      "dossier_code_sha256": "6a5c5aa3bcf754d8601d1045e5676d1c90b939ff6961d0a04eb3516f1a25f084",
-      "dossier_doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "dossier_sha256s": [
-        "463f7d55e34381ff89aa5e4d193dff1be706dd77c2886f3af20e2da7ab6ad6a4",
-        "8f5a42ae6b33f2001e2e10f4d4fcc619939f2f9a088774d51c1f7d1d546b794d"
-      ]
-    },
-    {
       "path": "TuzaBound/Gadget.lean",
-      "source_sha256": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
+      "source_sha256": "d8c7385b65638ec34ca73349b8616b02b2c21844fd0c2efd7e1243230eeeff8d",
       "source_lines": 1060,
-      "reader_sha256": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
+      "reader_sha256": "d8c7385b65638ec34ca73349b8616b02b2c21844fd0c2efd7e1243230eeeff8d",
       "reader_lines": 1060,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
       "dossier_code_sha256": "0b2753874596670ea4d528d1078a79f1ff20601e400a4ee825c2b11c1753f9dc",
       "dossier_doc_slots": [
         [
@@ -982,16 +1692,20 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "2a8c83ea29797f8079f49115871ce8833905c2cfd78eaef3f4883bf5b7ef8072",
+        "30dd976dfdc228922e4f852e92440e919a8c0fc03e3dea123b847e0e01ac0915"
       ]
     },
     {
       "path": "TuzaBound/LPCertificates.lean",
-      "source_sha256": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
+      "source_sha256": "53baf267045fb54abea7933ebe869cb1fba2571718a0e6abffc2004d0668a85f",
       "source_lines": 1260,
-      "reader_sha256": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
+      "reader_sha256": "53baf267045fb54abea7933ebe869cb1fba2571718a0e6abffc2004d0668a85f",
       "reader_lines": 1260,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
       "dossier_code_sha256": "b78a08e231f0988b8de5eaf95b98ff5f24ebf54a8a0a78170a3a430f01f8813c",
       "dossier_doc_slots": [
         [
@@ -1359,40 +2073,74 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "d0206115b774558f7fdc4941e54e8d1f549e34a50b155fa59acd5d1492bad964",
+        "556ddd5d8faa3d27f8a34aad6068b89b9f25836154c675086c9ee4ff137ac24b"
       ]
     },
     {
-      "path": "TuzaBound/Probability/Arborescence.lean",
-      "source_sha256": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
-      "source_lines": 325,
-      "reader_sha256": "e023422399fe17fc1a6019c2a890c2e58cf8496c3abfeb5dec57e1d2306f4ac4",
-      "reader_lines": 325,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "ab95cd77057f4268652fa8b4b02a8eb2ad18071092bc20282f1c4008035adde0",
-      "dossier_code_sha256": "18f2b038a38bdec7f5a4f359b95021f6576ecdd01e52a6c316324ed0f2beec74",
+      "path": "TuzaBound/Main.lean",
+      "source_sha256": "0f2c004bee99cec308feadea82a047d1807bdc62db3c87a8b838e0a90bdfd91b",
+      "source_lines": 320,
+      "reader_sha256": "0f2c004bee99cec308feadea82a047d1807bdc62db3c87a8b838e0a90bdfd91b",
+      "reader_lines": 320,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "166557e293cff89f6d140c7bf62fa478a625d9919bae4ac0d1949a1eb7234d30",
+      "dossier_code_sha256": "afa0a2c4b453868d86ad3288a9b1de3ab6838a3bcb3f1369b5a0eda5704540bc",
       "dossier_doc_slots": [
         [
-          6,
+          7,
           false,
           "mod_doc"
         ],
         [
-          12,
+          14,
           false,
           "decl_doc"
         ],
         [
-          15,
+          17,
           false,
           "decl_doc"
         ],
         [
-          43,
+          29,
           false,
           "decl_doc"
         ],
         [
-          108,
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
           false,
           "decl_doc"
         ],
@@ -1402,84 +2150,17 @@
           "decl_doc"
         ],
         [
-          145,
+          114,
           false,
           "decl_doc"
         ],
         [
-          171,
+          121,
           false,
           "decl_doc"
         ],
         [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          215,
-          false,
-          "decl_doc"
-        ]
-      ]
-    },
-    {
-      "path": "TuzaBound/Probability/Average.lean",
-      "source_sha256": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
-      "source_lines": 321,
-      "reader_sha256": "53eaefa17d5222ad92dde06e18d4923983371423c6094d71d8bf4abc27b4747e",
-      "reader_lines": 321,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "129d238ae8def2414815ed6e4f4f3451ba34d86c66d0c6a841d39cb2ff98b638",
-      "dossier_code_sha256": "aa4a4205c8006b48cb83c57b244ab3d00d6248a778481c7b5f0edeb41ae91bb4",
-      "dossier_doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
+          124,
           false,
           "decl_doc"
         ],
@@ -1494,17 +2175,74 @@
           "decl_doc"
         ],
         [
-          141,
+          136,
           false,
           "decl_doc"
         ],
         [
-          163,
+          143,
           false,
           "decl_doc"
         ],
         [
-          236,
+          147,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "TuzaBound/Probability/Books.lean",
+      "source_sha256": "e75b66f900facdc0aa8c0f2a228e2bd828f8c613226bf3c31dae4ff2f29108ca",
+      "source_lines": 237,
+      "reader_sha256": "e75b66f900facdc0aa8c0f2a228e2bd828f8c613226bf3c31dae4ff2f29108ca",
+      "reader_lines": 237,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ab12ababc26e3d60b98ce63db7ab2b57bd3dd4933133da03293f7267799c8463",
+      "dossier_code_sha256": "280ff78ad1f273b452c1075ebc4fb9011e840432ee69dfcb0d4ce92cec1c90fa",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
           false,
           "decl_doc"
         ]
@@ -1516,7 +2254,7 @@
       "source_lines": 252,
       "reader_sha256": "4ef663ff41909cc296c57e6bbb2708fc4af0de3b41576520c7cd27335a5978b9",
       "reader_lines": 252,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "081fb0dd83b393ddf18dc902b74209122e6f5f28b3f5c7b93deae3da5662bcca",
       "dossier_code_sha256": "c61169f56342c2fcf4069e597a0c9c06fd00f9a5831ec25a0d11d87a2b2613f6",
       "dossier_doc_slots": [
@@ -1598,244 +2336,97 @@
       ]
     },
     {
-      "path": "TuzaBound/Sanity.lean",
-      "source_sha256": "dd803075a662e2faf0a5773bc15214c21240e34d1a98a605d64459bbb726ec06",
-      "source_lines": 1015,
-      "reader_sha256": "dd803075a662e2faf0a5773bc15214c21240e34d1a98a605d64459bbb726ec06",
-      "reader_lines": 1015,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "a61d8d747be80729c0f1db040651ad0723a466734a86045a4dec261a6b1e562c",
-      "dossier_code_sha256": "3bd01eb491e4483b7cbe0567d3fbb2fa2c6e04200bc21ecfabc109c64263793c",
+      "path": "TuzaBound/Strictness.lean",
+      "source_sha256": "613d67a2579f515b340ad32cd8721d5371c5e508afebba015636fb7fb71c4ca1",
+      "source_lines": 398,
+      "reader_sha256": "613d67a2579f515b340ad32cd8721d5371c5e508afebba015636fb7fb71c4ca1",
+      "reader_lines": 398,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "93362a3427fb663cad789d8d0163c2ee6a9a694674c61a3b9c6a37f4728bd354",
+      "dossier_code_sha256": "575980ace66a5de3ae99d9b639674e31918b9b311fec10d15f221e739881a64f",
       "dossier_doc_slots": [
         [
-          3,
+          4,
           false,
           "mod_doc"
         ],
         [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          49,
-          false,
-          "mod_doc"
-        ],
-        [
-          179,
-          false,
-          "mod_doc"
-        ],
-        [
-          243,
-          false,
-          "mod_doc"
-        ],
-        [
-          322,
-          false,
-          "mod_doc"
-        ],
-        [
-          346,
-          false,
-          "mod_doc"
-        ],
-        [
-          568,
-          false,
-          "mod_doc"
-        ],
-        [
-          588,
-          false,
-          "mod_doc"
-        ],
-        [
-          777,
-          false,
-          "mod_doc"
-        ]
-      ]
-    },
-    {
-      "path": "TuzaBound/TwoBookPartitions.lean",
-      "source_sha256": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
-      "source_lines": 1030,
-      "reader_sha256": "a7d923bc26a0afc9cee67dfcf449544f74bc7c715a429a9830a6c2558bcbf8cd",
-      "reader_lines": 1030,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "695d725ed6b275d27f76788ab1edf6d22452a0cfd1016b7f51d875496880ff44",
-      "dossier_code_sha256": "b13b6efcd175efcf7c558ef97ec75d24d83be2d3f991742a6949fb3b693dead2",
-      "dossier_doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
+          9,
           false,
           "decl_doc"
         ],
         [
-          14,
+          22,
           false,
           "decl_doc"
         ],
         [
-          35,
+          27,
           false,
           "decl_doc"
         ],
         [
-          50,
+          33,
           false,
           "decl_doc"
         ],
         [
-          69,
+          48,
           false,
           "decl_doc"
         ],
         [
-          96,
-          false,
-          "mod_doc"
-        ],
-        [
-          96,
+          67,
           false,
           "decl_doc"
         ],
         [
-          99,
+          105,
           false,
           "decl_doc"
         ],
         [
-          104,
+          124,
           false,
           "decl_doc"
         ],
         [
-          114,
+          141,
           false,
           "decl_doc"
         ],
         [
-          119,
+          150,
           false,
           "decl_doc"
         ],
         [
-          136,
+          153,
           false,
           "decl_doc"
         ],
         [
-          178,
+          161,
           false,
           "decl_doc"
         ],
         [
-          218,
+          165,
           false,
           "decl_doc"
         ],
         [
-          312,
+          284,
           false,
           "decl_doc"
         ],
         [
-          332,
+          294,
           false,
           "decl_doc"
         ],
         [
-          335,
-          false,
-          "decl_doc"
-        ],
-        [
-          338,
-          false,
-          "mod_doc"
-        ],
-        [
-          408,
-          false,
-          "decl_doc"
-        ],
-        [
-          424,
-          false,
-          "decl_doc"
-        ],
-        [
-          524,
-          false,
-          "mod_doc"
-        ],
-        [
-          524,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          570,
-          false,
-          "decl_doc"
-        ],
-        [
-          699,
-          false,
-          "decl_doc"
-        ],
-        [
-          719,
-          false,
-          "decl_doc"
-        ],
-        [
-          725,
-          false,
-          "mod_doc"
-        ],
-        [
-          725,
-          false,
-          "decl_doc"
-        ],
-        [
-          727,
-          false,
-          "decl_doc"
-        ],
-        [
-          763,
-          false,
-          "decl_doc"
-        ],
-        [
-          853,
-          false,
-          "decl_doc"
-        ],
-        [
-          872,
-          false,
-          "decl_doc"
-        ],
-        [
-          878,
+          298,
           false,
           "decl_doc"
         ]
@@ -1843,12 +2434,12 @@
     },
     {
       "path": "TuzaBound/Verify.lean",
-      "source_sha256": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee",
-      "source_lines": 1008,
-      "reader_sha256": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee",
-      "reader_lines": 1008,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "7d8a958820a5bcef7817e45e18c82ba3ff6191aa6d29d77ef9fee6983f366682",
+      "source_sha256": "1b1d50eec4c601247c01a3af69e767121887c139f672f32d75875196d4d94063",
+      "source_lines": 1009,
+      "reader_sha256": "1b1d50eec4c601247c01a3af69e767121887c139f672f32d75875196d4d94063",
+      "reader_lines": 1009,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2366de673aa03e02cd61ff13265b3d3ab844ba1d71d6b6a4323c71f03a430aee",
       "dossier_code_sha256": "e278634a9885fca0ffe74c8196222627e380561a885f7be6b493464ac0aae7af",
       "dossier_doc_slots": [
         [
@@ -1860,18 +2451,26 @@
     },
     {
       "path": "TuzaBound/fidelity.json",
-      "source_sha256": "c7216ca9e0abec002bb819fe1497e2cb4519ad924a473c976b8e30dee6ec1871",
-      "source_lines": 472,
-      "reader_sha256": "d01851e726b110e317246318f3c8de916c487d00478538a3fa7e457e3adce059",
-      "reader_lines": 425,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "9457ccf85142a4edc75742103eb77a6a9d3d402a838d11031b7c4c077c9c2657",
+      "source_lines": 494,
+      "reader_sha256": "faa83458ea131087e44f510a5bda009381a795ea9edc25b5a8949cb2218b6c0f",
+      "reader_lines": 476,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "TuzaBound/receipt.json",
-      "source_sha256": "e2c3dadeba7140f5193f13e5ee21a92c60ed893a748009eddef08f5caf496251",
-      "source_lines": 7462,
-      "reader_sha256": "68ccd89df58c0cac2565b7f056dad3ca8a87fd1a04a48f94f2c5a9d69be6ae3a",
-      "reader_lines": 7067,
+      "source_sha256": "57cb4c604a70d34e6c722af0954ec4d453430d846f81ac34812439f10b589076",
+      "source_lines": 7798,
+      "reader_sha256": "e3affeb23d17ecbb4c452c07c314bb8b0338796be78b46091783585f2736a055",
+      "reader_lines": 7064,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "1adc24125994fc91b88f70cb6fd85fb1760010ef5cfa563f2d8c80ee79b80f2c",
+      "source_lines": 398,
+      "reader_sha256": "00086818c91dcd90f9a34bdb6b815c68cb4310dd1b2571b49249ec5319bd8d80",
+      "reader_lines": 385,
       "summary": "standalone reader metadata export"
     }
   ]

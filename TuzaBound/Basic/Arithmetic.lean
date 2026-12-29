@@ -6,7 +6,7 @@ Adapted and extended from https://github.com/sichen-wang/tuza-lean (Lean v4.32.0
 -/
 module
 
-public import Mathlib.Tactic
+public import Mathlib.Data.Nat.Basic
 
 /-! The arithmetic combining the colored and full-graph covers. -/
 

@@ -936,8 +936,8 @@ theorem gadgetP2_private_card :
   rw [heq, gadgetP2_card]
 
 /-- **Proposition 11(i) (Existential Statement on `Fin 32`):**
-There exists a 32-vertex colored graph `H` (`62` edges: `14` disjoint red + `48` blue; `32`
-one-red triangles) admitting a three-layer maximum packing sequence `(P₀, P₁, P₂)` with sizes
+There exists a 32-vertex colored graph `H` with `62` edges in disjoint color classes
+(`14` red and `48` blue) and `32` one-red triangles, admitting a three-layer maximum packing sequence `(P₀, P₁, P₂)` with sizes
 `(14, 3, 1)`, private red-page counts `(0, 0, 1)`, local cover formulas `(36, 36, 36)`,
 and `ν(H) = τ(H) = 14`. -/
 theorem prop_gadget_part_i :

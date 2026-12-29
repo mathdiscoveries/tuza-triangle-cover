@@ -7,9 +7,14 @@ module
 
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
-public import Mathlib.Tactic
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.SuccPred.Nat
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Push
 
 /-!
 Finite families of edge sets. These definitions are independent of graph geometry.

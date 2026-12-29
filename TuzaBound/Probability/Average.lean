@@ -10,7 +10,17 @@ public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Fintype.BigOperators
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.SimpRw
 
 /-! Finite rational averages and uniformly chosen Boolean vertex colorings. -/
 

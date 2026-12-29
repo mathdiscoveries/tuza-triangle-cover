@@ -8,9 +8,9 @@ public import Mathlib.Data.Real.Basic
 public import TuzaBound.ExtremalAndDuality
 
 /-!
-# Proposition 11(ii): Exact Rational LP Ablation Ladder, One-Row Deletions, Conditional Slices, Face-Width Uniqueness, and Wang's Point
+# Proposition 11(ii): Real LP Ablations, One-Row Deletions, Conditional Slices, Primal Uniqueness, Rational Dual Slack Identity, and Wang's Point
 
-Pure-kernel Lean 4 formalization of every exact rational LP certificate of Proposition 11(ii)
+Pure-kernel Lean 4 formalization of the exact rational certificates for the real LPs of Proposition 11(ii)
 (zero `sorry`, zero `native_decide`, standard axioms only):
 
 For Proposition 11(ii)'s finite LP variables `(a, m, b, c, d, hh, h0, h1)`, objective value `t`,
@@ -564,7 +564,7 @@ theorem dual_uniqueness_slack_identity {y3 y4 y5 y5p y6a y6b : ℚ}
 
 /-! ### 5. Wang's Point `(12, 39, 39, 12, 0, 0) / 59` and Exact Historical Gaps -/
 
-/-- At Wang's normalized point `(n, a, m, b, c, d) = (59, 12, 39, 39, 12, 0)`,
+/-- At Wang's point scaled to `n = 59`, with `(n, a, m, b, c, d) = (59, 12, 39, 39, 12, 0)`,
 row `(3)` evaluates to `165` whereas unrelaxed row `(5)` evaluates to `141`,
 and the historical bound gaps satisfy the three exact rational identities. -/
 theorem wang_point_and_gaps :

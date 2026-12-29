@@ -194,7 +194,8 @@ theorem book_events_average_le (books : I → Book V) (J : Finset I) :
       sum_le_sum (fun i _ => (books i).cutEvent_average)
     _ = 3 * (J.card : ℚ) / 8 := by simp; ring
 
-/-- Sichen Wang's random-cover bound (`+3/8 h`) obtained by averaging, with denominators cleared. -/
+/-- Averaging gives Sichen Wang's random-cover bound with the term
+`3 * (oppositeBooks A O N books).card` after clearing denominators. -/
 theorem random_book_cover {A W O N : Finset (Sym2 V)} (books : I → Book V)
     (hOld : ∀ T ∈ trianglesOn A, 2 ≤ (T ∩ O).card)
     (hNO : Disjoint N O) (hW : W ⊆ O)

@@ -112,10 +112,11 @@ sources:
       residual packings B_2 and B') and proves Lemma 1 (first transversal
       tau(G) <= (3 - gamma) * nu(G), i.e. t <= 3n - a), Lemmas 2-4, and
       Theorem 5 (tau(G) <= (66 / 23) * nu(G), plus the induction remark
-      improving epsilon to (23 - sqrt(481)) / 8). The companion paper's
-      Haxell-Wang packing setup and row (3), used by Theorem 2 and formalized
-      in TuzaBound/Construction/Setup.lean (ported from Wang), adapt this
-      construction.
+      improving epsilon to (23 - sqrt(481)) / 8). Theorem 2 uses the Haxell-Wang
+      packing setup in TuzaBound/Construction/Setup.lean (ported from Wang).
+      Row (3) adapts Haxell's Lemma 1 and is proved in
+      TuzaBound/Construction/FirstCover.lean and specialized as
+      Construction.first_cover in TuzaBound/Main.lean.
   - title: "Conjecture (in Finite and Infinite Sets, vol. II, Colloq. Math. Soc. János Bolyai 37, p. 888)"
     authors:
       - "Zsolt Tuza"
@@ -158,7 +159,7 @@ related_formalizations:
 status:
   scope: >-
     All 10 of 10 main results of the companion paper (all 10 specified in
-    Challenge.lean and proved in Solution.lean / comparator.json) are unconditionally proved in pure-kernel Lean 4 +
+    Challenge.lean, proved in Solution.lean and listed in comparator.json) are unconditionally proved in pure-kernel Lean 4 +
     Mathlib with standard axioms only (zero sorry in Solution.lean and
     TuzaBound proofs — Challenge.lean intentionally holds 25 specification
     sorry placeholders per Palomar convention — zero native_decide): Theorem 2
@@ -198,28 +199,14 @@ automation:
         and some auxiliary public definitions such as TuzaBound.triangleEdges
         and TuzaBound.support are not individually queried) and lake build TuzaBound.Sanity / lake env lean
         TuzaBound/Sanity.lean (133 public sanity theorems plus 9 private helper
-        theorems), packaged for Palomar Comparator verification. Individual AI
-        model identities and versions are unrecorded in this package (models:
-        []).
+        theorems), packaged for Palomar Comparator verification.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
   spend_usd: "not tracked"
-  notes: >-
-    The human author (Tyler B. Hughes) handled problem selection, workflow
-    operation, and release curation; AI systems carried out mathematical
-    discovery, Lean 4 formalization extending sichen-wang/tuza-lean, and
-    workflow-internal statement-fidelity mapping; local mechanical checking was
-    performed by the default lake build (TuzaBound, Challenge, Solution), the
-    Lean 4.35 kernel, and the separate explicit checks lake build
-    TuzaBound.Verify / lake env lean TuzaBound/Verify.lean and lake build
-    TuzaBound.Sanity / lake env lean TuzaBound/Sanity.lean, while Palomar
-    Comparator verification is performed
-    through the Palomar submission pipeline. Specific AI model identities and
-    versions are unrecorded (models: []). No human mathematician has yet
-    refereed the proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: ""
@@ -233,8 +220,8 @@ review:
     8-11) are compared at exact fidelity, including Proposition 11(ii)'s
     finite linear programs over R. Minor representational notes (non-divergent
     per automated audit): in Proposition 11(ii), the ablation ladder is
-    formalized from 699/250 to 81/29 (the 165/59 historical baseline is Wang's
-    result and is not re-proved here), and multipliers certify a bound when
+    formalized from 699/250 to 81/29 (Wang's 165/59 baseline lies outside this
+    ladder, and Main.lean derives his graph bound in wang_bound_from_699_250), and multipliers certify a bound when
     they are nonnegative with positive sum (all Table 1 sums are positive); in
     Proposition 11(iii), a set partition is an equivalence relation (Setoid),
     with the partition count also stated for Setoid.IsPartition; dual

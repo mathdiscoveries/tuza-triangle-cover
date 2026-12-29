@@ -386,7 +386,7 @@ theorem tuza_bound_81_29_components_sub (G : SimpleGraph V) :
   have h := tuza_bound_81_29_components G
   omega
 
-/-- **Corollary 3 (Combined Form):** Both the single-component strict bound for `ν(G) > 0`
+/-- **Corollary 3 (Combined Form):** Both the one-unit strict bound for `ν(G) > 0`
 and the connected-component strengthening `- q`. -/
 theorem cor_strict (G : SimpleGraph V) :
     (0 < nu G → 29 * tau G + 1 ≤ 81 * nu G) ∧

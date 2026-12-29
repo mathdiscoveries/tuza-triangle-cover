@@ -32,12 +32,14 @@ Improves Sichen Wang's random-bipartition cover bound from `+ (3/8) h` to `+ (1/
    indexed in reverse order from the sink out to `v` (`idx 0 = r₀`, `idx (Fin.last k) = v`,
    with each directed arc pointing toward the sink: `helperNext c hQ (idx t.succ) = some (idx t.castSucc)`,
    i.e., `idx t.succ → idx t.castSucc`). Along this reverse-indexed chain, every book
-   `books (idx s)` is a two-page `.double` book providing a disjoint blue-spoke candidate pair
-   `Book.cand (books (idx s)) false` and `Book.cand (books (idx s)) true` in `F_2`. By
+   `books (idx s)` is a two-page `.double` book providing two candidates in `F_2`,
+   `Book.cand (books (idx s)) false` and `Book.cand (books (idx s)) true`, with disjoint
+   sets of blue spokes. By
    `exists_disjoint_spokes`, any uncovered-candidate triangle `Z = u_v v_v z ∈ F_2` avoiding `W`
    with `z ∉ {u_v, v_v, x_v, y_v}` avoids at least one candidate at every depth `0 ≤ s ≤ k`.
-   Maximality of `B* = c.typeTwo` in `F_2` then forces `Z` to meet both pages of some external
-   two-page book `j ∉ image idx`, whence `two_page_triangle` yields `j → v` and `z ∈ spine(j)`.
+   Since `B* = c.typeTwo` is a maximum packing in `F_2`, `Z` must then meet both pages
+   of some external two-page book `j ∉ image idx`, whence `two_page_triangle` yields
+   `j → v` and `z ∈ spine(j)`.
 3. **Spine-expectation saving (`helper_arborescence_random_cover`)**: Step 2 bounds
    `|S_v| ≤ 2 + 2 * indeg(v)` for every `v ∈ basin r₀`, giving
    `Pr[e_v ∈ D_red] ≤ 1/2 - (1/8) * 4^(-indeg v)`. Combining with `Arborescence.global_prob_sum_le`
@@ -584,7 +586,7 @@ theorem basin_third_vertex_child {r₀ v : {T // T ∈ c.typeTwo}}
     · have hSupS := (mem_inter.mp (hcS (mem_sdiff.mpr ⟨heC, mem_singleton.not.mpr heOpp⟩))).1
       exact disjoint_left.mp (TwoLayer.books_disjoint c hQ hjNeIdx) hSupS heSupJ
 
-  -- Maximality of c.typeTwo in F₂ forces Z to meet all pages of some external book j ∈ extIdx
+  -- Since c.typeTwo is a maximum packing in F₂, Z must meet all pages of some j ∈ extIdx.
   have hex_j : ∃ j ∈ extIdx, ∀ U ∈ (books j).pages, ¬ Disjoint (triangleEdges uv vv z) U := by
     by_contra hnone
     push Not at hnone

@@ -92,7 +92,9 @@ theorem choice_isPacking {F : Finset (Finset E)}
     intro hij
     exact hTU (congrArg f hij)
 
-/-- A known upper bound on every packing makes all full page choices maximum. -/
+/-- Suppose the books have disjoint supports and each page is a nonempty member of `F`.
+If every packing of `F` has size at most the number of books, every choice of one page
+per book gives a maximum packing. -/
 theorem choice_isMaximumPacking {F : Finset (Finset E)}
     {pages : I → Finset (Finset E)}
     (hF : ∀ i, pages i ⊆ F) (hd : DisjointSupports pages)

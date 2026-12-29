@@ -5,10 +5,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Fintype.Prod
-public import Mathlib.Tactic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Push
 
 /-!
 # Proposition 11(iii): Exhaustive Two-Book Set-Partition Verification (`Bell_10 = 115,975`, `Bell_9 = 21,147`)

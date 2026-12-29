@@ -161,18 +161,18 @@ theorem triangles_bound_81_29 (edges : Finset (Sym2 V)) :
   rw [c.initial_maximum.card_eq] at h
   exact h
 
-/-- **Theorem 1.2 (Natural-Number Form)**: Every finite simple graph `G` satisfies
+/-- **Theorem 2 (Natural-Number Form)**: Every finite simple graph `G` satisfies
 `29 * τ(G) ≤ 81 * ν(G)`. -/
 theorem tuza_bound_81_29_nat (G : SimpleGraph V) : 29 * tau G ≤ 81 * nu G :=
   triangles_bound_81_29 (graphEdges G)
 
-/-- **Theorem 1.2 (Rational Form)**: Every finite simple graph `G` satisfies
+/-- **Theorem 2 (Rational Form)**: Every finite simple graph `G` satisfies
 `τ(G) ≤ (81 / 29) * ν(G) ≈ 2.79310345 * ν(G)`. -/
 theorem tuza_bound_81_29 (G : SimpleGraph V) : (tau G : ℚ) ≤ (81 / 29 : ℚ) * nu G := by
   have h : (29 : ℚ) * tau G ≤ 81 * nu G := by exact_mod_cast tuza_bound_81_29_nat G
   linarith
 
-/-- **Theorem 1.2 (Explicit Transversal Witness)**: Every finite simple graph `G` has an edge subset
+/-- **Theorem 2 (Explicit Transversal Witness)**: Every finite simple graph `G` has an edge subset
 `C ⊆ E(G)` meeting every triangle of `G` with `29 * |C| ≤ 81 * ν(G)`. -/
 theorem exists_small_triangle_transversal_81_29 (G : SimpleGraph V) :
     ∃ C : Finset (Sym2 V), C ⊆ graphEdges G ∧
@@ -197,18 +197,18 @@ theorem triangles_bound (edges : Finset (Sym2 V)) :
   rw [c.initial_maximum.card_eq] at h
   exact h
 
-/-- **Theorem 1 (Natural-Number Form)**: Every finite simple graph `G` satisfies
+/-- **Theorem 4 (Natural-Number Form)**: Every finite simple graph `G` satisfies
 `250 * τ(G) ≤ 699 * ν(G)`. -/
 theorem tuza_bound_nat (G : SimpleGraph V) : 250 * tau G ≤ 699 * nu G :=
   triangles_bound (graphEdges G)
 
-/-- **Theorem 1 (Rational Form)**: Every finite simple graph `G` satisfies
+/-- **Theorem 4 (Rational Form)**: Every finite simple graph `G` satisfies
 `τ(G) ≤ (699 / 250) * ν(G) = 2.796 * ν(G)`. -/
 theorem tuza_bound (G : SimpleGraph V) : (tau G : ℚ) ≤ (699 / 250 : ℚ) * nu G := by
   have h : (250 : ℚ) * tau G ≤ 699 * nu G := by exact_mod_cast tuza_bound_nat G
   linarith
 
-/-- **Theorem 1 (Explicit Transversal Witness)**: Every finite simple graph `G` has an edge subset
+/-- **Theorem 4 (Explicit Transversal Witness)**: Every finite simple graph `G` has an edge subset
 `C ⊆ E(G)` meeting every triangle of `G` with `250 * |C| ≤ 699 * ν(G)`. -/
 theorem exists_small_triangle_transversal (G : SimpleGraph V) :
     ∃ C : Finset (Sym2 V), C ⊆ graphEdges G ∧

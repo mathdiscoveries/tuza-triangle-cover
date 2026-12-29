@@ -7,7 +7,12 @@ module
 
 public import Challenge
 
-import Mathlib.Tactic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
 
 /-!
 # Specification Sanity Tests and Hypothesis-Satisfiability Witnesses for `TuzaBound`

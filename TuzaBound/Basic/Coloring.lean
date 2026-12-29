@@ -223,7 +223,7 @@ theorem IsPacking.support_inter_parent_eq_redEdges {F P Q : Finset (Finset E)}
     exact mem_inter.mpr ⟨(mem_redEdges.mp he).1,
       (mem_redEdges.mp (hQ.redEdges_subset_parent hF hP he)).1⟩
 
-/-- Packing members whose red edge occurs in no other member of the family. -/
+/-- Members `T` of `P` for which no `U ∈ F` distinct from `T` satisfies `U ∩ R = T ∩ R`. -/
 noncomputable def privateRedPages (F : Finset (Finset E)) (R : Finset E)
     (P : Finset (Finset E)) : Finset (Finset E) := by
   classical

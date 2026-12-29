@@ -1,16 +1,22 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Infinite-depth LP fixed-point recurrence (Theorem 2(a)) for `TuzaBound`.
+Infinite-depth LP fixed-point recurrence (Stage-1 hierarchy of Proposition 8) for `TuzaBound`.
 -/
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Finset.Interval
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Zify
 
 /-!
-# Theorem 2(a): Algebraic `(8/3, 2/3)` Fixed-Point Recurrence and Infinite-Depth LP Invariance
+# Stage-1 LP (Proposition 8): Algebraic `(8/3, 2/3)` Fixed-Point Recurrence and Infinite-Depth LP Invariance
 
 Formalizes the algebraic mechanism explaining why adding arbitrarily many residual Lemma 2.3
 packing layers `Q_2, Q_3, ..., Q_K` (`K ≥ 1`) leaves the linear-programming upper bound locked at
@@ -50,7 +56,7 @@ theorem fixed_point_recurrence_eq (p q r u : ℚ) :
     (8 / 3 : ℚ) * p - (2 / 3 : ℚ) * u - (4 / 9 : ℚ) * (q - r) := by
   ring
 
-/-- Theorem 2(a) fixed-point inequality: `(8/3, 2/3)` reproduces itself across arbitrary
+/-- Stage-1 fixed-point inequality: `(8/3, 2/3)` reproduces itself across arbitrary
 depth under `r ≤ q` (`u_{k+1} ≤ p_{k+1}`). -/
 theorem fixed_point_recurrence {p q r u : ℚ} (hrq : r ≤ q) :
     (2 / 3 : ℚ) * (3 * p - 2 * q + r - u) +
@@ -187,7 +193,7 @@ theorem infinite_depth_lp_attained :
         | 2 => norm_num [bluePrefix_primalP_two, primalP, primalU]
         | k + 3 => norm_num [bluePrefix_primalP_add_three, primalP, primalU] }
 
-/-- Theorem 2(a): `699 / 250` is simultaneously a valid global upper bound for every
+/-- Proposition 8: `699 / 250` is simultaneously a valid global upper bound for every
 infinite-depth LP feasible point AND attained with equality at a positive-`n` feasible point. -/
 theorem infinite_depth_lp_exact_699_250 :
     (∀ n t a m b p u, IsValidInfiniteHierarchyPoint n t a m b p u →

@@ -41,7 +41,7 @@ for **every finite simple graph `G : SimpleGraph V`** (Erdős Problem `#167` / T
      - `exists_small_triangle_transversal_81_29 (G : SimpleGraph V)`
      - `bound_699_250_from_81_29 (G : SimpleGraph V) : 250 * tau G ≤ 699 * nu G` (plus the direct 5-cover proof `tuza_bound_nat`, `tuza_bound`, `exists_small_triangle_transversal`, and `wang_bound_from_699_250 : 59 * tau G ≤ 165 * nu G`).
 
-6. **Theorem 2(a) — `(8/3, 2/3)` Fixed-Point Recurrence & Infinite-Depth LP Invariance (`FixedPoint.lean`)**:
+6. **Stage-1 LP (Proposition 8) — `(8/3, 2/3)` Fixed-Point Recurrence & Infinite-Depth LP Invariance (`FixedPoint.lean`)**:
    - Proves 2-page dominance over 3-page books (`book2_le_book3`), the exact `(8/3, 2/3)` fixed-point recurrence at $\lambda = 1/3$ (`fixed_point_recurrence`), and exact LP attainment on the `(3)+(4')+(5)+Lemma 2.3` infinite-depth hierarchy (`infinite_depth_lp_exact_699_250`).
 
 7. **Exact `81/29` LP Barrier, Primal & Dual Uniqueness, Conditional Graph Upper Bounds, & Infinite Tightness Families (`ExtremalAndDuality.lean`: `51` public theorems, `9` public definitions/structures, and `1` private helper lemma)**:
